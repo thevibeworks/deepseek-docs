@@ -1,0 +1,17 @@
+---
+title: "State-loss notifications from persistent PTC providers"
+source: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.2.3-alpha.3/ptc-state-loss/guide.md
+fetched: 2026-12-05
+---
+# State-loss notifications from persistent PTC providers
+
+English | [中文](guide.zh.md)
+
+## Change
+
+Previously, `PtcToolRegistry.reset(agent)` queued a model reminder whenever the provider's `release(agent)` succeeded. The registry now delivers the reminder on `ptc-runtime/state-lost`. The built-in Node provider emits this event.
+
+## Migration
+
+1. In a custom `PtcRuntime` with `retainsState` enabled, call `this.reportStateLoss(owner)` once when a previously usable environment becomes permanently unavailable. Pass the exact `stateOwner` supplied to `run`.
+2. Verify that releasing an environment with retained variables adds a reminder to the Agent's next model request. Releasing the same owner again should add none.
