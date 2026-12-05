@@ -1,8 +1,8 @@
 ---
 title: "删除文件"
 description: "删除一个文件。"
-source: https://api-docs.deepseek.com/zh-cn/api/delete-file
-fetched: 2026-11-16
+source: https://api-docs.deepseek.com/zh-cn/api/delete-file/
+fetched: 2026-12-05
 ---
 
 # 删除文件
