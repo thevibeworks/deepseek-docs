@@ -2,7 +2,7 @@
 title: "FAQ: Login Issues"
 description: "DeepSeek FAQ, Login Issues — 9 questions and answers."
 source: https://static.deepseek.com/faq/index.html?lang=en#/category/1
-fetched: 2026-11-16
+fetched: 2026-12-08
 ---
 
 # FAQ: Login Issues
@@ -59,8 +59,8 @@ If the issue persists, contact [service@deepseek.com](mailto:service@deepseek.co
 
 Log out of your account. On the login screen, select the password login --> 「Forgot Password」, then follow the on-screen instructions.
 
-## What should I do if I see「your account has been temporarily suspended」?
+## What should I do if I see"Your account has been temporarily suspended"or "Your account has been muted"?
 
 We understand this may be inconvenient. This message indicates that your account has triggered suspension protocols due to potential violations of the platform usage guidelines.
 
-If you believe this is an error, please contact us by filling out the「[Account Suspension Appeal](https://trtgsjkv6r.feishu.cn/share/base/form/shrcn13OBmQ3oXJKYLdHjUfeDHh)」form. We will carefully review your appeal as soon as possible. Most reviews are completed within 3 business days. Once approved, you can log in and use the service immediately. Thank you for your patience and understanding!
+If you believe this is an error, please submit a「[User Ticket](https://trtgsjkv6r.feishu.cn/share/base/form/shrcnhcHE4A6lQaQ3v0raCXmBAg) 」and select 「Ban Appeal」. We will carefully review your appeal as soon as possible. Most reviews are completed within 3 business days. Once approved, you can log in and use the service immediately. Thank you for your patience and understanding!
