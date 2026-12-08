@@ -1,8 +1,8 @@
 ---
 title: "FAQ: API"
-description: "DeepSeek FAQ, API — 16 questions and answers."
+description: "DeepSeek FAQ, API — 17 questions and answers."
 source: https://static.deepseek.com/faq/index.html?lang=en#/category/4
-fetched: 2026-11-16
+fetched: 2026-12-08
 ---
 
 # FAQ: API
@@ -36,9 +36,23 @@ Log in to the Platform, go to [「Billing」](https://platform.deepseek.com/tran
 
 You can also cancel and reissue invoices from the same page.
 
-## Can usage details be added to the invoice?
+## Can I export an officially stamped top-up statement?
 
-Log in to the Platform, go to [「Billing」](https://platform.deepseek.com/transactions), click 「Invoices」, and enter the relevant information in the 「Remarks」 field.
+You can export one as follows:
+
+- Log in to the Platform, go to [「Billing」](https://platform.deepseek.com/transactions), and click 「Export」
+- Select the top-up orders you want included.
+- Select 「Add official stamp」 at the bottom of the page.
+- Click 「Confirm export」 to download the ZIP file containing the stamped top-up statement.
+
+## Can I export an officially stamped usage statement?
+
+You can export one as follows:
+
+- Log in to the Platform, go to [「Usage」](https://platform.deepseek.com/usage).
+- click 「...」next to「Export」.
+- Select 「Export with official stamp」 and choose the desired billing time zone.
+- Click 「Export」 to download the ZIP file containing the stamped usage statement.
 
 ## How to view usage by API Keys
 

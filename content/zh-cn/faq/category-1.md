@@ -2,7 +2,7 @@
 title: "FAQ: 登录问题"
 description: "DeepSeek FAQ, 登录问题 — 9 questions and answers."
 source: https://static.deepseek.com/faq/index.html?lang=zh#/category/1
-fetched: 2026-11-16
+fetched: 2026-12-08
 ---
 
 # FAQ: 登录问题
@@ -66,8 +66,8 @@ fetched: 2026-11-16
 - 在登录界面选择「密码登录」方式。
 - 点击「忘记密码」，随后按页面指引完成密码重置即可。
 
-## 提示「你的账号已被临时停用」怎么办
+## 提示「你的账号已被临时停用」「你的账号已被禁言」怎么办
 
 我们理解这可能给您带来不便。该提示意味着账号因可能违反平台使用规范，触发了系统的停用规则。
 
-若您对此存有异议，可以填写「[账号停用申诉](https://trtgsjkv6r.feishu.cn/share/base/form/shrcn13OBmQ3oXJKYLdHjUfeDHh)」表单与我们取得联系。我们将尽快郑重评估并认真审核您的申诉。大部分请求的审核用时为 3 个工作日，一旦通过，您将可以立即正常登录和使用。感谢您的耐心等待与理解！
+若您对此存有异议，可以填写「[用户工单](https://trtgsjkv6r.feishu.cn/share/base/form/shrcnhcHE4A6lQaQ3v0raCXmBAg)」，问题类型选择「封禁申诉」与我们取得联系。我们将尽快郑重评估并认真审核您的申诉。大部分请求的审核用时为 3 个工作日，一旦通过，您将可以立即正常登录和使用。感谢您的耐心等待与理解！

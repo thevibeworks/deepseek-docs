@@ -1,8 +1,8 @@
 ---
 title: "FAQ: API相关"
-description: "DeepSeek FAQ, API相关 — 16 questions and answers."
+description: "DeepSeek FAQ, API相关 — 17 questions and answers."
 source: https://static.deepseek.com/faq/index.html?lang=zh#/category/4
-fetched: 2026-11-16
+fetched: 2026-12-08
 ---
 
 # FAQ: API相关
@@ -34,7 +34,7 @@ fetched: 2026-11-16
 
 ## 如何申请发票
 
-登录开放平台后，进入[「账单」](https://platform.deepseek.com/transactions)页面，点击「发票管理」，根据页面引导，填入需要开票的金额、抬头等信息即可提交开票申请。电子发票将自动发送至您填写的邮箱。
+登录开放平台后，进入[「账单」](https://platform.deepseek.com/transactions)页面，点击「发票管理」，根据页面引导，填入需要开票的金额、抬头、备注等信息即可提交开票申请。电子发票将自动发送至您填写的邮箱。
 
 您同样可以在「发票管理」→「开票记录」中申请发票作废，并重新开具。
 
@@ -49,9 +49,23 @@ fetched: 2026-11-16
 
 开票主体为杭州深度求索人工智能基础技术研究有限公司；票面项目名称为生产生活服务*技术服务费；税率为6%。
 
-## 开票是否能增加使用明细
+## 充值账单是否支持用印
 
-登录开放平台后，进入[「账单」](https://platform.deepseek.com/transactions)页面，点击「发票管理」，在「备注信息」栏，填入相关信息。
+支持。您可以通过如下步骤自助导出用印充值账单：
+
+- 登录开放平台，进入[「账单」](https://platform.deepseek.com/transactions)页面，点击「导出」。
+- 在订单列表中，勾选您需要用印的充值订单。
+- 在页面底部勾选「需要用印」。
+- 点击「确认导出」即可下载已用印的充值账单压缩包。
+
+## 用量消耗账单是否支持用印
+
+支持。您可以通过如下步骤自助导出用印用量账单：
+
+- 登录开放平台，进入「[用量信息](https://platform.deepseek.com/usage)」页面。
+- 点击位于「导出」按钮右侧的「更多」按钮。
+- 在展开的导出选项中勾选「用印导出」，并按需选择账单时区。
+- 点击「导出」按钮，即可下载已用印的用量账单压缩包。
 
 ## 如何分 key 查看用量
 
