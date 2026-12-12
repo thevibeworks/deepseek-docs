@@ -1,7 +1,7 @@
 ---
 title: "Filesystem"
 source: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/filesystem.md
-fetched: 2026-12-08
+fetched: 2026-12-12
 ---
 # Filesystem
 
@@ -673,8 +673,8 @@ Single-slot decision for FileSystem.deleteFile; the first returned guard wins. C
  * Calling next() delegates to an unconditional deletion.
  * @param target - the resolved source about to be removed.
  * @param actor - the opaque tool-execution context used to select observed state.
- *   When it is a tool execution whose `environment` is set, the target
- *   belongs to that environment's files, not `ctx.fs`.
+ *   When it is a tool execution whose `host` is set, the target
+ *   belongs to that execution host's files, not `ctx.fs`.
  * @mode waterfall
  */
 'fs/delete-intent'(target: FsTarget, actor: object | undefined, next: () => { version: FsVersion } | undefined | Promise<{ version: FsVersion } | undefined>): Promise<{ version: FsVersion } | undefined>
@@ -694,8 +694,8 @@ Single-slot decision for the next FileSystem.editText. Calling `next()` yields a
  * `next()` yields an unconditional edit; the first returned guard wins.
  * @param target - the resolved target about to be edited.
  * @param actor - the opaque tool-execution context the decider keys off.
- *   When it is a tool execution whose `environment` is set, the target
- *   belongs to that environment's files, not `ctx.fs`.
+ *   When it is a tool execution whose `host` is set, the target
+ *   belongs to that execution host's files, not `ctx.fs`.
  * @mode waterfall
  */
 'fs/edit-intent'(target: FsTarget, actor: object | undefined, next: () => { version: FsVersion } | undefined | Promise<{ version: FsVersion } | undefined>): Promise<{ version: FsVersion } | undefined>
@@ -717,8 +717,8 @@ Record an authoritative positive or negative observation. Listeners must be sync
  * @param target - the target whose presence or absence was observed.
  * @param observation - present with its version, or confirmed absent.
  * @param actor - the observing tool-execution context; undefined records nothing useful.
- *   When it is a tool execution whose `environment` is set, the target
- *   belongs to that environment's files, not `ctx.fs`.
+ *   When it is a tool execution whose `host` is set, the target
+ *   belongs to that execution host's files, not `ctx.fs`.
  * @mode emit
  */
 'fs/observed'(target: FsTarget, observation: FsObservation, actor: object | undefined): void
@@ -739,8 +739,8 @@ Single-slot decision for the next FileSystem.writeText. Calling `next()` yields 
  * that returns an intent owns the decision rather than composing with peers.
  * @param target - the resolved target about to be written.
  * @param actor - the opaque tool-execution context the decider keys off.
- *   When it is a tool execution whose `environment` is set, the target
- *   belongs to that environment's files, not `ctx.fs`.
+ *   When it is a tool execution whose `host` is set, the target
+ *   belongs to that execution host's files, not `ctx.fs`.
  * @mode waterfall
  */
 'fs/write-intent'(target: FsTarget, actor: object | undefined, next: () => FsWriteIntent | undefined | Promise<FsWriteIntent | undefined>): Promise<FsWriteIntent | undefined>
