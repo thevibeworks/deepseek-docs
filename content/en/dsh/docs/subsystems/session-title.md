@@ -1,7 +1,7 @@
 ---
 title: "Session Titles"
 source: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/session-title.md
-fetched: 2026-10-14
+fetched: 2026-12-12
 ---
 # Session Titles
 
@@ -174,9 +174,10 @@ Log-backed title fold plus asynchronous fallback generation.
 
 ```ts cordis-catalog
 /**
- * Read the latest folded title from one live or replayed session.
+ * Read the latest folded title from one live or replayed session through
+ * the host-only snapshot projection.
  * @param session - session whose log is the title source of truth.
- * @returns latest title snapshot, or `undefined` before eligible input.
+ * @returns latest immutable title snapshot, or `undefined` before the first accepted title.
  */
 get(session: Session): SessionTitleSnapshot | undefined
 

@@ -1,7 +1,7 @@
 ---
 title: "LLM adapters"
 source: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/develop/practice/llm-adapter.md
-fetched: 2026-11-15
+fetched: 2026-12-12
 ---
 # LLM adapters
 
@@ -140,12 +140,9 @@ The first argument lists provider routes handled by the adapter. `GenerateOption
 
 - id: agent-loop
   name: '@deepseek-ai/dsh-agent-loop'
-  config:
-    agents:
-      - id: main
-        provider: my-provider
-        model: my-model-v1
 ```
+
+The loop starts no Agents from configuration. An application plugin creates one with `ctx.agents.create({ sessionId, agentOptions: { provider: 'my-provider', model: 'my-model-v1' } })`.
 
 ## Reference implementations
 

@@ -2330,10 +2330,6 @@
       "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/account.md",
       "title": "DeepSeek Account"
     },
-    "content/en/dsh/docs/subsystems/environment.md": {
-      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/environment.md",
-      "title": "Execution environments"
-    },
     "content/en/dsh/docs/subsystems/im.md": {
       "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/im.md",
       "title": "IM automation"
@@ -2725,8 +2721,120 @@
     "content/en/dsh/docs/user/session-control.md": {
       "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/session-control.md",
       "title": "Send a message to another Session"
+    },
+    "content/en/dsh/docs/persistence-changes/2026-11-25-latest-reminder-source.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/persistence-changes/2026-11-25-latest-reminder-source.md",
+      "title": "2026-11-25-latest-reminder-source"
+    },
+    "content/en/dsh/docs/persistence-changes/2026-12-03-session-origin-rewind.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/persistence-changes/2026-12-03-session-origin-rewind.md",
+      "title": "2026-12-03-session-origin-rewind"
+    },
+    "content/en/dsh/docs/persistence-changes/2026-12-07-workspace-root-change-host.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/persistence-changes/2026-12-07-workspace-root-change-host.md",
+      "title": "2026-12-07-workspace-root-change-host"
+    },
+    "content/en/dsh/docs/subsystems/exec-host.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/exec-host.md",
+      "title": "Execution hosts"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/agent-creation-registry/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.2.3-alpha.4/agent-creation-registry/guide.md",
+      "title": "Agent creation and launcher identities move to `ctx.agents`"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/app-cast-frame-rate/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.2.3-alpha.4/app-cast-frame-rate/guide.md",
+      "title": "Live app-cast previews refresh at 15 frames per second by default"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/cua-macos-window-watches/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.2.3-alpha.4/cua-macos-window-watches/guide.md",
+      "title": "macOS Computer Use window watches"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/cua-windows-user-active/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.2.3-alpha.4/cua-windows-user-active/guide.md",
+      "title": "Windows desktop actions can return USER_ACTIVE"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/declarative-agent-config/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.2.3-alpha.4/declarative-agent-config/guide.md",
+      "title": "Declarative agent config is removed from `dsh-agent-loop`"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/deepseek-chat-import-bundle-retired/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.2.3-alpha.4/deepseek-chat-import-bundle-retired/guide.md",
+      "title": "DeepSeek chat import bundle removed"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/exec-host-rename/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.2.3-alpha.4/exec-host-rename/guide.md",
+      "title": "Tool execution environment renamed to execution host"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/exec-host-ssh-bootstrap-settings/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.2.3-alpha.4/exec-host-ssh-bootstrap-settings/guide.md",
+      "title": "SSH ripgrep download settings move under `bootstrap`"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/exec-host-ssh-node-runtime/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.2.3-alpha.4/exec-host-ssh-node-runtime/guide.md",
+      "title": "SSH execution hosts provision Node by default"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/forge-tool-missing-failure/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.2.3-alpha.4/forge-tool-missing-failure/guide.md",
+      "title": "`ForgeFailure.code` and `ForgeReadiness.state` gain `tool-missing`"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/forge-viewer-list-queries/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.2.3-alpha.4/forge-viewer-list-queries/guide.md",
+      "title": "Forge viewer lists are read for one state, order, and author"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/pi-ai-1-9-model-catalog/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.2.3-alpha.4/pi-ai-1-9-model-catalog/guide.md",
+      "title": "pi-ai 1.9.0 model catalog changes"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/projection-cache-cached-snapshot-options/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.2.3-alpha.4/projection-cache-cached-snapshot-options/guide.md",
+      "title": "`sessionProjections.getProjectionsFromCache` replaces `cachedPredecessorTitle` on the projection cache"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/ptc-bootstrap-protocol/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.2.3-alpha.4/ptc-bootstrap-protocol/guide.md",
+      "title": "PTC bootstrap protocol 6"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/session-data-service-binding/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.2.3-alpha.4/session-data-service-binding/guide.md",
+      "title": "Array Session data is constructed with the `sessionData` service it binds"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/session-panel-activities-api/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.2.3-alpha.4/session-panel-activities-api/guide.md",
+      "title": "Update Session panel activity registrations and client type imports"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/session-projection-publication/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.2.3-alpha.4/session-projection-publication/guide.md",
+      "title": "Projection change feeds publish per driven event"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/session-projection-stopped-units/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.2.3-alpha.4/session-projection-stopped-units/guide.md",
+      "title": "Projection reads report a stopped unit instead of throwing"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/session-state-map/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.2.3-alpha.4/session-state-map/guide.md",
+      "title": "Session state is registered and read through `ctx.sessionData`"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/subagent-continuable-provider/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.2.3-alpha.4/subagent-continuable-provider/guide.md",
+      "title": "Declare local subagent providers continuable"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/unrecorded-session-preset/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.2.3-alpha.4/unrecorded-session-preset/guide.md",
+      "title": "Sessions without a recorded preset record one on their first Web turn"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/working-directory-context-plugin/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.2.3-alpha.4/working-directory-context-plugin/guide.md",
+      "title": "`Current working directory` moves to `@deepseek-ai/dsh-working-directory-context`"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.3.0-alpha.1/client-ui-rewind-removed/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.3.0-alpha.1/client-ui-rewind-removed/guide.md",
+      "title": "`@deepseek-ai/dsh-client-ui-rewind` removed"
+    },
+    "content/en/dsh/docs/user/guide/deepseek-chat-import.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/deepseek-chat-import.md",
+      "title": "Import DeepSeek chats"
     }
   },
-  "updated": "2026-12-08",
+  "updated": "2026-12-12",
   "site": "https://api-docs.deepseek.com"
 }
