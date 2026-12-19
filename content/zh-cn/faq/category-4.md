@@ -1,8 +1,8 @@
 ---
 title: "FAQ: API相关"
-description: "DeepSeek FAQ, API相关 — 17 questions and answers."
+description: "DeepSeek FAQ, API相关 — 18 questions and answers."
 source: https://static.deepseek.com/faq/index.html?lang=zh#/category/4
-fetched: 2026-12-08
+fetched: 2026-12-19
 ---
 
 # FAQ: API相关
@@ -76,6 +76,23 @@ fetched: 2026-12-08
 - 在「时间维度」菜单中选择需查询的时间范围，在「API Key」菜单中选中需查询的 key。
 - 您也可以点击「导出」按钮，下载并解压用量信息压缩包，您将看到两个 CSV 文件。其中标题为 *amount* 的文件，即包含了分 Key 统计的用量明细。
 
+## 我可以对 API Key 或项目设置消费限额吗？
+
+支持。项目管理功能支持以项目为单位管理 API 消费，您可登录开放平台，进入「[项目](https://platform.deepseek.com/projects)」页面，进行相关配置，具体能力如下：
+
+- 分渠道管理：支持将不同渠道的消费按项目级别管理。已自动创建的项目为：「默认项目」、「 Harness 项目」（若有）。
+- 创建项目：支持手动创建项目。
+- 管理 API Keys：支持在项目中添加、管理 API Keys。
+- 消费限额：**支持按项目维度设置消费限额**，目前可**按月**设置消费额度限制。
+- 查看用量：在[「用量信息」](https://platform.deepseek.com/usage)页面，可按项目查看用量统计。
+- 归档项目：支持手动归档项目；项目一旦归档，项目中的 API Keys 将自动失效，但仍可查看历史用量。
+
+使用限制与说明：
+
+- 一个账号下最多有 **100 个项目**；单个项目下 API Key 数量不限；一个账号下 API Key 总数最多 **300 个**。
+- 账号已自动创建「默认项目」和「Harness 项目」（若有）。当前已创建的非 Harness 管理的 API Key 均归属于「默认项目」。
+- 暂不支持将已创建的 API Key 变更到其他项目。如果已创建的 Key 需要归属到新创建的各个项目中进行额度管理，请重新创建 API Key。
+
 ## 若发现 API key 泄漏怎么办
 
 为了最大程度保护您的账户和资产安全，我们建议您立即删除泄漏的 Key。具体操作步骤如下：
@@ -90,7 +107,7 @@ fetched: 2026-12-08
 
 ## 是否支持签订合作协议
 
-DeepSeek API 主要通过自助及标准化的方式提供服务，若确有线下合作协议签订需求，如应用程序备案或企业入库，您可填写[合作协议申请工单](https://trtgsjkv6r.feishu.cn/share/base/form/shrcn99HCMzQYKjO2r44fd3ACob)，提交相关信息，我们将协助您处理。
+DeepSeek API 主要通过自助及标准化的方式提供服务，若确有线下合作协议签订需求，如应用程序备案或企业入库，您可填写[合作协议申请工单](https://trtgsjkv6r.feishu.cn/share/base/form/shrcnc4Z4Dg40vRFOosy4XC2QJd)，提交相关信息，我们将协助您处理。
 
 注：所提供的协议为标准化框架协议，暂不支持条款修改，如需查看请登录[「对公汇款」](https://platform.deepseek.com/top_up)页面下载参考模版。
 

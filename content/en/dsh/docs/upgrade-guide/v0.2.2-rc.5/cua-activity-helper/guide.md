@@ -1,7 +1,7 @@
 ---
 title: "Update an overridden macOS helper"
 source: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.2.2-rc.5/cua-activity-helper/guide.md
-fetched: 2026-12-08
+fetched: 2026-12-19
 ---
 # Update an overridden macOS helper
 
@@ -13,6 +13,6 @@ The macOS connection handshake includes the field `recentActivityWindowMs`. Olde
 
 ## Migration
 
-1. Remove `helperPath` from the affected profile patch to use the provider-owned helper, or rebuild the override from the same package version using the [native build instructions](../../../../packages/experimental/cua-macos/native/README.md#build-and-service).
+1. Remove `helperPath` from the affected profile patch to use the provider-owned helper, or rebuild the override from the same package version using the [native build instructions](../../../../packages/computer-use/cua-macos/native/README.md#build-and-service).
 2. Custom native clients must include `recentActivityWindowMs` in `hello.config`, using an integer from 1 to 2147483647 or `"off"` to disable activity tracking and notices. The default is 60000.
 3. Call `cua.getCapabilities()` and confirm that the connection returns its permission state without a handshake error. Existing operating-system permissions remain required.

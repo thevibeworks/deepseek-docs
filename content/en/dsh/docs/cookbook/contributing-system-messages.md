@@ -1,7 +1,7 @@
 ---
 title: "Cookbook: contributing system messages"
 source: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cookbook/contributing-system-messages.md
-fetched: 2026-12-08
+fetched: 2026-12-19
 ---
 # Cookbook: contributing system messages
 
@@ -127,8 +127,7 @@ Read all surviving system messages when inspecting a transcript; later messages 
 ## Further Exploration
 
 - [System-prompt API reference](../subsystems/system-prompt.md) — types and service methods.
-- [Section admission rationale](../../.agents/notes/implemented/architecture/2026-10-21-section-based-system-updates.md) — registration, scoped overrides, and retirement.
-- [Deferred compaction rebuilding](../../.agents/notes/implemented/architecture/2026-11-09-deferred-system-compaction.md) — captured sections and the rebuilt instructions after compaction.
+- [System-prompt package reference](../../packages/core/system-prompt/README.md) — section admission, scoped overrides, retirement, and post-compaction rebuilding.
 
 <a id="dev-note"></a>
 

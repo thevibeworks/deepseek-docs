@@ -1,8 +1,8 @@
 ---
 title: "FAQ: API"
-description: "DeepSeek FAQ, API — 17 questions and answers."
+description: "DeepSeek FAQ, API — 18 questions and answers."
 source: https://static.deepseek.com/faq/index.html?lang=en#/category/4
-fetched: 2026-12-08
+fetched: 2026-12-19
 ---
 
 # FAQ: API
@@ -62,6 +62,23 @@ To view detailed usage for each API key:
 - Select your desired time range from the 「Time」 menu and the key you wish to query from the 「API Key」 menu.
 - You can also click 「Export」 to download the usage zip file. Unzip it to find two csv files; the file titled **amount** contains usage details by Key.
 
+## Can I set spending limits for an API Key or a project?
+
+Yes. Project management lets you manage API consumption by project. Log in to the Platform and go to the 「[Projects](https://platform.deepseek.com/projects)」 page to configure the following:
+
+- Channel management: Manage consumption from different channels at the project level. The following projects are created automatically: 「Default Project」 and 「Harness Project」 (if applicable).
+- Create projects: Create projects manually.
+- Manage API Keys: Add and manage API Keys in a project.
+- Spending limits: **Set spending limits at the project level**; currently, spending limits can be set on a **monthly** basis.
+- View usage: View usage statistics by project on the [Usage](https://platform.deepseek.com/usage) page.
+- Archive projects: Archive projects manually; once a project is archived, all API Keys in the project are automatically invalidated, but you can still view historical usage.
+
+Limits and notes:
+
+- Each account can have up to **100 projects**. There is no limit on the number of API Keys in a single project, but an account can have at most **300 API Keys** in total.
+- A 「Default Project」 and a 「Harness Project」 (if applicable) have been created automatically for your account. Currently, all existing API Keys not managed by Harness belong to the 「Default Project」.
+- Moving an existing API Key to another project is not supported yet. If the API Keys you have created need to be assigned to newly created projects for spending limit management, please recreate the API Keys.
+
 ## What to do if your API Key is leaked
 
 To best protect your account and assets, we strongly recommend revoking the compromised key immediately. Here's how:
@@ -76,7 +93,7 @@ As a reminder, please keep your API keys safe — never share them with others o
 
 ## Do you support signing cooperation agreements?
 
-DeepSeek API is provided via a self-service and standardized model. If you have specific offline agreement needs (such as *app filing* or *enterprise vendor onboarding*), please fill out a [「Cooperation Agreement Application」](https://trtgsjkv6r.feishu.cn/share/base/form/shrcn99HCMzQYKjO2r44fd3ACob)ticket and submit the relevant information. We will assist you with the request.
+DeepSeek API is provided via a self-service and standardized model. If you have specific offline agreement needs (such as *app filing* or *enterprise vendor onboarding*), please fill out a [「Cooperation Agreement Application」](https://trtgsjkv6r.feishu.cn/share/base/form/shrcnc4Z4Dg40vRFOosy4XC2QJd)ticket and submit the relevant information. We will assist you with the request.
 
 Note: The agreement is a standard framework agreement and cannot be modified. To view it, please log in to the [「Bank Transfer」](https://platform.deepseek.com/top_up)page to download the template.
 

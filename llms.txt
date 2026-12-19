@@ -44,6 +44,7 @@ Each file carries frontmatter with its canonical `source:` URL.
 - [Chat Prefix Completion (Beta)](content/en/guides/chat_prefix_completion.md): The chat prefix completion follows the Chat Completion API, where users provide an assistant's prefix message for the model to complete the rest of the mes...
 - [Integrate with AI Tools](content/en/guides/coding_agents.md): This guide shows how to integrate DeepSeek models with popular AI coding tools, including Claude Code, OpenCode, and OpenClaw.
 - [V3.1-Terminus Comparison Testing](content/en/guides/comparison_testing.md): This document is outdated and is no longer maintained. The previous comparison testing instructions have been removed.
+- [Computer Use](content/en/guides/computer_use.md): Computer Use lets the model follow your instructions to complete tasks in desktop apps.
 - [Conversation Title](content/en/guides/conversation_title.md): Set "title" true} to have the response carry a short title for the conversation, for example to show in a conversation list. The model writes the title tog...
 - [File Parsing](content/en/guides/document_parsing.md): Have the model answer questions based on your files, like uploading files in DeepSeek Chat. There are two steps:
 - [Files API](content/en/guides/files_api.md): The Files API lets you upload files and reference them later by file_id. You can upload two kinds of files:
@@ -115,7 +116,8 @@ Each file carries frontmatter with its canonical `source:` URL.
 - [DeepSeek-V4.1-Flash: Smarter, Faster, More Efficient](content/en/news/news260910.md): 🚀 Introducing DeepSeek-V4.1-Flash: smarter, faster, more efficient.
 - [DeepSeek-V4.1-Flash-1017: Wish-Driven Programming Made Real](content/en/news/news261017.md): 🚀 DeepSeek-V4.1-Flash-1017 is here!
 - [The full DeepSeek App experience, now via API](content/en/news/news261113.md): Search, files, links, safety, and voice. The capabilities behind the DeepSeek App are now available through the DeepSeek API.
-- [Change Log](content/en/updates.md): Date: 2026-11-13
+- [DeepSeek-V4.1-Flash-1214: More Autonomy, Less Effort](content/en/news/news261214.md): 🚀 DeepSeek-V4.1-Flash-1214 is here!
+- [Change Log](content/en/updates.md): Date: 2026-12-14
 
 ## dsh (DeepSeek Harness)
 
@@ -169,16 +171,13 @@ Each file carries frontmatter with its canonical `source:` URL.
 - [Package surface rules](content/en/dsh/docs/defensive-patterns/package-surface.md)
 - [Remote and API rules](content/en/dsh/docs/defensive-patterns/remote-and-api.md)
 - [Development guide](content/en/dsh/docs/development.md)
-- [Event Producer And Consumer Matrix](content/en/dsh/docs/event-producer-consumer.md)
 - [Experimental Plugin Record Catalog](content/en/dsh/docs/experimental-persistence-catalog.md)
 - [Glossary](content/en/dsh/docs/glossary.md)
-- [Documentation Graph Index](content/en/dsh/docs/graph-atlas.md)
 - [Bilingual documentation](content/en/dsh/docs/i18n/README.md)
 - [翻译语体样例（style samples）](content/en/dsh/docs/i18n/style-samples.md)
 - [Terminology](content/en/dsh/docs/i18n/terminology.md)
 - [Translation prompt (pipeline asset)](content/en/dsh/docs/i18n/translation-prompt.md)
 - [Translation rules](content/en/dsh/docs/i18n/translation-rules.md)
-- [Shared-instance dependency graph](content/en/dsh/docs/module-graph.md)
 - [Session Persistence Event Catalog](content/en/dsh/docs/persistence-catalog.md)
 - [Initial persistence type baseline](content/en/dsh/docs/persistence-changes/2026-09-11-initial.md)
 - [2026-09-12-auto-review-error-metadata](content/en/dsh/docs/persistence-changes/2026-09-12-auto-review-error-metadata.md)
@@ -216,7 +215,10 @@ Each file carries frontmatter with its canonical `source:` URL.
 - [2026-11-20-side-session-origin](content/en/dsh/docs/persistence-changes/2026-11-20-side-session-origin.md)
 - [2026-11-24-session-auto-resume-source](content/en/dsh/docs/persistence-changes/2026-11-24-session-auto-resume-source.md)
 - [2026-11-24-todo-reminder-source](content/en/dsh/docs/persistence-changes/2026-11-24-todo-reminder-source.md)
+- [2026-11-25-latest-reminder-source](content/en/dsh/docs/persistence-changes/2026-11-25-latest-reminder-source.md)
 - [2026-11-27-workspace-root-change-environment](content/en/dsh/docs/persistence-changes/2026-11-27-workspace-root-change-environment.md)
+- [2026-12-03-session-origin-rewind](content/en/dsh/docs/persistence-changes/2026-12-03-session-origin-rewind.md)
+- [2026-12-07-workspace-root-change-host](content/en/dsh/docs/persistence-changes/2026-12-07-workspace-root-change-host.md)
 - [Persistence-type change records](content/en/dsh/docs/persistence-changes/README.md)
 - [Session persistence formats](content/en/dsh/docs/persistence-changes/historical-formats/README.md)
 - [Session V0 persistence format](content/en/dsh/docs/persistence-changes/historical-formats/v0.md)
@@ -274,7 +276,7 @@ Each file carries frontmatter with its canonical `source:` URL.
 - [Core](content/en/dsh/docs/subsystems/core.md)
 - [User Credentials](content/en/dsh/docs/subsystems/credentials.md)
 - [Deliverables](content/en/dsh/docs/subsystems/deliverables.md)
-- [Execution environments](content/en/dsh/docs/subsystems/environment.md)
+- [Execution hosts](content/en/dsh/docs/subsystems/exec-host.md)
 - [Extensions](content/en/dsh/docs/subsystems/extensions.md)
 - [Message Feedback](content/en/dsh/docs/subsystems/feedback.md)
 - [Filesystem](content/en/dsh/docs/subsystems/filesystem.md)
@@ -327,7 +329,6 @@ Each file carries frontmatter with its canonical `source:` URL.
 - [HTTP Server](content/en/dsh/docs/subsystems/web-server.md)
 - [Web Access](content/en/dsh/docs/subsystems/web.md)
 - [Webhook runtime](content/en/dsh/docs/subsystems/webhook.md)
-- [Workflow](content/en/dsh/docs/subsystems/workflow.md)
 - [Working Directory](content/en/dsh/docs/subsystems/working-directory.md)
 - [Workspaces](content/en/dsh/docs/subsystems/workspace.md)
 - [Git Worktrees](content/en/dsh/docs/subsystems/worktrees.md)
@@ -591,6 +592,45 @@ Each file carries frontmatter with its canonical `source:` URL.
 - [Report on the Session panel toggle without indicators](content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.3/session-panel-indicator-removed/guide.md)
 - [Mount `@deepseek-ai/dsh-session-store` to provide `ctx.sessions`](content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.3/session-store-package/guide.md)
 - [Read the enclosing execution's token from `parent.token`](content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.3/tool-call-parent/guide.md)
+- [Agent creation and launcher identities move to `ctx.agents`](content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/agent-creation-registry/guide.md)
+- [Live app-cast previews refresh at 15 frames per second by default](content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/app-cast-frame-rate/guide.md)
+- [macOS Computer Use window watches](content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/cua-macos-window-watches/guide.md)
+- [Windows desktop actions can return USER_ACTIVE](content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/cua-windows-user-active/guide.md)
+- [Declarative agent config is removed from `dsh-agent-loop`](content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/declarative-agent-config/guide.md)
+- [DeepSeek chat import bundle removed](content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/deepseek-chat-import-bundle-retired/guide.md)
+- [Tool execution environment renamed to execution host](content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/exec-host-rename/guide.md)
+- [SSH ripgrep download settings move under `bootstrap`](content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/exec-host-ssh-bootstrap-settings/guide.md)
+- [`ForgeFailure.code` and `ForgeReadiness.state` gain `tool-missing`](content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/forge-tool-missing-failure/guide.md)
+- [Forge viewer lists are read for one state, order, and author](content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/forge-viewer-list-queries/guide.md)
+- [pi-ai 1.9.0 model catalog changes](content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/pi-ai-1-9-model-catalog/guide.md)
+- [`sessionProjections.getProjectionsFromCache` replaces `cachedPredecessorTitle` on the projection cache](content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/projection-cache-cached-snapshot-options/guide.md)
+- [PTC bootstrap protocol 6](content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/ptc-bootstrap-protocol/guide.md)
+- [Array Session data is constructed with the `sessionData` service it binds](content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/session-data-service-binding/guide.md)
+- [Update Session panel activity registrations and client type imports](content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/session-panel-activities-api/guide.md)
+- [Projection change feeds publish per driven event](content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/session-projection-publication/guide.md)
+- [Projection reads report a stopped unit instead of throwing](content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/session-projection-stopped-units/guide.md)
+- [Session state is registered and read through `ctx.sessionData`](content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/session-state-map/guide.md)
+- [Declare local subagent providers continuable](content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/subagent-continuable-provider/guide.md)
+- [Sessions without a recorded preset record one on their first Web turn](content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/unrecorded-session-preset/guide.md)
+- [`Current working directory` moves to `@deepseek-ai/dsh-working-directory-context`](content/en/dsh/docs/upgrade-guide/v0.2.3-alpha.4/working-directory-context-plugin/guide.md)
+- [`@deepseek-ai/dsh-client-ui-rewind` removed](content/en/dsh/docs/upgrade-guide/v0.3.0-alpha.1/client-ui-rewind-removed/guide.md)
+- [Computer use is a built-in plugin setting](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.1/cua-bundle-retired/guide.md)
+- [Register test Agents with the Agent loop testkit](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.2/agent-testing-register/guide.md)
+- [Chat plugins use keyed nodes and Session statistics](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.2/chat-session-stats/guide.md)
+- [Chat mode tools and working directory context](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.2/chat-tools/guide.md)
+- [Computer Use offers the `computer-use` skill by default](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.2/computer-use-skill/guide.md)
+- [Computer use is on by default](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.2/cua-default-enabled/guide.md)
+- [Remove old CUA build output when `make clean` stops](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.2/cua-native-cleanup/guide.md)
+- [pi-ai 1.10.0 model catalog changes](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.2/pi-ai-1-10-model-catalog/guide.md)
+- [Default image dimensions for pi-ai requests](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.2/pi-image-dimensions/guide.md)
+- [`session.fork` takes no `origin`](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.2/session-fork-origin-removed/guide.md)
+- [`session.fork` cuts only at stored events](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.2/session-fork-stored-cut/guide.md)
+- [Fork storage takes a continuation, not the complete child log](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.2/session-persistence-fork-continuation/guide.md)
+- [A Session uses only the execution hosts added for it](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.3/exec-host-allowed-hosts/guide.md)
+- [`tool-exec-host` is renamed to `exec-host-policy`](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.3/exec-host-policy-rename/guide.md)
+- [The Execution Host bundle adds host folders as workspaces](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.3/exec-host-workspaces/guide.md)
+- [Read Session history through `session/events`](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.3/session-history-events/guide.md)
+- [Workflow and Ralph tool removal](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.3/workflow-ralph-removal/guide.md)
 - [Plugin configuration](content/en/dsh/docs/user/develop/basic/config.md)
 - [Your first plugin](content/en/dsh/docs/user/develop/basic/index.md)
 - [Package and install a plugin](content/en/dsh/docs/user/develop/basic/publish.md)
@@ -601,6 +641,9 @@ Each file carries frontmatter with its canonical `source:` URL.
 - [Configure persistent plugins from a prompt](content/en/dsh/docs/user/develop/practice/dynamic-cordis.md)
 - [Three-role capability design](content/en/dsh/docs/user/develop/practice/index.md)
 - [LLM adapters](content/en/dsh/docs/user/develop/practice/llm-adapter.md)
+- [Computer use MCP](content/en/dsh/docs/user/guide/computer-use-mcp.md)
+- [Computer use](content/en/dsh/docs/user/guide/computer-use.md)
+- [Import DeepSeek chats](content/en/dsh/docs/user/guide/deepseek-chat-import.md)
 - [Uninstall DSH Desktop](content/en/dsh/docs/user/guide/desktop-uninstall-cleanup.md)
 - [Create review Sessions from GitHub webhooks](content/en/dsh/docs/user/guide/github-review.md)
 - [Use the Web UI](content/en/dsh/docs/user/guide/index.md)
@@ -622,6 +665,6 @@ Each file carries frontmatter with its canonical `source:` URL.
 - [FAQ: Login Issues](content/en/faq/category-1.md): DeepSeek FAQ, Login Issues — 9 questions and answers.
 - [FAQ: User Guide](content/en/faq/category-2.md): DeepSeek FAQ, User Guide — 10 questions and answers.
 - [FAQ: Chat Issues](content/en/faq/category-3.md): DeepSeek FAQ, Chat Issues — 10 questions and answers.
-- [FAQ: API](content/en/faq/category-4.md): DeepSeek FAQ, API — 17 questions and answers.
+- [FAQ: API](content/en/faq/category-4.md): DeepSeek FAQ, API — 18 questions and answers.
 - [FAQ](content/en/faq.md): If you are not redirected automatically, please visit FAQ.
 - [Prompt Library (提示库)](content/en/prompt-library.md): DeepSeek prompt library: ready-to-use prompt examples with sample outputs.

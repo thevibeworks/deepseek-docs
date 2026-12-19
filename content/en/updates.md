@@ -1,11 +1,41 @@
 ---
 title: "Change Log"
-description: "Date: 2026-11-13"
+description: "Date: 2026-12-14"
 source: https://api-docs.deepseek.com/updates/
-fetched: 2026-12-08
+fetched: 2026-12-19
 ---
 
 # Change Log
+
+---
+
+## Date: 2026-12-14
+
+### DeepSeek-V4.1-Flash-1214 Update
+
+DeepSeek V4.1 Flash was jointly trained on NVIDIA and Ascend 950DT GPUs and has been updated to the latest version DeepSeek-V4.1-Flash-1214. The new model is now live across Web, App & API. The API calling method and pricing remain unchanged — simply use `deepseek-flash` to access the latest model.
+
+**Performance–time Pareto improvement**
+
+Compared with DeepSeek-V4.1-Flash-1017, the new model delivers substantial improvements across benchmarks:
+
+- Terminal Bench 4.1: 61.1
+- Terminal Bench Science 0.1: 46.5
+- SWE-sweep: 13.1
+- OSWorld V2.1: 83.3\*
+- THU-ResearchMath: 65.7
+
+Note: The coding agent scores for v4.1-flash-1214 were obtained using the Claude Code harness; OSWorld V2.1 scores marked with \* are evaluated on the official offline subset (82 tasks without internet access) to prevent models from retrieving answers online; THU-ResearchMath is a private test set comprising 65 research-level mathematics problems from Tsinghua University.
+
+With total output length similar to the previous version, the new model uses parallel tool calls to significantly reduce the number of waits for tool results and greatly shortens end-to-end task time.
+
+**Computer Use**
+
+DeepSeek-V4.1-Flash-1214 substantially improves its ability to autonomously operate a computer for long-horizon tasks. With an agent harness, once granted the required permissions and clear instructions, the model can operate the computer in the background, read screen information and carry out a series of operations to complete the task. It is supported in frameworks including DeepSeek Harness, Codex, Claude Code, and OpenCode, and works with Computer Use backends such as DSH CUA, Trycua, and Codex CUA. See [Computer Use](guides/computer_use.md) for setup.
+
+**Stronger project building and self-improvement**
+
+Building complete projects from scratch with fewer prompts and reference materials continues to improve, including 3D modeling and reconstructing dynamic scenes from video. Capabilities needed for model self-training, such as kernel authoring and infrastructure/framework design, are also stronger.
 
 ---
 

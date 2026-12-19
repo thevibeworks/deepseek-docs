@@ -2,7 +2,7 @@
 title: "网页搜索"
 description: "按 query 搜索网页，返回结构化的结果列表。支持的搜索语法、错误处理和计费说明请参考[网页搜索与抓取指南](/zh-cn/guides/search)。"
 source: https://api-docs.deepseek.com/zh-cn/api/search/
-fetched: 2026-12-08
+fetched: 2026-12-19
 ---
 
 # 网页搜索
@@ -23,9 +23,9 @@ POST /v1/tools/search
 
 **最少字符数：** `1`
 
-**最多字符数：** `128`
+**最多字符数：** `10000`
 
-搜索词。支持 `site:`、`-site:`、引号等搜索语法。必须为 1～128 个 Unicode 字符，且不能全为空白。
+搜索词。支持 `site:`、`-site:`、引号等搜索语法。必须为 1～10000 个 Unicode 字符，且不能全为空白。
 
 **count** integer
 
@@ -39,9 +39,9 @@ POST /v1/tools/search
 
 **最少字符数：** `1`
 
-**最多字符数：** `128`
+**最多字符数：** `10000`
 
-触发搜索的用户原始问题，1～128 个字符。提供该字段有助于更好地理解搜索意图；传 `null` 视为未提供。
+触发搜索的用户原始问题，1～10000 个字符。提供该字段有助于更好地理解搜索意图；传 `null` 视为未提供。
 
 **localization** string
 
