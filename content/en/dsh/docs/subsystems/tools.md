@@ -1,7 +1,7 @@
 ---
 title: "Tools"
 source: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/tools.md
-fetched: 2026-12-08
+fetched: 2026-12-19
 ---
 # Tools
 
@@ -82,37 +82,37 @@ interface ToolDefinition extends ToolSchema {
   readonly guidance?: ToolGuidance
   /**
    * How `execute` relates to the machine a call runs on. Omitted: the tool
-   * runs only in the local environment, and a call that targets another
-   * environment fails as `ENVIRONMENT_UNSUPPORTED` before policy. `'bound'`:
-   * the tool runs in the environment each call targets and reads it from
-   * `exec.environment`. `'explicit'`: the tool takes environments in its own
+   * runs only on the local host, and a call that targets another
+   * host fails as `HOST_UNSUPPORTED` before policy. `'bound'`:
+   * the tool runs on the host each call targets and reads it from
+   * `exec.host`. `'explicit'`: the tool takes hosts in its own
    * arguments. `'independent'`: a call takes no target machine, because the
    * tool's effect does not depend on one, such as a planning, question or web
    * tool, or because the tool finds the machine it reads on its own. Calls to
-   * `'explicit'` and `'independent'` tools never target an environment, so
-   * they run under any environment selection and their `resolveEnvironment`
+   * `'explicit'` and `'independent'` tools never target a host, so
+   * they run under any host selection and their `resolveHost`
    * is not called. The declaration describes `execute`, so a copy that
    * replaces `execute` declares the mode of its own body.
    */
-  readonly environment?: ToolEnvironmentMode
+  readonly host?: ToolHostMode
   /**
-   * The definition an environment registry derived this entry from, such as
-   * a copy it offers in an execution environment. A consumer that recognizes
+   * The definition a host registry derived this entry from, such as
+   * a copy it offers on an execution host. A consumer that recognizes
    * its own entry, such as a PTC root's prompt sections, follows this chain.
    */
   readonly origin?: ToolDefinition
   /**
-   * Return the execution target of one call: its environment and working
-   * directory there. Set by the environment registry that offers the entry,
+   * Return the execution target of one call: its host and working
+   * directory there. Set by the host registry that offers the entry,
    * not by the tool. Preparation calls it once for a root call, after the
    * arguments are snapshotted, and binds the returned target to the execution
    * before `tools/pre-execute`; a program call inherits its parent's target
    * instead. A throw refuses the call before policy.
    * @param args - snapshotted call arguments.
    * @param exec - the call's identity, Agent, and model step.
-   * @returns the target, or undefined for the local environment.
+   * @returns the target, or undefined for the local host.
    */
-  resolveEnvironment?(args: unknown, exec: Readonly<ToolExecutionInput>): ToolEnvironmentTarget | undefined
+  resolveHost?(args: unknown, exec: Readonly<ToolExecutionInput>): ToolHostTarget | undefined
   /**
    * Pure synchronous classifier for overlap with sibling tool calls. Only
    * `true` opts in; omission, exceptions, non-`true` returns, and invalid
@@ -149,8 +149,8 @@ interface ToolDefinition extends ToolSchema {
 ```
 
 ```ts type-equiv
-/** How a tool relates to the machine a call runs on; see {@link ToolDefinition.environment}. */
-type ToolEnvironmentMode = 'bound' | 'explicit' | 'independent'
+/** How a tool relates to the machine a call runs on; see {@link ToolDefinition.host}. */
+type ToolHostMode = 'bound' | 'explicit' | 'independent'
 ```
 
 ```ts type-equiv
@@ -162,7 +162,7 @@ type ToolEnvironmentMode = 'bound' | 'explicit' | 'independent'
  * nearer same-name definition hides it. It keeps the prompt text that existing
  * tools had; adding guidance is discouraged, and a new tool puts what the
  * model needs into its description and parameter descriptions
- * ([rationale](../../../../.agents/notes/implemented/architecture/2026-11-19-composable-tool-registries.md)).
+ * ([rationale](../../../../.agents/notes/archived/architecture/2026-11-19-composable-tool-registries.md)).
  */
 interface ToolGuidance {
   /**
@@ -307,7 +307,7 @@ interface ToolRegistry {
 
 Each scope selects one **root** registry with `ctx.tools.setRoot()`, and `ctx.tools` routes to it. `ctx.tools.register()` and `include()` contribute to the calling scope; the contribution reaches the root that scope selects and every root selected below it, and roots that load later receive the contributions made before them. The nearest scope offering a name decides it, and a scope's restrictions apply to what it inherits; one scope offering two different definitions under one name, or an inclusion cycle, fails as `ToolCompositionError` (`INVALID_TOOL_COMPOSITION`). A registry lists every definition of a conflicting name, and only the place that decides the name fails on it: a nearer scope offering the name shadows the conflict, and a registration or inclusion fails only for the names it contributes. `ctx.tools.get()` and `getAll()` return the selected root's entries for the viewing scope. A native root offers every tool the scope sees as an entry; a PTC root binds them in programs and offers one entry, `run_code`, so under it `ctx.tools.getAll()` is `[run_code]`. The nearest root wins, and an unloaded root stays selected so lookups and calls fail as `ToolRegistryUnavailableError` (`TOOL_REGISTRY_UNAVAILABLE`) instead of reaching another root; a scope without any root fails the same way. A root must not include or read `ctx.tools`: `setRoot()` rejects such a root as `INVALID_TOOL_COMPOSITION`, and a root, or a registry the root includes, that reads it later fails the lookup or call that reaches the read the same way, while a registry included in `ctx.tools` that reads it fails as an inclusion cycle; a root selected again keeps its one inclusion of the registrations, and selecting or unloading a root emits `tools/change`. A registry can also be included as one tool: Standard includes CUA's private PTC registry, whose `cua_run_code` entry binds only `cua`.
 
-A tool section that is shown only while its tool is available is the definition's `guidance`; the filesystem, search, `apply_patch`, schedule, on-demand MCP catalog, and delegation sections are. `ctx.tools.register()` registers it in the same effect as the tool and renders it only while the viewing scope's registrations resolve that definition, which under the shipped Native and PTC roots means while the scope can call the tool directly or in programs, so a restriction or a nearer same-name definition hides it. Tools naming one `section` share it and must declare the same guidance, because the latest registration in the nearest registering scope decides it. Other tool sections, such as `tool:bash`, stay when their tool is restricted ([limitations](../../packages/core/tools/README.md#known-limitations-and-deferred-work)). New guidance is discouraged; a tool describes itself in its schema ([rationale](../../.agents/notes/implemented/architecture/2026-11-19-composable-tool-registries.md)). Guidance may mention another plugin's tool without checking whether it is registered.
+A tool section that is shown only while its tool is available is the definition's `guidance`; the filesystem, search, `apply_patch`, schedule, on-demand MCP catalog, and delegation sections are. `ctx.tools.register()` registers it in the same effect as the tool and renders it only while the viewing scope's registrations resolve that definition, which under the shipped Native and PTC roots means while the scope can call the tool directly or in programs, so a restriction or a nearer same-name definition hides it. Tools naming one `section` share it and must declare the same guidance, because the latest registration in the nearest registering scope decides it. Other tool sections, such as `tool:bash`, stay when their tool is restricted ([limitations](../../packages/core/tools/README.md#known-limitations-and-deferred-work)). New guidance is discouraged; a tool describes itself in its schema. Guidance may mention another plugin's tool without checking whether it is registered.
 
 Before each model step, AgentLoop captures `ctx.tools.getAll(agent)` as a `ToolStep`. The step's prompt declares those entries; its batch and nested program calls execute only them, and a PTC root pins the bindings it declares for the step. Calls to a same-name replacement or to a tool added while the model responds therefore fail as `UNKNOWN_TOOL` until the next step, and so do calls to a declared tool that its provider removes or withdraws for the Agent. A model-direct call to a tool the root binds only in programs fails as `UNKNOWN_TOOL` before `tools/pre-execute`, approval, guards, and execution wrappers, and the message names the entries the step can call, so the model sees the program entry. Dispatch runs exactly the definition captured when the call was prepared. Providers that offer a tool to individual Agents include an `AgentToolRegistry` and call `set(agent, names)` when the Agent's state changes; a step captures the tools set before it starts. Web tools update when the Agent's model route, a credential, or the Web providers change; Plan, Office, and Team update on their own state changes.
 
@@ -379,14 +379,14 @@ type ToolExecutionToken = symbol & { readonly [toolExecutionTokenBrand]: true }
  * The program execution a nested call runs under, carried by its
  * {@link ToolExecutionInput.parent}: the token that identifies the enclosing
  * execution, and the target that execution was prepared with, which the nested
- * call inherits. Undefined `environment` means the enclosing call runs on this
+ * call inherits. Undefined `host` means the enclosing call runs on this
  * machine, so the nested call stays here.
  */
 interface ToolCallParent {
   /** Opaque identity of the enclosing execution, for correlation only. */
   readonly token: ToolExecutionToken
-  /** Target the enclosing execution was prepared with; undefined for the local environment. */
-  readonly environment: ToolEnvironmentTarget | undefined
+  /** Target the enclosing execution was prepared with; undefined for the local host. */
+  readonly host: ToolHostTarget | undefined
 }
 ```
 
@@ -523,11 +523,11 @@ interface ToolExecution extends ToolExecutionInput {
    */
   readonly definition?: ToolDefinition
   /**
-   * Target this call runs in; undefined for the local environment. Fixed
+   * Target this call runs on; undefined for the local host. Fixed
    * before `tools/pre-execute`, so policy, approval, the tool body, and result
    * observers read the same value.
    */
-  readonly environment?: ToolEnvironmentTarget
+  readonly host?: ToolHostTarget
 }
 ```
 
@@ -665,7 +665,7 @@ Post-policy may replace either content or value, never both. Content replacement
 
 ## The enforced raw JSON Schema subset
 
-Raw schemas from subagents, workflows, MCP, and dynamic registrations use the wire-level counterpart of the author DSL. `assertSupportedJsonSchema()` accepts any JSON root, `validateJsonSchemaValue()` enforces it, and `JsonSchemaError` reports every unsupported or malformed schema path. The empty annotation-only node means unconstrained lossless JSON. `oneOf` requires at least two branches and a value must match exactly one. Consumers that still require an object root call `assertObjectJsonSchema()` and carry `ObjectJsonSchema`; this is how subagent/workflow caller-defined structured output remains object-rooted without restricting the shared vocabulary.
+Raw schemas from subagents, MCP, and dynamic registrations use the wire-level counterpart of the author DSL. `assertSupportedJsonSchema()` accepts any JSON root, `validateJsonSchemaValue()` enforces it, and `JsonSchemaError` reports every unsupported or malformed schema path. The empty annotation-only node means unconstrained lossless JSON. `oneOf` requires at least two branches and a value must match exactly one. Consumers that still require an object root call `assertObjectJsonSchema()` and carry `ObjectJsonSchema`; this is how caller-defined subagent output remains object-rooted without restricting the shared vocabulary.
 
 ```ts type-equiv
 /** Scalar JSON values supported by `enum` and `const`. */
@@ -723,7 +723,7 @@ How a tool wants its call shown in a UI (an editor tool-call card, a CLI log lin
 - `ToolCallView` (pending): `{ card: 'generic', title, kind?, rawInput?, content?, locations? }` (the default card; `locations` is `{ path, line? }[]` files the call reads/modifies, for editor follow-along), `{ card: 'terminal', title, description?, cwd? }` (a shell command → a terminal card), or `{ card: 'diff', title, diffs, locations? }` (a file create/modify → an inline diff card; `diffs` is `{ path, oldText, newText }[]`, `oldText: null` for a new file).
 - `ToolResultView` (completed): `{ card: 'generic', title?, content? }`, `{ card: 'terminal', title?, output?, exitCode?, signal? }` (the captured run output + exit; a capable UI shows an exit-status pill, while another may derive a fenced ` ```console ` fallback), `{ card: 'diff', title?, diffs }` (a completed file mutation → the change to show, typically the applied hunks with context lines computed from the before/after content, or a whole-file diff when there is no before-image), `{ card: 'search', shape, title?, truncated, total, … }` (a completed discovery search → grouped-by-file matches for `shape: 'matches'` (grep) or a flat path list for `shape: 'paths'` (glob); `truncated`/`total` report whether the inline result was capped so a UI never presents a partial result as complete; the view carries no result text — a UI without a search card falls back to the raw result content), `{ card: 'read', title?, path, offset, lines, totalLines, lang?, content? }` (a completed file read → a line-numbered, optionally syntax-highlighted code view; `offset` is the 1-based first line the window requested, kept even when `lines` is empty; `lang` is a language hint from the extension, and `content` is the envelope-stripped text a UI without read support falls back to), or `{ card: 'web', kind: 'search' | 'fetch', title?, … }` (a completed web retrieval; `kind: 'search'` carries the structured `sources`/`answer?`/`truncated`, `kind: 'fetch'` carries `url`/`statusCode`/`truncated`, and a UI without the `web` capability falls back to the raw result content — the body is not duplicated into the view). Completed views replace pending views, so mutation tools return a diff result even when it duplicates the call-time snippet; a search and a web retrieval have no `card` call-time analogue (their pending state stays a generic card, since the structured result exists only after `execute`).
 
-`ToolCallKind` (`'read' | 'edit' | 'delete' | 'move' | 'search' | 'execute' | 'fetch' | 'other'`) picks an icon on a generic card. `FileLocation` (`{ path, line? }`), `FileDiff` (`{ path, oldText, newText }`), and `ReadFileLine` (`{ number, text }`, one 1-based numbered line of a read window) are the shared file-card vocabulary. The design is pinned in [the render-intent-union Agent Note](../../.agents/notes/implemented/architecture/2026-07-02-tool-render-intent-union.md); host/client runtimes project this neutral vocabulary into their own views.
+`ToolCallKind` (`'read' | 'edit' | 'delete' | 'move' | 'search' | 'execute' | 'fetch' | 'other'`) picks an icon on a generic card. `FileLocation` (`{ path, line? }`), `FileDiff` (`{ path, oldText, newText }`), and `ReadFileLine` (`{ number, text }`, one 1-based numbered line of a read window) are the shared file-card vocabulary. Host/client runtimes project this neutral vocabulary into their own views; see the [tool authoring reference](../cookbook/adding-a-tool.md) for presentation authoring and Web Client rendering.
 
 The full presentation field docs live in [`packages/core/tools/src/presentation.ts`](../../packages/core/tools/src/presentation.ts). The `bash` schema and executor are on [shell.md](shell.md); generic background controls are on [jobs.md](jobs.md).
 
@@ -735,105 +735,144 @@ The full presentation field docs live in [`packages/core/tools/src/presentation.
 
 Generated from source by `scripts/gen-cordis-catalog.ts` (verified fresh by `pnpm run verify-cordis-catalog` in doc-sync; regenerate with `pnpm run gen-cordis-catalog`) — the language sides differ only in locale-specific paired document paths. Signature blocks use a `ts cordis-catalog` fence and keep the original source JSDoc; dispatch modes are defined in the [primer](../cordis-primer.md#dispatch-modes), and the framework-inherited `ctx` API lives in [cordis-api/inherited.md](../cordis-api/inherited.md).
 
-<a id="ctxenvironmentoption--environmentoptionservice"></a>
+<a id="ctxexechostoption--exechostoptionservice"></a>
 
-### `ctx.environmentOption` — `EnvironmentOptionService`
+### `ctx.execHostOption` — `ExecHostOptionService`
 
-Serves the New Session execution-environment option. The environments and the Session's selection come from `ctx.toolEnvironments`, whose `set()` validates the environment and its directory and appends the Session's `workspace-root/change`; the directory menu reads the environment through EnvironmentFiles.
+Serves remote workspaces. The hosts it offers are the registered execution hosts. Adding a workspace checks its directory on the host through ExecHostFiles and creates the placeholder directory the workspace registry adopts. A top-level Session whose header names a placeholder directory may use that workspace's host alone, recorded through `ctx.execHostPolicy`, which contacts no host; a Session that cannot be placed fails to start instead of running on the local machine in an empty directory.
 
 ```ts cordis-catalog
 /**
- * Read what the option shows for one Session: the execution environments its tool calls can run on, its current
- * selection, and the directory its directory menu starts at. A Host without the tool-environment service answers no
- * environments, which leaves the option hidden.
- * @param session - Session whose tool execution the option describes.
- * @param signal - request cancellation.
- * @returns the environments, the selection, and the Session's local directory.
- * @throws RemoteError `environmentOption/unavailable` when the Host runs no working-directory service.
+ * Follow the execution hosts a person can choose: the list now, then the list after each registration or removal
+ * of a host and after the exec-host-policy service or the execution-host registry loads or unloads. A Host without
+ * the exec-host-policy service lists none, because no Session could use one. The stream ends when this plugin
+ * unloads.
+ * @param signal - ends the stream.
+ * @returns a stream of the listed execution hosts, each list in registration order.
  */
-@Remote // oxlint-disable-next-line typescript/require-await -- async keeps a refused or cancelled request a rejection, as Remote callers expect async state(session: Session, signal: AbortSignal): Promise<EnvironmentState>
+@Remote({ mode: 'stream' }) async* watchHosts(signal: AbortSignal): AsyncIterable<readonly ExecHostOptionHost[]>
 
 /**
- * List one directory of an execution environment, as the browser dialog lists it.
- * @param handle - environment handle from {@link EnvironmentState.hosts}.
- * @param path - absolute directory to list.
+ * Open or reuse one execution host's connection, so the directory browser that follows it reads an already
+ * connected host. The stream ends once the connection is open, at once when it already is, and carries what the open
+ * reports from the moment this call joins it.
+ * @param handle - execution host handle from {@link watchHosts}.
+ * @param signal - abort while connecting.
+ * @returns the stages the open enters and the lines of its diagnostic log, in order.
+ * @throws RemoteError `execHostOption/unknown-host` when no listed execution host has the handle, or
+ *   `execHostOption/unavailable` when the host cannot be reached or the Host runs no exec-host-policy service or
+ *   execution-host registry.
+ */
+@Remote({ mode: 'stream' }) async* connect(handle: string, signal: AbortSignal): AsyncIterable<ExecHostOptionConnectProgress>
+
+/**
+ * List one directory of an execution host, as the browser dialog lists it. Omitting `path` lists the execution host's
+ * home directory.
+ * @param handle - execution host handle from {@link watchHosts}.
+ * @param path - absolute directory to list, or undefined for the execution host's home directory.
  * @param signal - aborts the read.
- * @returns the canonical directory, its breadcrumb ancestry, and its direct subdirectories in name order.
- * @throws RemoteError `environmentOption/unknown-host` when no environment has the handle,
- *   `environmentOption/not-a-directory` when the path is missing or is not a directory, or
- *   `environmentOption/unavailable` when the environment cannot be reached or the Host runs no environment registry.
+ * @returns the canonical directory, the execution host's home anchor, its breadcrumb ancestry, and its
+ *   direct subdirectories in name order.
+ * @throws RemoteError `execHostOption/unknown-host` when no listed execution host has the handle,
+ *   `execHostOption/not-a-directory` when the path is missing or is not a directory, or
+ *   `execHostOption/unavailable` when the execution host cannot be reached or the Host runs no exec-host-policy
+ *   service or execution-host registry.
  */
-@Remote async listDirectories(handle: string, path: string, signal: AbortSignal): Promise<EnvironmentListing>
+@Remote async listDirectories(handle: string, path: string | undefined, signal: AbortSignal): Promise<ExecHostOptionListing>
 
 /**
- * Record the execution environment and directory one Session's following tool calls run in. The Session's local
- * directory does not move: relative tool paths resolve against `cwd` in that environment instead.
- * @param session - Session whose tool calls move.
- * @param handle - environment handle from {@link EnvironmentState.hosts}.
- * @param cwd - absolute directory in that environment.
+ * Create the workspace directory of one directory on an execution host, or find the one created before. The
+ * directory is checked on the host first, without listing it. The returned local directory is empty and stands for
+ * the remote one: a caller registers it with the workspace registry like any folder, and each new Session started
+ * in it runs its tool calls on that host. It carries the remote directory's name, so the workspace registry titles
+ * the workspace like one of a local folder; the root directory of a host, which has no name, carries the host's
+ * display name at the time of the first call.
+ * @param handle - execution host handle from {@link watchHosts}.
+ * @param cwd - absolute directory on that execution host.
  * @param signal - request cancellation.
- * @returns the committed selection, with the canonical directory the environment reported.
- * @throws RemoteError `environmentOption/unknown-host` when no environment has the handle,
- *   `environmentOption/refused` when the Host refuses the selection, such as for a Session that has used the worktree
- *   plugin, or `environmentOption/unavailable` when the environment could not check the directory or the Host runs no
- *   tool-environment service.
+ * @returns the local directory that stands for the canonical directory the execution host reported.
+ * @throws RemoteError `execHostOption/unknown-host` when no listed execution host has the handle,
+ *   `execHostOption/not-a-directory` when the path is missing or is not a directory on the host,
+ *   `execHostOption/unavailable` when the execution host cannot be reached or the Host runs no exec-host-policy
+ *   service or execution-host registry, or `execHostOption/workspace-failed` when the local directory cannot be
+ *   created.
  */
-@Remote async setSelection(session: Session, handle: string, cwd: string, signal: AbortSignal): Promise<EnvironmentSelection>
-
-/**
- * Record that one Session's following tool calls run on the local machine, which keeps the Session's local directory.
- * A Session already on the local machine records nothing.
- * @param session - Session whose tool calls return to the local machine.
- * @param signal - request cancellation.
- * @throws RemoteError `environmentOption/refused` when the Host refuses the change, such as for a Session that has
- *   used the worktree plugin, or `environmentOption/unavailable` when the Host runs no tool-environment service.
- */
-@Remote async clearSelection(session: Session, signal: AbortSignal): Promise<void>
+@Remote async createWorkspace(handle: string, cwd: string, signal: AbortSignal): Promise<ExecHostOptionWorkspace>
 ```
 
-Types: [Session](session.md)
+Source: [`packages/experimental/client-ui-exec-host/src/index.ts`](../../packages/experimental/client-ui-exec-host/src/index.ts)
 
-Source: [`packages/experimental/client-ui-environment/src/index.ts`](../../packages/experimental/client-ui-environment/src/index.ts)
+<a id="ctxexechostpolicy--exechostpolicyservice"></a>
 
-<a id="ctxtoolenvironments--toolenvironmentservice"></a>
+### `ctx.execHostPolicy` — `ExecHostPolicyService`
 
-### `ctx.toolEnvironments` — `ToolEnvironmentService`
-
-Reads and records the host a Session's tool calls run on.
+Reads and records the hosts a Session's tool calls may run on and the one they run on, and reports whether its model can reach more than one of them. No operation contacts a host.
 
 ```ts cordis-catalog
 /**
- * List the hosts a Session's tool calls can run on, as configured right now.
- * @returns the local host first, then the registered environments in registration order.
- * @throws EnvironmentAliasConflictError when a registered environment handle equals the local alias.
+ * Read whether the model of one Session can run tool calls on more than one machine: with `change_host` in the
+ * switch style, the host argument in the parameter style, or prefixed tools in the prefix style. Plugins that
+ * build model context read it: when the model can, they name the host of each path; when it cannot, a selected
+ * execution host is the Agent's only machine. The answer is the length of the Session's allowed hosts alone, not
+ * the machine its calls run on. With one listed machine the switch style offers neither host tool, so while the
+ * selection is outside the list, the calls that follow it are refused until a Host operation selects the listed
+ * machine; the parameter and prefix styles decide each call by its host argument or prefixed name.
+ * @param session - Session whose allowed hosts decide.
+ * @returns whether the Session's allowed hosts hold more than one machine.
  */
-hosts(): readonly ToolEnvironmentHost[]
+canSwitchHosts(session: Session): boolean
 
 /**
- * Read the host one Session's following tool calls run on.
+ * Read the machines one Session's tool calls may run on.
+ * @param session - Session whose list is read.
+ * @returns the list {@link setAllowedHosts} last recorded; the local machine alone before any.
+ */
+allowedHosts(session: Session): readonly AllowedHost[]
+
+/**
+ * Replace the machines one Session's tool calls may run on. The call records the list and nothing else: it
+ * contacts no host, checks neither that an execution host is registered nor that its directory exists, and leaves
+ * the host the Session's calls run on unchanged, so calls on a machine the new list lacks are refused until
+ * {@link setCurrentHost} or the model selects a listed one. A caller that takes a host or a directory from outside this
+ * process checks it before this call. A list equal to the recorded one, with the same machines and directories in
+ * the same order, records nothing.
+ * @param session - Session whose list changes.
+ * @param hosts - the complete list. Each machine appears once: the local machine, or an execution host by `id`,
+ *   which is at least one character, with the directory relative paths resolve against there.
+ * @throws ExecHostSelectionError when the list is empty, names the local machine or one execution host more than
+ *   once, or carries an execution host with an empty `id`; nothing is recorded.
+ */
+setAllowedHosts(session: Session, hosts: readonly AllowedHost[]): void
+
+/**
+ * Read the machine one Session's tool calls run on.
  * @param session - Session whose selection is read.
- * @returns the selected host and directory, or undefined while the local host is selected.
+ * @returns the local machine, or the selected execution host with its directory, as
+ *   `ctx.workingDirectory.host(session)` reports it.
  */
-selectionOf(session: Session): ToolEnvironmentSelection | undefined
+currentHost(session: Session): AllowedHost
 
 /**
- * Record the host one Session's following tool calls run on. The switch style reads it for every call prepared
- * afterwards, so a Host plugin can select a host for a new Session; the Session's local working directory is kept.
- * @param session - Session whose selection changes.
- * @param target - host and absolute directory in it, or undefined to select the local host.
- * @returns the committed selection, or undefined for the local host.
- * @throws WorktreeSessionError when the Session has used the worktree plugin, whose checkouts are local directories.
- * @throws ToolEnvironmentSelectionError when the host is the local one, the directory is not absolute, or the
- *   host reports no such directory.
- * @throws EnvironmentAliasConflictError when a registered environment handle equals the local alias.
- * @throws the caller's abort reason.
+ * Run one Session's following tool calls on one of the machines it may use. The call contacts no host and checks
+ * no directory. It records the selection through `ctx.workingDirectory.setHost()`, which keeps the Session's local
+ * working directory and orders the call with the Session's directory moves. A Session whose calls already run on
+ * that listed machine, in that directory for an execution host, records nothing. The machine must be in the
+ * Session's allowed hosts: the call changes the selection and never the list.
+ * @param agent - Agent of the Session whose selection changes.
+ * @param host - the local machine, or an execution host the Session's allowed hosts hold, with the absolute
+ *   directory relative paths resolve against there. The directory is recorded as given and may differ from the
+ *   one the list names.
+ * @param signal - cancellation before the selection is recorded.
+ * @throws ExecHostSelectionError when the Session's allowed hosts do not hold the machine; nothing is recorded.
+ * @throws the rejection of a `working-directory/access` listener, for example the worktree plugin's
+ *   `WORKTREE_HOST_UNSUPPORTED` while the Session's directory is in a worktree; nothing is recorded.
  */
-async set(session: Session, target: ToolEnvironmentSelection | undefined): Promise<ToolEnvironmentSelection | undefined>
+async setCurrentHost(agent: Agent, host: AllowedHost, signal?: AbortSignal): Promise<void>
 ```
 
-Types: [Session](session.md)
+Types: [Agent](core.md) · [Session](session.md)
 
-Source: [`packages/experimental/tool-environment/src/service.ts`](../../packages/experimental/tool-environment/src/service.ts)
+Source: [`packages/experimental/exec-host-policy/src/service.ts`](../../packages/experimental/exec-host-policy/src/service.ts)
 
 <a id="ctxtools--toolsservice"></a>
 
@@ -929,20 +968,20 @@ getAll(scope?: ScopeKey): readonly ToolDefinition[]
 setRoot(registry: ToolRegistry): () => void
 
 /**
- * Select the environment registry for the calling scope and the scopes
+ * Select the execution host registry for the calling scope and the scopes
  * below it without their own. `ctx.tools` includes the root each viewing
  * scope selects in it, resolved at every query, so it stays above any root
  * the scope selects, including one that loads later or reloads; lookups,
  * declarations, and calls then go through it. It offers the root's entries
- * in execution environments, such as copies with `resolveEnvironment` whose
+ * on execution hosts, such as copies with `resolveHost` whose
  * `origin` names the root's definition, and must not read `ctx.tools`.
  * Selecting or removing it emits `tools/change`.
- * @param registry - the environment registry; its `include()` receives, once, a view of the root each scope selects.
+ * @param registry - the execution host registry; its `include()` receives, once, a view of the root each scope selects.
  * @returns the effect disposer that removes the registry and its inclusion.
- * @throws Error when the calling scope already has an environment registry.
+ * @throws Error when the calling scope already has a host registry.
  * @throws ToolCompositionError when the registry reads `ctx.tools` or offers conflicting entries for the calling scope's root.
  */
-setEnvironments(registry: ToolRegistry): () => void
+setHosts(registry: ToolRegistry): () => void
 
 /**
  * Execute a complete batch of calls to the entries of the root the Agent

@@ -1,7 +1,7 @@
 ---
 title: "SSH"
 source: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/ssh.md
-fetched: 2026-10-14
+fetched: 2026-12-19
 ---
 # SSH
 
@@ -30,8 +30,6 @@ Administrative deadlines bound individual RPC observations; they do not replace 
 ## Composition scope
 
 Headless records and checks Session cwd through the mounted filesystem provider. Remote FS, Bash, terminal, LSP and PTC consumers can therefore share those coordinates. Web workspace views that assume host filesystem access need separate integration; replacing providers alone does not make those views remote-aware.
-
-See the [decision record](../../.agents/notes/implemented/architecture/2026-09-11-posix-ssh-runtime.md) for the alternatives and verification obligations.
 
 ## Connection API
 

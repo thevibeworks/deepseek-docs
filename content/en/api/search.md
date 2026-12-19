@@ -2,7 +2,7 @@
 title: "Search"
 description: "Search the web for a query and return a ranked list of structured results. See the [Search & Fetch guide](/guides/search) for supported query operators, error handling, and billing."
 source: https://api-docs.deepseek.com/api/search/
-fetched: 2026-12-08
+fetched: 2026-12-19
 ---
 
 # Search
@@ -23,9 +23,9 @@ Search the web for a query and return a ranked list of structured results. See t
 
 **Minimum characters:** `1`
 
-**Maximum characters:** `128`
+**Maximum characters:** `10000`
 
-The search query. Supports operators such as `site:`, `-site:`, and quoted phrases. Must contain 1 to 128 Unicode characters and cannot be all whitespace.
+The search query. Supports operators such as `site:`, `-site:`, and quoted phrases. Must contain 1 to 10000 Unicode characters and cannot be all whitespace.
 
 **count** integer
 
@@ -39,9 +39,9 @@ The number of results to return, between 1 and 50. Defaults to 10.
 
 **Minimum characters:** `1`
 
-**Maximum characters:** `128`
+**Maximum characters:** `10000`
 
-The user's original question that triggered the search, between 1 and 128 characters. Providing it can improve query understanding. `null` is treated as not provided.
+The user's original question that triggered the search, between 1 and 10000 characters. Providing it can improve query understanding. `null` is treated as not provided.
 
 **localization** string
 

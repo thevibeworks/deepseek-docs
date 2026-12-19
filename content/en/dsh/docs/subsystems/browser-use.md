@@ -1,7 +1,7 @@
 ---
 title: "Browser use"
 source: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/browser-use.md
-fetched: 2026-09-18
+fetched: 2026-12-19
 ---
 # Browser use
 
@@ -40,8 +40,6 @@ If an attachment is busy, that activation continues without the browser and does
 Provider tools use the normal DSH execution pipeline and Session log. The providers own their tool schemas, result rendering, image support, configuration, and upstream limitations; the shared service adds no model-visible content. Stagehand's AI-assisted operations use its explicitly configured native model while DSH retains the task loop. DSH model routing, credential reuse, underlying inference request/response capture, and integration into Session usage accounting are deferred; returned SDK data and metadata remain ordinary logged tool results.
 
 Browser MCP connections also expose [resources and server instructions](mcp.md). Resource calls addressed to a browser server use its Session queue and reject other Sessions; server instructions are assembled only for its owning Session.
-
-The [decision record](../../.agents/notes/implemented/architecture/2026-09-12-browser-use-provider-registration.md) explains the registration-only service and per-Session ownership.
 
 <!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->
 

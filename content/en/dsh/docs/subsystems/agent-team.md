@@ -1,13 +1,13 @@
 ---
 title: "Agent Teams"
 source: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/agent-team.md
-fetched: 2026-12-08
+fetched: 2026-12-19
 ---
 # Agent Teams
 
 English | [中文](agent-team.zh.md)
 
-Types shared by the shared task board, model tools, and host adapters. The [task-board wait decision](../../.agents/notes/implemented/architecture/2026-10-19-team-task-board-inbox.md) owns coordination semantics; this page records durable and client-visible forms from [`packages/team/agent-team/src/types.ts`](../../packages/team/agent-team/src/types.ts).
+Types shared by the shared task board, model tools, and host adapters. The [package README](../../packages/team/agent-team/README.md) owns coordination semantics; this page records durable and client-visible forms from [`packages/team/agent-team/src/types.ts`](../../packages/team/agent-team/src/types.ts).
 
 ## Identity and historical roster
 

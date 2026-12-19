@@ -2,7 +2,7 @@
 title: "网页搜索与抓取"
 description: "Search 接口和 Fetch 接口为 Agent 与 RAG 应用提供实时网页内容："
 source: https://api-docs.deepseek.com/zh-cn/guides/search/
-fetched: 2026-12-08
+fetched: 2026-12-19
 ---
 
 # 网页搜索与抓取
@@ -80,9 +80,9 @@ for result in response.json()["results"]:
 
 | 字段 | 类型 | 必填 | 默认值 | 说明 |
 | --- | --- | --- | --- | --- |
-| `query` | string | 是 | - | 搜索词，1～128 个 Unicode 字符，不能全为空白，支持下方列出的搜索语法。 |
+| `query` | string | 是 | - | 搜索词，1～10000 个 Unicode 字符，不能全为空白，支持下方列出的搜索语法。 |
 | `count` | integer | 否 | `10` | 返回条数，1～50。 |
-| `ori_question` | string | 否 | - | 触发搜索的用户原始问题，1～128 个字符，有助于更好地理解搜索意图，传 `null` 视为未提供。 |
+| `ori_question` | string | 否 | - | 触发搜索的用户原始问题，1～10000 个字符，有助于更好地理解搜索意图，传 `null` 视为未提供。 |
 | `localization` | string | 否 | `""` | 用于优先返回本地化搜索结果的 IP 地址。 |
 | `need_content` | boolean | 否 | `false` | 是否在 `content` 中返回网页正文，为 `false` 时 `content` 恒为空字符串。 |
 

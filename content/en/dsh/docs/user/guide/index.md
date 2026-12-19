@@ -1,7 +1,7 @@
 ---
 title: "Use the Web UI"
 source: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/index.md
-fetched: 2026-12-08
+fetched: 2026-12-19
 ---
 # Use the Web UI
 
@@ -30,6 +30,8 @@ The agent can read and edit workspace files, run commands, delegate work, and ma
 ## Continue
 
 - [Configure models](./providers.md)
+- [Import DeepSeek chats](./deepseek-chat-import.md)
+- [Use computer use](./computer-use.md)
 - [Send messages between Sessions](../session-control.md)
 - [Use the Python SDK](./python-sdk.md)
 - [Publish the Web UI behind a reverse proxy](./public-deployments.md)

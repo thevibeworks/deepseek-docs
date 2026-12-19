@@ -1,7 +1,7 @@
 ---
 title: "Read-aloud"
 source: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/read-aloud.md
-fetched: 2026-12-08
+fetched: 2026-12-19
 ---
 # Read-aloud
 
@@ -36,10 +36,6 @@ The browser owns playback and pacing. One `AudioContext` per reading plays frame
 ## Failures
 
 A failed segment ends the reading after the audio already received has played. The Client shows the failure class in a toast. After a failure that may pass, the next click on the same reply continues at the failed segment, so audio that was already heard is not synthesized again. A range that is no longer a segment of the message, or a voice the provider no longer offers, as after a configuration change, is refused as `readAloud/stale-plan`.
-
-## Design rationale
-
-The [segment pacing decision](../../.agents/notes/implemented/feature/2026-11-23-read-aloud-segment-pacing.md) explains why pacing is by segment, why the browser drives it, and why the Host converts Markdown itself.
 
 <!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->
 

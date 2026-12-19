@@ -1,13 +1,13 @@
 ---
 title: "Persistent PTY Sessions"
 source: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/terminal.md
-fetched: 2026-11-15
+fetched: 2026-12-19
 ---
 # Persistent PTY Sessions
 
 English | [中文](terminal.zh.md)
 
-Types shared by PTY backends, `ctx.terminals`, and the model-facing consumer. The [persistent PTY Agent Note](../../.agents/notes/implemented/feature/2026-07-16-persistent-pty-sessions.md) owns the rationale; this page records the cross-package vocabulary from [`packages/terminal/terminal/src/types.ts`](../../packages/terminal/terminal/src/types.ts).
+Types shared by PTY backends, `ctx.terminals`, and the model-facing consumer. See the [`terminal/` package family](../../packages/terminal/README.md) for package roles and composition; this page records the cross-package vocabulary from [`packages/terminal/terminal/src/types.ts`](../../packages/terminal/terminal/src/types.ts).
 
 ## Identity and readiness
 
@@ -48,6 +48,8 @@ interface TerminalBackendSession {
   readonly motd: string
   /** Top-level process id when one exists. */
   readonly pid?: number
+  /** Who can write to the session now, for a backend whose sessions the user can take over; read at each snapshot. */
+  readonly control?: TerminalSessionControl
   /** Start one exclusive send operation. */
   startSend(request: TerminalSendRequest): TerminalSendOperation
   /** Read one bounded page from retained scrollback. */

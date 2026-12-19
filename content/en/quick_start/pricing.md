@@ -2,7 +2,7 @@
 title: "Models & Pricing"
 description: "Model prices are listed per 1M tokens. A token, the smallest unit of text that the model recognizes, can be a word, a number, or even a punctuation mark. We bill model usage based on the total number of input and output tokens by the model."
 source: https://api-docs.deepseek.com/quick_start/pricing/
-fetched: 2026-12-08
+fetched: 2026-12-19
 ---
 
 # Models & Pricing
@@ -18,7 +18,7 @@ Model prices are listed per 1M tokens. A token, the smallest unit of text that t
 | MODEL | | | deepseek-flash(1) | deepseek-v4-pro |
 | BASE URL (OpenAI Format) | | | <https://api.deepseek.com> | |
 | BASE URL (Anthropic Format) | | | <https://api.deepseek.com/anthropic> | |
-| MODEL VERSION | | | DeepSeek-V4.1-Flash-1017 | DeepSeek-V4-Pro-0813 |
+| MODEL VERSION | | | DeepSeek-V4.1-Flash-1214 | DeepSeek-V4-Pro-0813 |
 | THINKING MODE | | | Supports both non-thinking and thinking (default) modes See [Thinking Mode](../guides/thinking_mode.md) for how to switch | |
 | CONTEXT LENGTH | | | 1M | |
 | MAX OUTPUT | | | MAXIMUM: 384K | |
@@ -37,7 +37,7 @@ Model prices are listed per 1M tokens. A token, the smallest unit of text that t
 | PEAK | $1.2 | $3.96 |
 | Concurrency Limit(3) | | | 2500 | 500 |
 
-(1) Use `deepseek-flash` as the model name. The legacy names `deepseek-v4-flash` and `deepseek-v4-flash-vision-exp` are still accepted, but the corresponding models have been retired, their requests are served by the DeepSeek-V4.1-Flash-1017 model and billed at the Flash price.
+(1) Use `deepseek-flash` as the model name. It is now served by DeepSeek-V4.1-Flash-1214, and the calling method remains unchanged. The legacy names `deepseek-v4-flash` and `deepseek-v4-flash-vision-exp` are still accepted, but the corresponding models have been retired, their requests are served by the DeepSeek-V4.1-Flash-1214 model and billed at the Flash price.
 
 (2) Off-peak rates are half of the peak rates. Peak hours are 01:00 - 04:00 and 06:00 - 10:00 UTC, Monday through Friday, excluding Chinese public holidays. All other hours are off-peak, including weekends and Chinese public holidays in full.
 
