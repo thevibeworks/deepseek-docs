@@ -26,6 +26,7 @@ concurrency:
 permissions:
   contents: write
   pull-requests: write
+  issues: write   # ci-alert.sh: the failure tracking issue
 
 jobs:
   fetch:
@@ -108,6 +109,7 @@ jobs:
       # matches both siblings, and triage runs only when a document changed,
       # so the extra depth is paid rarely.
       - name: Agent triage (claude-opus-5-5)
+        id: claude
         if: steps.diff.outputs.newsworthy == 'true'
         uses: anthropics/claude-code-action@v1.0.237
         with:
@@ -197,11 +199,20 @@ jobs:
             # git; the phone only rings when a document actually changed.
             [ "${NEWSWORTHY:-true}" = "true" ] || return 0
             [ -n "${BARK_SERVER:-}" ] && [ -n "${BARK_KEY:-}" ] || return 0
-            jq -n --arg k "$BARK_KEY" --arg t "DeepSeek docs updated" \
+            # Bark answers a dead key with HTTP 400 and {"code":400,...}, which
+            # curl -sS treats as success; claude-code-docs pinged no one that
+            # way for two months, every run green. So the reply is read, and a
+            # ping no device received turns the run red (ci-alert.sh files it).
+            # The commit or PR has already landed by the time this runs.
+            RESP=$(jq -n --arg k "$BARK_KEY" --arg t "DeepSeek docs updated" \
               --arg b "${TITLE}"$'\n\n'"${PAGES}" --arg u "$1" \
               '{device_key:$k, title:$t, body:$b, url:$u, group:"DeepSeek Docs"}' \
-            | curl -sS -X POST "$BARK_SERVER/push" -H 'Content-Type: application/json' -d @- \
-            || echo "::warning::bark notification failed (sync itself is fine)"
+            | curl -sS -X POST "$BARK_SERVER/push" -H 'Content-Type: application/json' -d @-) || RESP=""
+            if [ "$(jq -r '.code // empty' <<< "$RESP" 2>/dev/null)" != "200" ]; then
+              echo "::error::bark: the ping for $1 reached no device: ${RESP:-no reply}"
+              echo "ALERT_NOTE=Bark reached no device; the change landed: $1" >> "$GITHUB_ENV"
+              exit 1
+            fi
           }
           # No triage ran for a metadata-only run, so do not go looking for
           # a decision and do not warn about its absence -- that is the
@@ -304,9 +315,61 @@ jobs:
             echo "every source fetched within the last 7 days"
           fi
 
-      # Same pattern as claude-code-docs: a failed sync run pushes to the
-      # phone instead of rotting silently in the Actions tab.
-      - name: Alert on failure
+      # Why the run failed, for the tracking issue: quota (capacity, nothing
+      # here fixes it) or a defect. An expired token is a defect, and the
+      # run page names it, since nothing else would.
+      - name: Classify the failure
+        id: why
+        if: failure()
+        run: |
+          reason=defect
+          note="${ALERT_NOTE:-}"
+          f="${{ steps.claude.outputs.execution_file }}"
+          if [ -n "$f" ] && [ -f "$f" ]; then
+            last_result=$(grep -Eo '"result": *"[^"]{0,300}' "$f" | tail -1 || true)
+            api_status=$(grep -Eo '"api_error_status": *[0-9]+' "$f" | tail -1 || true)
+            echo "final result: ${last_result:-<none>}"
+            if echo "$last_result" | grep -Eqi '(spending cap|session limit|usage limit|rate limit)' \
+               || echo "$api_status" | grep -Eq '429'; then
+              reason=quota
+              echo "::warning::out of Claude quota -- capacity, not a defect"
+            fi
+            if echo "$api_status" | grep -Eq '401'; then
+              note="Claude rejected this repo's CLAUDE_CODE_OAUTH_TOKEN (401): run \`claude setup-token\` and update the repo secret"
+              echo "::error::$note"
+            fi
+          fi
+          echo "reason=$reason" >> "$GITHUB_OUTPUT"
+          { echo "note<<EOF_NOTE"; echo "$note"; echo "EOF_NOTE"; } >> "$GITHUB_OUTPUT"
+
+      # The issue is the alert that cannot die quietly: it needs only the
+      # built-in token. If the job failed before checkout, fetch the script.
+      - name: Alert on failure (tracking issue)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REASON: ${{ steps.why.outputs.reason }}
+          NOTE: ${{ steps.why.outputs.note }}
+        run: |
+          s=.github/scripts/ci-alert.sh
+          if [ ! -f "$s" ]; then
+            s=$RUNNER_TEMP/ci-alert.sh
+            gh api "repos/$GITHUB_REPOSITORY/contents/.github/scripts/ci-alert.sh" \
+              -H 'Accept: application/vnd.github.raw' > "$s"
+          fi
+          bash "$s" open "${{ github.run_id }}" "${REASON:-defect}" "$NOTE"
+
+      # Only a run that went through triage and published may clear it: a
+      # no-change or bookkeeping-only run never calls Claude, so it proves
+      # nothing about an expired token, and closing on it would flap.
+      - name: Clear alert on success
+        if: success() && steps.diff.outputs.newsworthy == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/ci-alert.sh close
+
+      # Kept alongside the issue: a failed sync run also pushes to the phone.
+      - name: Alert on failure (Bark)
         if: failure()
         env:
           BARK_SERVER: ${{ secrets.BARK_SERVER }}
