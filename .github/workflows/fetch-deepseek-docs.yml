@@ -100,24 +100,24 @@ jobs:
       # because its blast radius is nil -- every side effect (commit, push,
       # PR) lives in the deterministic Publish step below.
       #
-      # Claude Opus 5.5 on the repo's CLAUDE_CODE_OAUTH_TOKEN (shadows the
+      # Claude Opus 5.6 on the repo's CLAUDE_CODE_OAUTH_TOKEN (shadows the
       # org secret of the same name), as in claude-code-docs and
-      # claude-reads-hn. The pin moves with the model: v1.0.168 ships Claude
-      # Code 2.1.204, too old for Opus 5.5 (needs 2.1.280); v1.0.237 is what
-      # claude-code-docs runs this same decide-then-publish job on. Effort
-      # is explicit because Claude Code starts Opus 5.5 at medium; high
-      # matches both siblings, and triage runs only when a document changed,
-      # so the extra depth is paid rarely.
-      - name: Agent triage (claude-opus-5-5)
+      # claude-reads-hn. The pin moves with the model: v1.0.237 ships Claude
+      # Code 2.1.285, which runs Opus 5.6 in a 200k window; v1.0.298 ships
+      # 2.1.345, which gives it the full 1M. Effort is explicit because
+      # Claude Code starts Opus 5.6 at medium; high matches both siblings,
+      # and triage runs only when a document changed, so the extra depth is
+      # paid rarely.
+      - name: Agent triage (claude-opus-5-6)
         id: claude
         if: steps.diff.outputs.newsworthy == 'true'
-        uses: anthropics/claude-code-action@v1.0.237
+        uses: anthropics/claude-code-action@v1.0.298
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           show_full_output: true
           claude_args: |
-            --model claude-opus-5-5
+            --model claude-opus-5-6
             --effort high
             --dangerously-skip-permissions
           prompt: |
