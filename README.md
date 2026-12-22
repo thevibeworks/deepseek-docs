@@ -131,7 +131,7 @@ runs four times a day, at claude-reads-hn's slots (09:17 / 14:17 / 19:17 /
 00:17 +8; GitHub starts scheduled runs hours late, so treat these as the
 earliest a slot can run): fetch (dsh from GitHub/npm, the FAQ, then the
 api-docs site),
-then hand the diff to Claude Code on Claude Opus 5.5 (`--effort high`,
+then hand the diff to Claude Code on Claude Opus 5.6 (`--effort high`,
 authenticated with a `CLAUDE_CODE_OAUTH_TOKEN` repo secret). The agent
 only classifies the change and writes decision
 files; a deterministic bash step publishes -- minor changes commit
