@@ -43,6 +43,7 @@ import os
 import posixpath
 import re
 import sys
+import time
 from datetime import date
 from pathlib import Path
 
@@ -67,8 +68,31 @@ def gh_headers() -> dict:
     return h
 
 
+def fetch(client: httpx.Client, url: str, headers: dict | None = None) -> httpx.Response:
+    """GET, waiting out what passes on its own: 429, 5xx, a dropped connection.
+
+    One run makes ~570 requests to raw.githubusercontent.com. On 2026-12-24 a
+    single 429 among them failed the whole sync.
+    """
+    for wait in (2, 5, 15, 30, None):
+        try:
+            resp = client.get(url, headers=headers or {"User-Agent": UA})
+            if wait is None or not (resp.status_code == 429 or resp.status_code >= 500):
+                return resp
+            why = f"HTTP {resp.status_code}"
+            after = resp.headers.get("retry-after", "")
+            if after.isdigit():
+                wait = min(max(wait, int(after)), 60)
+        except httpx.TransportError as e:
+            if wait is None:
+                raise
+            why = type(e).__name__
+        print(f"  {why}, retrying in {wait}s: {url}", file=sys.stderr)
+        time.sleep(wait)
+
+
 def get_json(client: httpx.Client, url: str, headers: dict | None = None) -> dict:
-    resp = client.get(url, headers=headers or {"User-Agent": UA})
+    resp = fetch(client, url, headers)
     resp.raise_for_status()
     return resp.json()
 
@@ -98,8 +122,8 @@ def tag_guides(client: httpx.Client, version: str) -> set[str] | None:
     """Upgrade guides in the git tag a published version was cut from, or None
     while that tag does not exist: npm publishes before the tag is pushed
     (0.2.1-rc.4 reached npm 2026-10-26T15:28Z with no tag for hours)."""
-    resp = client.get(f"{API}/repos/{REPO}/git/trees/dsh-v{version}?recursive=1",
-                      headers=gh_headers())
+    resp = fetch(client, f"{API}/repos/{REPO}/git/trees/dsh-v{version}?recursive=1",
+                 gh_headers())
     if resp.status_code == 404:
         return None
     resp.raise_for_status()
@@ -265,8 +289,7 @@ def main() -> int:
 
         pages: dict[str, tuple[str, str]] = {}  # rel -> (text, source url)
         for repo_path in doc_paths:
-            resp = client.get(f"{RAW}/{REPO}/{branch}/{repo_path}",
-                              headers={"User-Agent": UA})
+            resp = fetch(client, f"{RAW}/{REPO}/{branch}/{repo_path}")
             resp.raise_for_status()
             rel = repo_path_to_rel(repo_path)
             pages[rel] = (render_doc(resp.text, repo_path, branch),
