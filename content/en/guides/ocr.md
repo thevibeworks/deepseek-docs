@@ -2,7 +2,7 @@
 title: "OCR"
 description: "The OCR API recognizes the text in a PDF, Word or PowerPoint document or in an image, and returns the result page by page. The file is not stored in the Files API and is not passed to a chat model. To have the model answer questions about a document instead, see File Parsing."
 source: https://api-docs.deepseek.com/guides/ocr/
-fetched: 2026-12-08
+fetched: 2026-12-25
 ---
 
 # OCR
@@ -46,6 +46,16 @@ curl https://api.deepseek.com/v1/tools/ocr \
 
 While the file is being recognized, the service sends newline characters to keep the connection alive, then sends the result as one JSON object. The newlines are leading whitespace, so the whole response body can be parsed as JSON.
 
+| Field | Description |
+| --- | --- |
+| `id` | The recognition ID |
+| `purpose` | The `purpose` of the request |
+| `page_count` | The number of pages, equal to the length of `pages` |
+| `pages[].index` | The page number, starting from 0 |
+| `pages[].text` | The raw model output for the page, without any cleanup |
+| `pages[].finish_reason` | `stop`, or `length` when the output reached the limit and the page text is incomplete |
+| `usage` | The input and output tokens of all pages, for reference only; not used for billing |
+
 ```json
 {
   "id": "ocr-9b2f4c1e-...",
@@ -60,16 +70,6 @@ While the file is being recognized, the service sends newline characters to keep
   "usage": {"input_tokens": 1536, "output_tokens": 412, "total_tokens": 1948}
 }
 ```
-
-| Field | Description |
-| --- | --- |
-| `id` | The recognition ID |
-| `purpose` | The `purpose` of the request |
-| `page_count` | The number of pages, equal to the length of `pages` |
-| `pages[].index` | The page number, starting from 0 |
-| `pages[].text` | The raw model output for the page, without any cleanup |
-| `pages[].finish_reason` | `stop`, or `length` when the output reached the limit and the page text is incomplete |
-| `usage` | The input and output tokens of all pages, for reference only; not used for billing |
 
 Text recognized page by page keeps special tokens such as `<｜ref｜>` and `<｜box｜>` together with coordinates, for example `<｜ref｜>Title<｜/ref｜><｜box｜>[[52, 40, 948, 96]]<｜/box｜>`, so you can locate text and crop figures yourself. Documents whose text is extracted directly have no such tokens.
 

@@ -1,0 +1,23 @@
+---
+title: "Persistence backends implement the session deletion members"
+source: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.3.0-rc.4/session-persistence-deletion-members/guide.md
+fetched: 2026-12-25
+---
+# Persistence backends implement the session deletion members
+
+English | [中文](guide.zh.md)
+
+## Change
+
+The abstract `SessionPersistence` class in `@deepseek-ai/dsh-session-persistence` now declares two more abstract members that every backend implements:
+
+- `capabilities()` returns `{ delete: boolean }`, whether the backend can delete a stored session.
+- `reserveDeletion(id, options?)` takes and keeps the session's write lock and resolves a `SessionDeletionReservation` with `delete()` and `release()`.
+
+The shipped JSONL backend supports deletion, and the SQLite backend reports `delete: false`. Affected are third-party packages that subclass `SessionPersistence`, including test doubles: TypeScript rejects the subclass, and code that calls these members on a backend that lacks them fails at runtime. Consumers that only call `create`, `open`, `stat`, `list`, and `flush` are unaffected.
+
+## Migration
+
+1. In each class that extends `SessionPersistence`, add the two members. A backend that cannot delete a session reports `{ delete: false }` from `capabilities()` and rejects `reserveDeletion` with a `HarnessError` coded `SESSION_DELETE_UNSUPPORTED`.
+2. A backend that supports deletion follows the contract documented on [`SessionPersistence.reserveDeletion`](../../../../packages/session/session-persistence/src/index.ts) and in the [Session deletion](../../../subsystems/persistence.md#session-deletion) section: while a reservation is held, refuse every write open and `create` of a stored id in every process and of an id with no stored history within the holding process, keep reads working, and after `delete()` make `stat` return `undefined`, omit the session from `list`, and make `open` throw `SessionPersistenceNotFoundError`.
+3. Run your TypeScript build. It compiles once every subclass declares the members, and `capabilities()` on a mounted backend returns the value you chose.

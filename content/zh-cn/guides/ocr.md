@@ -2,7 +2,7 @@
 title: "OCR"
 description: "OCR API 识别 PDF、Word、PowerPoint 文档或图片中的文字，按页返回识别结果。文件不会存入 Files API，也不会交给对话模型。如果要让模型基于文档回答问题，请参阅 文件解析。"
 source: https://api-docs.deepseek.com/zh-cn/guides/ocr/
-fetched: 2026-12-08
+fetched: 2026-12-25
 ---
 
 # OCR
@@ -46,6 +46,16 @@ curl https://api.deepseek.com/v1/tools/ocr \
 
 识别过程中，服务端持续发送换行符保持连接，识别完成后以一个 JSON 对象返回结果。换行符属于 JSON 的前导空白，整个响应体可以直接按 JSON 解析。
 
+| 字段 | 说明 |
+| --- | --- |
+| `id` | 本次识别的 ID |
+| `purpose` | 请求中的 `purpose` |
+| `page_count` | 页数，等于 `pages` 的长度 |
+| `pages[].index` | 页码，从 0 开始 |
+| `pages[].text` | 该页的模型原始输出，不做任何清理 |
+| `pages[].finish_reason` | `stop`；输出达到上限时为 `length`，该页文本不完整 |
+| `usage` | 所有页的输入与输出 Token，仅供参考，不用于计费 |
+
 ```json
 {
   "id": "ocr-9b2f4c1e-...",
@@ -60,16 +70,6 @@ curl https://api.deepseek.com/v1/tools/ocr \
   "usage": {"input_tokens": 1536, "output_tokens": 412, "total_tokens": 1948}
 }
 ```
-
-| 字段 | 说明 |
-| --- | --- |
-| `id` | 本次识别的 ID |
-| `purpose` | 请求中的 `purpose` |
-| `page_count` | 页数，等于 `pages` 的长度 |
-| `pages[].index` | 页码，从 0 开始 |
-| `pages[].text` | 该页的模型原始输出，不做任何清理 |
-| `pages[].finish_reason` | `stop`；输出达到上限时为 `length`，该页文本不完整 |
-| `usage` | 所有页的输入与输出 Token，仅供参考，不用于计费 |
 
 逐页识别得到的文本中保留 `<｜ref｜>`、`<｜box｜>` 等特殊标记及坐标，例如 `<｜ref｜>标题<｜/ref｜><｜box｜>[[52, 40, 948, 96]]<｜/box｜>`，你可以据此定位文字、自行裁切图片。直接提取文字的文档不带这些标记。
 

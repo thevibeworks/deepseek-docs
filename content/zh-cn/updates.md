@@ -1,11 +1,19 @@
 ---
 title: "更新日志"
-description: "时间: 2026-12-14"
+description: "时间: 2026-12-25"
 source: https://api-docs.deepseek.com/zh-cn/updates/
-fetched: 2026-12-19
+fetched: 2026-12-25
 ---
 
 # 更新日志
+
+---
+
+## 时间: 2026-12-25
+
+### Search API 支持图片搜索
+
+Search API 现已支持图片搜索，由 DeepSeek 自研搜索引擎提供支持：支持以文搜图与以图搜图，可附带文字描述辅助搜索，也可只对图片中的指定区域进行搜索。结果包含图片与文字，计费标准与文本搜索一致。使用方式见[网页搜索指南](guides/search.md#image-search)。
 
 ---
 

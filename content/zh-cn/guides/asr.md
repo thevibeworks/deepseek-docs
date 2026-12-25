@@ -2,7 +2,7 @@
 title: "语音识别"
 description: "把音频文件转写为文字，例如用于 Chatbot 的语音输入。"
 source: https://api-docs.deepseek.com/zh-cn/guides/asr/
-fetched: 2026-12-08
+fetched: 2026-12-25
 ---
 
 # 语音识别
@@ -42,6 +42,12 @@ curl https://api.deepseek.com/v1/tools/asr \
 
 ## 响应
 
+| 字段 | 说明 |
+| --- | --- |
+| `request_id` | 请求 ID |
+| `text` | 转写文本 |
+| `duration_ms` | 音频时长，单位为毫秒 |
+
 ```json
 {
   "request_id": "...",
@@ -49,12 +55,6 @@ curl https://api.deepseek.com/v1/tools/asr \
   "duration_ms": 3200
 }
 ```
-
-| 字段 | 说明 |
-| --- | --- |
-| `request_id` | 请求 ID |
-| `text` | 转写文本 |
-| `duration_ms` | 音频时长，单位为毫秒 |
 
 ---
 

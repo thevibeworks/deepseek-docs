@@ -27,13 +27,13 @@ Each file carries frontmatter with its canonical `source:` URL.
 - [Responses API](content/en/api/create-response.md): Creates a model response in the OpenAI Responses API format.
 - [DeepSeek API](content/en/api/deepseek-api.md): The DeepSeek API. To use the DeepSeek API, please [create an API key first](https://platform.deepseek.com/api_keys).
 - [Delete File](content/en/api/delete-file.md): Deletes a file.
-- [Fetch](content/en/api/fetch.md): Fetch a web page and return its title and content as Markdown. See the [Search & Fetch guide](/guides/search) for error handling and billing.
+- [Web Fetch](content/en/api/fetch.md): Fetch a web page and return its title and content as Markdown. See the [Web Fetch guide](/guides/fetch) for error handling and billing.
 - [Get User Balance](content/en/api/get-user-balance.md): Get user current balance
 - [List Files](content/en/api/list-files.md): Returns a list of files that belong to the user, with cursor-based pagination.
 - [Lists Models](content/en/api/list-models.md): Lists the currently available models, and provides metadata about each one, such as its display name, context window, output limit, supported input/output ...
 - [OCR](content/en/api/ocr.md): Recognize the text in a PDF, Word or PowerPoint document or in an image, and return the result page by page. The file is not stored in the Files API. See t...
 - [Retrieve File](content/en/api/retrieve-file.md): Returns information about a specific file.
-- [Search](content/en/api/search.md): Search the web for a query and return a ranked list of structured results. See the [Search & Fetch guide](/guides/search) for supported query operators, er...
+- [Web Search](content/en/api/search.md): Search the web or images and return a ranked list of structured results. Supports text search and image search. See the [Web Search guide](/guides/search) ...
 - [Text to Speech](content/en/api/tts.md): Convert text into speech. The audio is streamed in the response body as it is synthesized. See the [Text to Speech guide](/guides/tts) for the voices, lang...
 
 ## Guides
@@ -47,6 +47,7 @@ Each file carries frontmatter with its canonical `source:` URL.
 - [Computer Use](content/en/guides/computer_use.md): Computer Use lets the model follow your instructions to complete tasks in desktop apps.
 - [Conversation Title](content/en/guides/conversation_title.md): Set "title" true} to have the response carry a short title for the conversation, for example to show in a conversation list. The model writes the title tog...
 - [File Parsing](content/en/guides/document_parsing.md): Have the model answer questions based on your files, like uploading files in DeepSeek Chat. There are two steps:
+- [Web Fetch](content/en/guides/fetch.md): The Fetch API retrieves a single web page and returns its title and content as Markdown.
 - [Files API](content/en/guides/files_api.md): The Files API lets you upload files and reference them later by file_id. You can upload two kinds of files:
 - [FIM Completion (Beta)](content/en/guides/fim_completion.md): In FIM (Fill In the Middle) completion, users can provide a prefix and a suffix (optional), and the model will complete the content in between. FIM is comm...
 - [JSON Output](content/en/guides/json_mode.md): In many scenarios, users need the model to output in strict JSON format to achieve structured output, facilitating subsequent parsing.
@@ -56,7 +57,7 @@ Each file carries frontmatter with its canonical `source:` URL.
 - [OCR](content/en/guides/ocr.md): The OCR API recognizes the text in a PDF, Word or PowerPoint document or in an image, and returns the result page by page. The file is not stored in the Fi...
 - [Using the Responses API](content/en/guides/responses_api.md): To meet the demand for Codex, our API now supports the Responses API format, with the base_url being https://api.deepseek.com.
 - [Model Content Safety](content/en/guides/safety.md): Set safety_check to {"level": "high"} to turn on basic risk control, which reviews the model input and output.
-- [Search & Fetch](content/en/guides/search.md): The Search API and the Fetch API give agents and RAG applications access to live web content:
+- [Web Search](content/en/guides/search.md): The Search API returns structured search results and supports text search and image search, powered by DeepSeek's in-house search engine.
 - [Thinking Mode](content/en/guides/thinking_mode.md): The DeepSeek model supports the thinking mode: before outputting the final answer, the model will first output a chain-of-thought reasoning to improve the ...
 - [Tool Calls](content/en/guides/tool_calls.md): Tool Calls allows the model to call external tools to enhance its capabilities.
 - [Text to Speech](content/en/guides/tts.md): Convert text into natural speech, for example to read chatbot answers aloud.
@@ -117,7 +118,7 @@ Each file carries frontmatter with its canonical `source:` URL.
 - [DeepSeek-V4.1-Flash-1017: Wish-Driven Programming Made Real](content/en/news/news261017.md): 🚀 DeepSeek-V4.1-Flash-1017 is here!
 - [The full DeepSeek App experience, now via API](content/en/news/news261113.md): Search, files, links, safety, and voice. The capabilities behind the DeepSeek App are now available through the DeepSeek API.
 - [DeepSeek-V4.1-Flash-1214: More Autonomy, Less Effort](content/en/news/news261214.md): 🚀 DeepSeek-V4.1-Flash-1214 is here!
-- [Change Log](content/en/updates.md): Date: 2026-12-14
+- [Change Log](content/en/updates.md): Date: 2026-12-25
 
 ## dsh (DeepSeek Harness)
 
@@ -219,6 +220,10 @@ Each file carries frontmatter with its canonical `source:` URL.
 - [2026-11-27-workspace-root-change-environment](content/en/dsh/docs/persistence-changes/2026-11-27-workspace-root-change-environment.md)
 - [2026-12-03-session-origin-rewind](content/en/dsh/docs/persistence-changes/2026-12-03-session-origin-rewind.md)
 - [2026-12-07-workspace-root-change-host](content/en/dsh/docs/persistence-changes/2026-12-07-workspace-root-change-host.md)
+- [2026-12-10-environment-change-event](content/en/dsh/docs/persistence-changes/2026-12-10-environment-change-event.md)
+- [2026-12-13-compaction-summary-request-omissions](content/en/dsh/docs/persistence-changes/2026-12-13-compaction-summary-request-omissions.md)
+- [2026-12-21-response-identifiers](content/en/dsh/docs/persistence-changes/2026-12-21-response-identifiers.md)
+- [2026-12-23-max-tokens-lowered-cap](content/en/dsh/docs/persistence-changes/2026-12-23-max-tokens-lowered-cap.md)
 - [Persistence-type change records](content/en/dsh/docs/persistence-changes/README.md)
 - [Session persistence formats](content/en/dsh/docs/persistence-changes/historical-formats/README.md)
 - [Session V0 persistence format](content/en/dsh/docs/persistence-changes/historical-formats/v0.md)
@@ -631,6 +636,30 @@ Each file carries frontmatter with its canonical `source:` URL.
 - [The Execution Host bundle adds host folders as workspaces](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.3/exec-host-workspaces/guide.md)
 - [Read Session history through `session/events`](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.3/session-history-events/guide.md)
 - [Workflow and Ralph tool removal](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.3/workflow-ralph-removal/guide.md)
+- [Starting an Agent with a single factory method](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.4/agent-factory-start/guide.md)
+- [`agent/request-finish` replaces `agent/request-error`](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.4/agent-request-finish-event/guide.md)
+- [`@deepseek-ai/dsh-compaction-basic` quotes recent dialogue in the checkpoint and drops `compactionRetries`](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.4/compaction-basic-retain-keys/guide.md)
+- [`@deepseek-ai/dsh-compaction-basic` checks a summary request against the summary model's context window](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.4/compaction-summary-output-room/guide.md)
+- [The `credentials` entry is required at startup](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.4/credentials-required-at-startup/guide.md)
+- [Rename the CUA coordinate option to `normalized`](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.4/cua-normalized-coordinates/guide.md)
+- [System input requests are on by default](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.4/cua-system-input-requests/guide.md)
+- [Worktree option moves out of the forge panel](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.4/forge-worktree-split/guide.md)
+- [Read working directories from a Session](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.4/session-directory-readers/guide.md)
+- [Persistence backends implement the session deletion members](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.4/session-persistence-deletion-members/guide.md)
+- [SSH execution hosts time out connections after 10 seconds](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.4/ssh-connect-timeout/guide.md)
+- [Subagents return the final assistant output](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.4/subagent-results/guide.md)
+- [Mount the tool registry directly](content/en/dsh/docs/upgrade-guide/v0.3.0-rc.4/tool-registry-selector/guide.md)
+- [Replace `agentCarrier(agent)` with `scopeTarget(agent, agent)`](content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.1/agent-carrier/guide.md)
+- [Move auxiliary requests to `auxiliary-model`](content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.1/auxiliary-models/guide.md)
+- [Cordis associated service keys use `:` instead of `.`](content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.1/cordis-associate-colon/guide.md)
+- [Cordis listener options take an `EventOptions` object](content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.1/cordis-event-options/guide.md)
+- [Implement `JobRegistry.detach()` and handle `'detached'` events](content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.1/job-registry-detach/guide.md)
+- [`newFilePreview` no longer selects the code preview](content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.1/new-file-preview-removal/guide.md)
+- [pi-ai 1.11.0 model catalog changes](content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.1/pi-ai-1-11-model-catalog/guide.md)
+- [Replace `parentAgentOptionsForDelegation`](content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.1/subagent-parent-options/guide.md)
+- [The Workspace follow stream and UI faces carry environments](content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.1/workspace-client-environments/guide.md)
+- [A workspace owns an environment instead of a directory](content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.1/workspace-environment/guide.md)
+- [Schedules and webhook rules name a workspace by id](content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.1/workspace-identity-by-id/guide.md)
 - [Plugin configuration](content/en/dsh/docs/user/develop/basic/config.md)
 - [Your first plugin](content/en/dsh/docs/user/develop/basic/index.md)
 - [Package and install a plugin](content/en/dsh/docs/user/develop/basic/publish.md)

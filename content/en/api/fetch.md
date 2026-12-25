@@ -1,17 +1,17 @@
 ---
-title: "Fetch"
-description: "Fetch a web page and return its title and content as Markdown. See the [Search & Fetch guide](/guides/search) for error handling and billing."
+title: "Web Fetch"
+description: "Fetch a web page and return its title and content as Markdown. See the [Web Fetch guide](/guides/fetch) for error handling and billing."
 source: https://api-docs.deepseek.com/api/fetch/
-fetched: 2026-12-08
+fetched: 2026-12-25
 ---
 
-# Fetch
+# Web Fetch
 
 ```
 POST /v1/tools/fetch
 ```
 
-Fetch a web page and return its title and content as Markdown. See the [Search & Fetch guide](../guides/search.md) for error handling and billing.
+Fetch a web page and return its title and content as Markdown. See the [Web Fetch guide](../guides/fetch.md) for error handling and billing.
 
 The response example shows an excerpt of the page content.
 
