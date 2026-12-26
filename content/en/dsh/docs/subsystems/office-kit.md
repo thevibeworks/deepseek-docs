@@ -1,7 +1,7 @@
 ---
 title: "Office Kit"
 source: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/office-kit.md
-fetched: 2026-12-19
+fetched: 2026-12-26
 ---
 # Office Kit
 
@@ -132,7 +132,7 @@ async openDocument(request: OfficeEditorRequest): Promise<EditorDocument>
 /**
  * Read and convert one Office file using the Session's ordinary filesystem authorization.
  * @param workspaceFileScope - Session header lookup shared with workspaceFiles.
- * @param path - absolute or workspace-relative Office path.
+ * @param path - absolute Office path.
  * @param priority - foreground preview or speculative background work.
  * @param signal - Remote cancellation; disposal also cancels outstanding reads and conversions.
  * @returns complete PDF bytes with original source identity and missing font families.

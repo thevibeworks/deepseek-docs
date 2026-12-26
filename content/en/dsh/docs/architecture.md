@@ -1,7 +1,7 @@
 ---
 title: "DeepSeek Harness Architecture"
 source: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/architecture.md
-fetched: 2026-12-25
+fetched: 2026-12-26
 ---
 # DeepSeek Harness Architecture
 
@@ -59,7 +59,7 @@ Electron starts the private Desktop Host in Electron Node mode. The Host invokes
 | [`core/system-prompt`](subsystems/system-prompt.md) | Prompt-section and tool-schema assembly | `ctx.systemPrompt` |
 | [`core/tools`](subsystems/tools.md) | The scoped tool registry and guarded execution pipeline | `ctx.tools` |
 | [`core/agent`](subsystems/core.md) | The `Agent` interface, live registry, and `agent/*` events | `ctx.agents` |
-| [`core/agent-loop`](subsystems/core.md) | The default driver implementing that interface | `ctx.agentLoop` |
+| [`core/agent-loop`](subsystems/core.md) | The default driver and the factory it registers with `ctx.agents` | `ctx.agentLoop` |
 | [`core/scope`](subsystems/scope.md) | The per-agent scoped-registration primitive | library, no key |
 | [`llm/llm`](subsystems/llm-streaming.md) | Message and stream vocabulary plus the adapter seam | `ctx.llm` |
 

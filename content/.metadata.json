@@ -3025,8 +3025,84 @@
     "content/zh-cn/guides/fetch.md": {
       "url": "https://api-docs.deepseek.com/zh-cn/guides/fetch/",
       "title": "网页抓取"
+    },
+    "content/en/dsh/docs/persistence-changes/2026-12-16-browser-screenshot-css-viewport.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/persistence-changes/2026-12-16-browser-screenshot-css-viewport.md",
+      "title": "2026-12-16-browser-screenshot-css-viewport"
+    },
+    "content/en/dsh/docs/subsystems/session-search.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/session-search.md",
+      "title": "Session Search"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.1/compaction-pressure-trigger/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.1/compaction-pressure-trigger/guide.md",
+      "title": "`@deepseek-ai/dsh-compaction-basic` computes its pressure trigger without the output cap"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.2/agent-loop-create/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.2/agent-loop-create/guide.md",
+      "title": "Create Agents through `ctx.agents`"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.2/client-commands/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.2/client-commands/guide.md",
+      "title": "Load `client-commands` before `ui-commands`"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.2/conversation-scroll-marks/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.2/conversation-scroll-marks/guide.md",
+      "title": "Set Conversation scroll marks on the scrollport"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.2/cordis-std-timer/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.2/cordis-std-timer/guide.md",
+      "title": "Timer service moves to `std:timer`"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.2/cua-helper-build/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.2/cua-helper-build/guide.md",
+      "title": "Build the Computer Use helper before starting DSH from source"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.2/explicit-hostid-workspace-files/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.2/explicit-hostid-workspace-files/guide.md",
+      "title": "Pass explicit WorkspaceLocation coordinates to Workspace Files"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.2/forge-service-domains/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.2/forge-service-domains/guide.md",
+      "title": "Forge calls and provider members are grouped by domain"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.2/input-trigger/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.2/input-trigger/guide.md",
+      "title": "Input trigger service and menu"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.2/ptc-remove-execution-mode/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.2/ptc-remove-execution-mode/guide.md",
+      "title": "Node PTC runtime mode convergence"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.2/session-search-remote-stream/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.2/session-search-remote-stream/guide.md",
+      "title": "`session/searchStream` replaces the `session/search` Remote endpoint"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.2/session-search-service/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.2/session-search-service/guide.md",
+      "title": "Session content search moved to the session search provider"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.2/subagent-fork-step/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.2/subagent-fork-step/guide.md",
+      "title": "History and preset selection for local forks"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.2/team-menu-default/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.2/team-menu-default/guide.md",
+      "title": "Team mode for new Sessions"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.2/transcript-width-variables/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.2/transcript-width-variables/guide.md",
+      "title": "Size transcript content from the message column"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.2/workspace-session-stop-session-ids/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.2/workspace-session-stop-session-ids/guide.md",
+      "title": "Session stop requests carry several Sessions"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.3/llm-type-map-declarations/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.3/llm-type-map-declarations/guide.md",
+      "title": "Declare LLM map entries on `@deepseek-ai/dsh-llm/types`"
     }
   },
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "site": "https://api-docs.deepseek.com"
 }

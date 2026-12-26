@@ -1,7 +1,7 @@
 ---
 title: "Session Query"
 source: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/session-query.md
-fetched: 2026-12-08
+fetched: 2026-12-26
 ---
 # Session Query
 
@@ -433,7 +433,7 @@ listSessions(signal?: AbortSignal): Promise<SessionRecord[]>
 async readSession(sessionId: SessionId): Promise<SessionLogSnapshot>
 
 /**
- * Filter the complete logical corpus with provider-independent predicates.
+ * Filter the logical corpus, reading only the specified session headers when an ID filter is present.
  * @param filters - ANDed session metadata and availability clauses.
  * @param signal - optional cancellation for persistence listing.
  * @returns matching cloned records in deterministic newest-first order.

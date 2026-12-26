@@ -1,7 +1,7 @@
 ---
 title: "Subagents"
 source: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/subagent.md
-fetched: 2026-12-25
+fetched: 2026-12-26
 ---
 # Subagents
 
@@ -342,10 +342,10 @@ interface SubagentProvider {
   /** The start-time features this provider supports (see {@link SubagentCapabilities}). */
   readonly capabilities: SubagentCapabilities
   /**
-   * Whether the child starts with the parent's completed turns. The subagent manager forks a
-   * {@link SubagentProvider.continuable} provider's child there; a `start()` provider that sets
-   * it gives its child the same history. The model-facing tool derives its wording from it. It
-   * says nothing about tool registration, injected services, or authority inheritance.
+   * Whether the child inherits the parent's history. A {@link SubagentProvider.continuable}
+   * child inherits all events recorded at delegation except the step in progress, if any.
+   * A `start()` provider that sets this flag supplies the history itself.
+   * The flag informs the tool description and grants no tools, services, or authority.
    */
   readonly inheritsParentContext: boolean
   /**
