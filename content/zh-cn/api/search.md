@@ -1,8 +1,8 @@
 ---
 title: "网页搜索"
-description: "按 query 搜索网页，返回结构化的结果列表。支持的搜索语法、错误处理和计费说明请参考[网页搜索与抓取指南](/zh-cn/guides/search)。"
+description: "搜索网页或图片，返回结构化的结果列表。支持文本搜索与图片搜索。请求字段、搜索语法、图片外链、错误处理和计费说明请参考[网页搜索指南](/zh-cn/guides/search)。"
 source: https://api-docs.deepseek.com/zh-cn/api/search/
-fetched: 2026-12-19
+fetched: 2026-12-25
 ---
 
 # 网页搜索
@@ -11,7 +11,7 @@ fetched: 2026-12-19
 POST /v1/tools/search
 ```
 
-按 query 搜索网页，返回结构化的结果列表。支持的搜索语法、错误处理和计费说明请参考[网页搜索与抓取指南](../guides/search.md)。
+搜索网页或图片，返回结构化的结果列表。支持文本搜索与图片搜索。请求字段、搜索语法、图片外链、错误处理和计费说明请参考[网页搜索指南](../guides/search.md)。
 
 ## Request
 
@@ -19,13 +19,75 @@ POST /v1/tools/search
 
 **Bodyrequired**
 
-**query** stringrequired
+**type** string
+
+**Possible values:** `text`, `text_to_image`, `image_to_image`
+
+**Default value:** `text`
+
+搜索类型：`text` 为文本搜索，`text_to_image` 为以文搜图，`image_to_image` 为以图搜图。默认为 `text`。
+
+**query** string
 
 **最少字符数：** `1`
 
 **最多字符数：** `10000`
 
-搜索词。支持 `site:`、`-site:`、引号等搜索语法。必须为 1～10000 个 Unicode 字符，且不能全为空白。
+搜索词。`text` 与 `text_to_image` 必填，`image_to_image` 可选（作为辅助检索文本）。必须为 1～10000 个 Unicode 字符，且不能全为空白。`text` 支持 `site:`、`-site:`、引号等搜索语法。
+
+**image**
+
+object
+
+`image_to_image` 的查询图片。`type` 为 `image_to_image` 时必填，其它类型不接受该字段。`url` 与 `base64` 必须且只能传一个。
+
+**url** string
+
+**最多字符数：** `8192`
+
+查询图片地址。不超过 8192 个字符，必须为含 host 的 HTTP/HTTPS URL，且不能携带用户名或密码。
+
+**base64** string
+
+查询图片的纯 Base64（标准字母表），不接受 `data:` 前缀；解码后不超过 32 MiB。
+
+**region**
+
+object
+
+查询图片中参与搜索的区域，使用相对坐标，取值 0～1。默认使用整张图片；设置后只使用裁剪出的区域。要求 `x_max > x_min`、`y_max > y_min`。
+
+**x\_min** number
+
+**Possible values:** `>= 0` and `<= 1`
+
+**Default value:** `0`
+
+区域左边界，默认为 0。
+
+**y\_min** number
+
+**Possible values:** `>= 0` and `<= 1`
+
+**Default value:** `0`
+
+区域上边界，默认为 0。
+
+**x\_max** number
+
+**Possible values:** `>= 0` and `<= 1`
+
+**Default value:** `1`
+
+区域右边界，默认为 1。
+
+**y\_max** number
+
+**Possible values:** `>= 0` and `<= 1`
+
+**Default value:** `1`
+
+区域下边界，默认为 1。
 
 **count** integer
 
@@ -53,7 +115,7 @@ POST /v1/tools/search
 
 **Default value:** `false`
 
-是否在 `content` 中返回网页正文。默认为 `false`；为 `false` 时，`content` 恒为空字符串。
+是否在 `content` 中返回网页正文。默认为 `false`；为 `false` 时，文本搜索的 `content` 为空字符串，图片搜索的 `content` 为空数组。
 
 ## Responses
 
@@ -69,6 +131,12 @@ OK, 返回搜索结果。
 **[Schema]**
 
 **Schema**
+
+**type** stringrequired
+
+**Possible values:** `text`, `text_to_image`, `image_to_image`
+
+本次请求的搜索类型。
 
 **results**
 
@@ -92,7 +160,7 @@ required
 
 **url** stringrequired
 
-搜索结果链接。
+搜索结果链接；图片搜索时为图片所在来源页的链接。
 
 **snippet** stringrequired
 
@@ -102,9 +170,46 @@ required
 
 长摘要，与 query 相关，通常为 600～800 字符，适用于给模型阅读。
 
-**content** stringrequired
+**content** string | object[]
 
-网页正文。`need_content` 为 `false` 或正文缺失时为空字符串。
+required
+
+网页正文。文本搜索时为字符串，`need_content` 为 `false` 或正文缺失时为空字符串；图片搜索时为按原顺序排列的文字与图片分段数组，`need_content` 为 `false` 时为空数组。
+
+oneOf
+
+- MOD1
+- MOD2
+
+**[Example]**
+
+string
+
+**[MOD1]**
+
+图片搜索响应中 `content` 的一个分段。`text` 分段包含 `text`；`image` 分段包含 `img_url` 与 `img_alt`。
+
+- Array [
+
+**type** stringrequired
+
+**Possible values:** `text`, `image`
+
+分段类型。
+
+**text** string
+
+`text` 分段的文字内容。
+
+**img\_url** string
+
+`image` 分段的图片地址。
+
+**img\_alt** string
+
+`image` 分段的图片替代文本。
+
+- ]
 
 **site\_name** stringnullablerequired
 
@@ -116,7 +221,7 @@ required
 
 **date** date-timenullablerequired
 
-发布时间，统一为 UTC 的 RFC 3339 格式；未知时为 `null`。
+发布时间，统一为东八区的 RFC 3339 格式（`+08:00`）；未知时为 `null`。
 
 **authority** integerrequired
 
@@ -124,12 +229,35 @@ required
 
 网页权威性，0～4（`-1` 表示未知）；大于等于 3 为极权威结果。
 
+**image**
+
+object
+
+网页中最匹配的图片，仅在图片搜索时返回。
+
+**originurl** string
+
+网页中最匹配图片的原图地址。该字段可能不存在，也不保证能访问。
+
+**image\_alt** stringrequired
+
+网页中最匹配图片的替代文本（对应 `originurl` 的图片 `alt`）；缺失或未匹配时为空字符串。
+
+**url** stringnullablerequired
+
+原图的临时链接，不可用时为 `null`。见[网页搜索指南](../guides/search.md#image-links)中的「图片外链」一节。
+
+**thumbnail\_url** stringnullablerequired
+
+缩略图的临时链接，不可用时为 `null`。见[网页搜索指南](../guides/search.md#image-links)中的「图片外链」一节。
+
 - ]
 
-**[Example]**
+**[MOD2]**
 
 ```json
 {
+  "type": "text",
   "results": [
     {
       "rerank_score": 2.4,
@@ -140,7 +268,7 @@ required
       "content": "",
       "site_name": "Example News",
       "site_icon": "https://example.com/favicon.ico",
-      "date": "2026-06-01T00:00:00+00:00",
+      "date": "2026-06-01T08:00:00+08:00",
       "authority": 3
     }
   ]

@@ -2,7 +2,7 @@
 title: "Speech to Text"
 description: "Transcribe an audio file into text, for example for voice input in a chatbot."
 source: https://api-docs.deepseek.com/guides/asr/
-fetched: 2026-12-08
+fetched: 2026-12-25
 ---
 
 # Speech to Text
@@ -42,6 +42,12 @@ curl https://api.deepseek.com/v1/tools/asr \
 
 ## Response
 
+| Field | Description |
+| --- | --- |
+| `request_id` | The request ID |
+| `text` | The transcript |
+| `duration_ms` | The duration of the audio, in milliseconds |
+
 ```json
 {
   "request_id": "...",
@@ -49,12 +55,6 @@ curl https://api.deepseek.com/v1/tools/asr \
   "duration_ms": 3200
 }
 ```
-
-| Field | Description |
-| --- | --- |
-| `request_id` | The request ID |
-| `text` | The transcript |
-| `duration_ms` | The duration of the audio, in milliseconds |
 
 ---
 

@@ -1,8 +1,8 @@
 ---
 title: "网页抓取"
-description: "抓取网页，返回页面标题与 Markdown 格式的内容。错误处理和计费说明请参考[网页搜索与抓取指南](/zh-cn/guides/search)。"
+description: "抓取网页，返回页面标题与 Markdown 格式的内容。错误处理和计费说明请参考[网页抓取指南](/zh-cn/guides/fetch)。"
 source: https://api-docs.deepseek.com/zh-cn/api/fetch/
-fetched: 2026-12-08
+fetched: 2026-12-25
 ---
 
 # 网页抓取
@@ -11,7 +11,7 @@ fetched: 2026-12-08
 POST /v1/tools/fetch
 ```
 
-抓取网页，返回页面标题与 Markdown 格式的内容。错误处理和计费说明请参考[网页搜索与抓取指南](../guides/search.md)。
+抓取网页，返回页面标题与 Markdown 格式的内容。错误处理和计费说明请参考[网页抓取指南](../guides/fetch.md)。
 
 响应示例仅展示页面内容的摘录。
 

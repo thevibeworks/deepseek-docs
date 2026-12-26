@@ -1548,7 +1548,7 @@
     },
     "content/en/api/fetch.md": {
       "url": "https://api-docs.deepseek.com/api/fetch/",
-      "title": "Fetch"
+      "title": "Web Fetch"
     },
     "content/en/news/news261017.md": {
       "url": "https://api-docs.deepseek.com/news/news261017/",
@@ -1556,11 +1556,11 @@
     },
     "content/en/guides/search.md": {
       "url": "https://api-docs.deepseek.com/guides/search/",
-      "title": "Search & Fetch"
+      "title": "Web Search"
     },
     "content/en/api/search.md": {
       "url": "https://api-docs.deepseek.com/api/search/",
-      "title": "Search"
+      "title": "Web Search"
     },
     "content/zh-cn/api/fetch.md": {
       "url": "https://api-docs.deepseek.com/zh-cn/api/fetch/",
@@ -1572,7 +1572,7 @@
     },
     "content/zh-cn/guides/search.md": {
       "url": "https://api-docs.deepseek.com/zh-cn/guides/search/",
-      "title": "网页搜索与抓取"
+      "title": "网页搜索"
     },
     "content/zh-cn/news/news261017.md": {
       "url": "https://api-docs.deepseek.com/zh-cn/news/news261017/",
@@ -2905,8 +2905,128 @@
     "content/zh-cn/news/news261214.md": {
       "url": "https://api-docs.deepseek.com/zh-cn/news/news261214/",
       "title": "DeepSeek V4.1 Flash 进阶更新：自主执行，一步到位"
+    },
+    "content/en/dsh/docs/persistence-changes/2026-12-10-environment-change-event.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/persistence-changes/2026-12-10-environment-change-event.md",
+      "title": "2026-12-10-environment-change-event"
+    },
+    "content/en/dsh/docs/persistence-changes/2026-12-13-compaction-summary-request-omissions.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/persistence-changes/2026-12-13-compaction-summary-request-omissions.md",
+      "title": "2026-12-13-compaction-summary-request-omissions"
+    },
+    "content/en/dsh/docs/persistence-changes/2026-12-21-response-identifiers.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/persistence-changes/2026-12-21-response-identifiers.md",
+      "title": "2026-12-21-response-identifiers"
+    },
+    "content/en/dsh/docs/persistence-changes/2026-12-23-max-tokens-lowered-cap.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/persistence-changes/2026-12-23-max-tokens-lowered-cap.md",
+      "title": "2026-12-23-max-tokens-lowered-cap"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.3.0-rc.4/agent-factory-start/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.3.0-rc.4/agent-factory-start/guide.md",
+      "title": "Starting an Agent with a single factory method"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.3.0-rc.4/agent-request-finish-event/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.3.0-rc.4/agent-request-finish-event/guide.md",
+      "title": "`agent/request-finish` replaces `agent/request-error`"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.3.0-rc.4/compaction-basic-retain-keys/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.3.0-rc.4/compaction-basic-retain-keys/guide.md",
+      "title": "`@deepseek-ai/dsh-compaction-basic` quotes recent dialogue in the checkpoint and drops `compactionRetries`"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.3.0-rc.4/compaction-summary-output-room/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.3.0-rc.4/compaction-summary-output-room/guide.md",
+      "title": "`@deepseek-ai/dsh-compaction-basic` checks a summary request against the summary model's context window"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.3.0-rc.4/credentials-required-at-startup/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.3.0-rc.4/credentials-required-at-startup/guide.md",
+      "title": "The `credentials` entry is required at startup"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.3.0-rc.4/cua-normalized-coordinates/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.3.0-rc.4/cua-normalized-coordinates/guide.md",
+      "title": "Rename the CUA coordinate option to `normalized`"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.3.0-rc.4/cua-system-input-requests/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.3.0-rc.4/cua-system-input-requests/guide.md",
+      "title": "System input requests are on by default"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.3.0-rc.4/forge-worktree-split/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.3.0-rc.4/forge-worktree-split/guide.md",
+      "title": "Worktree option moves out of the forge panel"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.3.0-rc.4/session-directory-readers/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.3.0-rc.4/session-directory-readers/guide.md",
+      "title": "Read working directories from a Session"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.3.0-rc.4/session-persistence-deletion-members/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.3.0-rc.4/session-persistence-deletion-members/guide.md",
+      "title": "Persistence backends implement the session deletion members"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.3.0-rc.4/ssh-connect-timeout/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.3.0-rc.4/ssh-connect-timeout/guide.md",
+      "title": "SSH execution hosts time out connections after 10 seconds"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.3.0-rc.4/subagent-results/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.3.0-rc.4/subagent-results/guide.md",
+      "title": "Subagents return the final assistant output"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.3.0-rc.4/tool-registry-selector/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.3.0-rc.4/tool-registry-selector/guide.md",
+      "title": "Mount the tool registry directly"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.1/agent-carrier/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.1/agent-carrier/guide.md",
+      "title": "Replace `agentCarrier(agent)` with `scopeTarget(agent, agent)`"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.1/auxiliary-models/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.1/auxiliary-models/guide.md",
+      "title": "Move auxiliary requests to `auxiliary-model`"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.1/cordis-associate-colon/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.1/cordis-associate-colon/guide.md",
+      "title": "Cordis associated service keys use `:` instead of `.`"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.1/cordis-event-options/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.1/cordis-event-options/guide.md",
+      "title": "Cordis listener options take an `EventOptions` object"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.1/job-registry-detach/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.1/job-registry-detach/guide.md",
+      "title": "Implement `JobRegistry.detach()` and handle `'detached'` events"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.1/new-file-preview-removal/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.1/new-file-preview-removal/guide.md",
+      "title": "`newFilePreview` no longer selects the code preview"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.1/pi-ai-1-11-model-catalog/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.1/pi-ai-1-11-model-catalog/guide.md",
+      "title": "pi-ai 1.11.0 model catalog changes"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.1/subagent-parent-options/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.1/subagent-parent-options/guide.md",
+      "title": "Replace `parentAgentOptionsForDelegation`"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.1/workspace-client-environments/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.1/workspace-client-environments/guide.md",
+      "title": "The Workspace follow stream and UI faces carry environments"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.1/workspace-environment/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.1/workspace-environment/guide.md",
+      "title": "A workspace owns an environment instead of a directory"
+    },
+    "content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.1/workspace-identity-by-id/guide.md": {
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/upgrade-guide/v0.4.0-alpha.1/workspace-identity-by-id/guide.md",
+      "title": "Schedules and webhook rules name a workspace by id"
+    },
+    "content/en/guides/fetch.md": {
+      "url": "https://api-docs.deepseek.com/guides/fetch/",
+      "title": "Web Fetch"
+    },
+    "content/zh-cn/guides/fetch.md": {
+      "url": "https://api-docs.deepseek.com/zh-cn/guides/fetch/",
+      "title": "网页抓取"
     }
   },
-  "updated": "2026-12-19",
+  "updated": "2026-12-25",
   "site": "https://api-docs.deepseek.com"
 }

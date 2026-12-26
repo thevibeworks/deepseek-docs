@@ -5736,19 +5736,19 @@ Loading...
 <!-- ===== content/en/api/fetch.md ===== -->
 
 ---
-title: "Fetch"
-description: "Fetch a web page and return its title and content as Markdown. See the [Search & Fetch guide](/guides/search) for error handling and billing."
+title: "Web Fetch"
+description: "Fetch a web page and return its title and content as Markdown. See the [Web Fetch guide](/guides/fetch) for error handling and billing."
 source: https://api-docs.deepseek.com/api/fetch/
-fetched: 2026-12-08
+fetched: 2026-12-25
 ---
 
-# Fetch
+# Web Fetch
 
 ```
 POST /v1/tools/fetch
 ```
 
-Fetch a web page and return its title and content as Markdown. See the [Search & Fetch guide](../guides/search.md) for error handling and billing.
+Fetch a web page and return its title and content as Markdown. See the [Web Fetch guide](../guides/fetch.md) for error handling and billing.
 
 The response example shows an excerpt of the page content.
 
@@ -6455,19 +6455,19 @@ Loading...
 <!-- ===== content/en/api/search.md ===== -->
 
 ---
-title: "Search"
-description: "Search the web for a query and return a ranked list of structured results. See the [Search & Fetch guide](/guides/search) for supported query operators, error handling, and billing."
+title: "Web Search"
+description: "Search the web or images and return a ranked list of structured results. Supports text search and image search. See the [Web Search guide](/guides/search) for request fields, query operators, image links, error handling, and billing."
 source: https://api-docs.deepseek.com/api/search/
-fetched: 2026-12-19
+fetched: 2026-12-25
 ---
 
-# Search
+# Web Search
 
 ```
 POST /v1/tools/search
 ```
 
-Search the web for a query and return a ranked list of structured results. See the [Search & Fetch guide](../guides/search.md) for supported query operators, error handling, and billing.
+Search the web or images and return a ranked list of structured results. Supports text search and image search. See the [Web Search guide](../guides/search.md) for request fields, query operators, image links, error handling, and billing.
 
 ## Request
 
@@ -6475,13 +6475,75 @@ Search the web for a query and return a ranked list of structured results. See t
 
 **Bodyrequired**
 
-**query** stringrequired
+**type** string
+
+**Possible values:** `text`, `text_to_image`, `image_to_image`
+
+**Default value:** `text`
+
+The search type: `text` for text search, `text_to_image` for text-to-image search, or `image_to_image` for image-to-image search. Defaults to `text`.
+
+**query** string
 
 **Minimum characters:** `1`
 
 **Maximum characters:** `10000`
 
-The search query. Supports operators such as `site:`, `-site:`, and quoted phrases. Must contain 1 to 10000 Unicode characters and cannot be all whitespace.
+The search query. Required for `text` and `text_to_image`, optional for `image_to_image` (an auxiliary text query). Must contain 1 to 10000 Unicode characters and cannot be all whitespace. For `text` search, supports operators such as `site:`, `-site:`, and quoted phrases.
+
+**image**
+
+object
+
+The query image for `image_to_image`. Required when `type` is `image_to_image` and not accepted for other types. Exactly one of `url` and `base64` must be provided.
+
+**url** string
+
+**Maximum characters:** `8192`
+
+The URL of the query image. Must be at most 8192 characters, an HTTP or HTTPS URL with a host, and must not contain a username or password.
+
+**base64** string
+
+The query image in standard base64, without a `data:` prefix. The decoded image must be at most 32 MiB.
+
+**region**
+
+object
+
+The region of the query image to search, in relative coordinates from 0 to 1. By default the whole image is used. When set, only the cropped region is used for the search. Requires `x_max > x_min` and `y_max > y_min`.
+
+**x\_min** number
+
+**Possible values:** `>= 0` and `<= 1`
+
+**Default value:** `0`
+
+The left edge of the region. Defaults to 0.
+
+**y\_min** number
+
+**Possible values:** `>= 0` and `<= 1`
+
+**Default value:** `0`
+
+The top edge of the region. Defaults to 0.
+
+**x\_max** number
+
+**Possible values:** `>= 0` and `<= 1`
+
+**Default value:** `1`
+
+The right edge of the region. Defaults to 1.
+
+**y\_max** number
+
+**Possible values:** `>= 0` and `<= 1`
+
+**Default value:** `1`
+
+The bottom edge of the region. Defaults to 1.
 
 **count** integer
 
@@ -6509,7 +6571,7 @@ An optional IP address used to localize search results. Defaults to an empty str
 
 **Default value:** `false`
 
-Whether to return page content in `content`. Defaults to `false`; when `false`, `content` is always an empty string.
+Whether to return page content in `content`. Defaults to `false`; when `false`, `content` is an empty string for text search and an empty array for image search.
 
 ## Responses
 
@@ -6525,6 +6587,12 @@ OK, returns the search results.
 **[Schema]**
 
 **Schema**
+
+**type** stringrequired
+
+**Possible values:** `text`, `text_to_image`, `image_to_image`
+
+The search type of the request.
 
 **results**
 
@@ -6548,7 +6616,7 @@ The title of the search result.
 
 **url** stringrequired
 
-The URL of the search result.
+The URL of the search result. For image search, the URL of the page where the image appears.
 
 **snippet** stringrequired
 
@@ -6558,9 +6626,46 @@ A short summary related to the query, typically 100 to 200 characters, intended 
 
 A long summary related to the query, typically 600 to 800 characters, intended to be read by a model.
 
-**content** stringrequired
+**content** string | object[]
 
-The page content. Empty when `need_content` is `false` or when the content is unavailable.
+required
+
+The page content. For text search, a string, empty when `need_content` is `false` or when the content is unavailable. For image search, an array of text and image segments in order, empty when `need_content` is `false`.
+
+oneOf
+
+- MOD1
+- MOD2
+
+**[Example]**
+
+string
+
+**[MOD1]**
+
+A segment of the page content returned in `content` for image search. A `text` segment has `text`; an `image` segment has `img_url` and `img_alt`.
+
+- Array [
+
+**type** stringrequired
+
+**Possible values:** `text`, `image`
+
+The segment type.
+
+**text** string
+
+The text of a `text` segment.
+
+**img\_url** string
+
+The image URL of an `image` segment.
+
+**img\_alt** string
+
+The image alt text of an `image` segment.
+
+- ]
 
 **site\_name** stringnullablerequired
 
@@ -6572,7 +6677,7 @@ The URL of the site icon, or `null` when unavailable.
 
 **date** date-timenullablerequired
 
-The publication time in UTC, formatted as RFC 3339, or `null` when unknown.
+The publication time in UTC+8, formatted as RFC 3339 (`+08:00`), or `null` when unknown.
 
 **authority** integerrequired
 
@@ -6580,12 +6685,35 @@ The publication time in UTC, formatted as RFC 3339, or `null` when unknown.
 
 The authority tier of the page, 0 to 4 (`-1` means unknown). Values of 3 or above indicate highly authoritative sources.
 
+**image**
+
+object
+
+The best matching image on the page. Returned only for image search.
+
+**originurl** string
+
+The URL of the original image on the source page. May be omitted and is not guaranteed to be reachable.
+
+**image\_alt** stringrequired
+
+Alternative text of the best matching image (the `alt` of the image at `originurl`). Empty string when missing or unmatched.
+
+**url** stringnullablerequired
+
+A temporary link to the original image, or `null` when unavailable. See the [Image Links](../guides/search.md#image-links) section in the Web Search guide.
+
+**thumbnail\_url** stringnullablerequired
+
+A temporary link to the thumbnail, or `null` when unavailable. See the [Image Links](../guides/search.md#image-links) section in the Web Search guide.
+
 - ]
 
-**[Example]**
+**[MOD2]**
 
 ```json
 {
+  "type": "text",
   "results": [
     {
       "rerank_score": 2.4,
@@ -6596,7 +6724,7 @@ The authority tier of the page, 0 to 4 (`-1` means unknown). Values of 3 or abov
       "content": "",
       "site_name": "Example News",
       "site_icon": "https://example.com/favicon.ico",
-      "date": "2026-06-01T00:00:00+00:00",
+      "date": "2026-06-01T08:00:00+08:00",
       "authority": 3
     }
   ]
@@ -7663,7 +7791,7 @@ See the [Messages API reference](../api/create-message.md) for response examples
 title: "Speech to Text"
 description: "Transcribe an audio file into text, for example for voice input in a chatbot."
 source: https://api-docs.deepseek.com/guides/asr/
-fetched: 2026-12-08
+fetched: 2026-12-25
 ---
 
 # Speech to Text
@@ -7703,6 +7831,12 @@ curl https://api.deepseek.com/v1/tools/asr \
 
 ## Response
 
+| Field | Description |
+| --- | --- |
+| `request_id` | The request ID |
+| `text` | The transcript |
+| `duration_ms` | The duration of the audio, in milliseconds |
+
 ```json
 {
   "request_id": "...",
@@ -7710,12 +7844,6 @@ curl https://api.deepseek.com/v1/tools/asr \
   "duration_ms": 3200
 }
 ```
-
-| Field | Description |
-| --- | --- |
-| `request_id` | The request ID |
-| `text` | The transcript |
-| `duration_ms` | The duration of the audio, in milliseconds |
 
 ---
 
@@ -8610,6 +8738,151 @@ In the Messages API, you can also pass text directly in a `document` block witho
 - **In chat**: parsing is not billed again. Each chat request that references the document is billed for its input tokens at the model's input price.
 
 
+<!-- ===== content/en/guides/fetch.md ===== -->
+
+---
+title: "Web Fetch"
+description: "The Fetch API retrieves a single web page and returns its title and content as Markdown."
+source: https://api-docs.deepseek.com/guides/fetch/
+fetched: 2026-12-25
+---
+
+# Web Fetch
+
+The Fetch API retrieves a single web page and returns its title and content as Markdown.
+
+The Fetch API is a raw JSON API and uses the same bearer authentication as the DeepSeek API.
+
+`POST https://api.deepseek.com/v1/tools/fetch`
+
+See the [Fetch API Reference](../api/fetch.md) for the complete request and response schemas.
+
+---
+
+## Authentication
+
+Send your API key and the JSON content type in the request headers:
+
+| Header | Required | Value |
+| --- | --- | --- |
+| `Authorization` | Yes | `Bearer <DeepSeek API Key>` |
+| `Content-Type` | Yes | `application/json` |
+
+---
+
+## Request
+
+Request fields:
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `url` | string | Yes | The page URL to fetch, which must be at most 8192 characters, an HTTP or HTTPS URL with a host, and must not contain a username or password. |
+
+**[curl]**
+
+```bash
+curl https://api.deepseek.com/v1/tools/fetch \
+  -H "Authorization: Bearer <DeepSeek API Key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://example.com/"
+  }'
+```
+
+**[python]**
+
+```python
+import requests
+
+response = requests.post(
+    "https://api.deepseek.com/v1/tools/fetch",
+    headers={
+        "Authorization": "Bearer <DeepSeek API Key>",
+    },
+    json={"url": "https://example.com/"},
+)
+response.raise_for_status()
+
+page = response.json()
+print(page["title"])
+print(page["content"])
+```
+
+---
+
+## Response
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `title` | string | The title of the page, empty when the title is unavailable. |
+| `content` | string | The fetched page content as Markdown text. |
+
+```json
+{
+  "title": "Example article",
+  "content": "# Example article\n\nArticle content."
+}
+```
+
+Fetching is subject to the target site's availability and access policies.
+
+---
+
+## Errors
+
+Errors follow the OpenAI-compatible error format. The `param` field is always `null`.
+
+```json
+{
+  "error": {
+    "message": "failed to fetch URL",
+    "type": "not_found_error",
+    "param": null,
+    "code": "not_found_error"
+  }
+}
+```
+
+| HTTP Status | Description |
+| --- | --- |
+| 400 | The request headers or body are invalid, including malformed JSON or an invalid field value. |
+| 401 | The API key is missing or invalid. |
+| 402 | The account has insufficient balance. |
+| 403 | The Fetch request was rejected by the security policy. |
+| 404 | Fetch could not retrieve usable page content, for example due to an unavailable URL, a URL blocked by site policy, an error from the target site, an unsupported content type, or a page with no extractable Markdown content. |
+| 408 | Reading the request body timed out. |
+| 413 | The request body is too large. |
+| 429 | The Fetch QPS limit was exceeded. |
+| 500 | An internal server error occurred. |
+| 504 | A downstream request timed out. |
+
+The Fetch API is read-only. For HTTP 408, 429, or 5xx errors, wait and retry. For HTTP 402, top up your account before retrying. Do not retry other 4xx errors without changing the request.
+
+---
+
+## Billing
+
+The Fetch API is billed per successful request, not by tokens or by page size:
+
+| API | Unit | Price |
+| --- | --- | --- |
+| Fetch API | Per 1,000 successful requests | $0.75 |
+
+A request is billable only when it returns HTTP 200 and page content. Failed requests and timeouts are not billed. For billing of searches and server-side tool calls, see [Web Search](search.md#billing).
+
+---
+
+## Rate Limits
+
+For each account, the Fetch QPS limit is:
+
+| API | QPS Limit |
+| --- | --- |
+| Fetch | 25 |
+
+The QPS (requests per second) limit is calculated at the account level, regardless of which API key is used, and is separate from the model concurrency limits. Requests above the account-level QPS limit receive HTTP 429. In addition to the account-level limit, Fetch is also subject to a per-domain QPS limit, and requests above that limit also receive HTTP 429.
+
+
 <!-- ===== content/en/guides/files_api.md ===== -->
 
 ---
@@ -9258,7 +9531,7 @@ The `messages` ultimately passed to the API are:
 title: "OCR"
 description: "The OCR API recognizes the text in a PDF, Word or PowerPoint document or in an image, and returns the result page by page. The file is not stored in the Files API and is not passed to a chat model. To have the model answer questions about a document instead, see File Parsing."
 source: https://api-docs.deepseek.com/guides/ocr/
-fetched: 2026-12-08
+fetched: 2026-12-25
 ---
 
 # OCR
@@ -9302,6 +9575,16 @@ curl https://api.deepseek.com/v1/tools/ocr \
 
 While the file is being recognized, the service sends newline characters to keep the connection alive, then sends the result as one JSON object. The newlines are leading whitespace, so the whole response body can be parsed as JSON.
 
+| Field | Description |
+| --- | --- |
+| `id` | The recognition ID |
+| `purpose` | The `purpose` of the request |
+| `page_count` | The number of pages, equal to the length of `pages` |
+| `pages[].index` | The page number, starting from 0 |
+| `pages[].text` | The raw model output for the page, without any cleanup |
+| `pages[].finish_reason` | `stop`, or `length` when the output reached the limit and the page text is incomplete |
+| `usage` | The input and output tokens of all pages, for reference only; not used for billing |
+
 ```json
 {
   "id": "ocr-9b2f4c1e-...",
@@ -9316,16 +9599,6 @@ While the file is being recognized, the service sends newline characters to keep
   "usage": {"input_tokens": 1536, "output_tokens": 412, "total_tokens": 1948}
 }
 ```
-
-| Field | Description |
-| --- | --- |
-| `id` | The recognition ID |
-| `purpose` | The `purpose` of the request |
-| `page_count` | The number of pages, equal to the length of `pages` |
-| `pages[].index` | The page number, starting from 0 |
-| `pages[].text` | The raw model output for the page, without any cleanup |
-| `pages[].finish_reason` | `stop`, or `length` when the output reached the limit and the page text is incomplete |
-| `usage` | The input and output tokens of all pages, for reference only; not used for billing |
 
 Text recognized page by page keeps special tokens such as `<｜ref｜>` and `<｜box｜>` together with coordinates, for example `<｜ref｜>Title<｜/ref｜><｜box｜>[[52, 40, 948, 96]]<｜/box｜>`, so you can locate text and crop figures yourself. Documents whose text is extracted directly have no such tokens.
 
@@ -9798,33 +10071,26 @@ In all three protocols:
 <!-- ===== content/en/guides/search.md ===== -->
 
 ---
-title: "Search & Fetch"
-description: "The Search API and the Fetch API give agents and RAG applications access to live web content:"
+title: "Web Search"
+description: "The Search API returns structured search results and supports text search and image search, powered by DeepSeek's in-house search engine."
 source: https://api-docs.deepseek.com/guides/search/
-fetched: 2026-12-19
+fetched: 2026-12-25
 ---
 
-# Search & Fetch
+# Web Search
 
-The Search API and the Fetch API give agents and RAG applications access to live web content:
+The Search API returns structured search results and supports text search and image search, powered by DeepSeek's in-house search engine.
 
-- **Search API** finds web pages for a query and returns structured results. It is powered by DeepSeek's in-house search engine.
-- **Fetch API** retrieves a single web page and returns its content as Markdown.
+| Search | `type` | Results |
+| --- | --- | --- |
+| Text search | `text` (default) | Web pages |
+| Image search | `text_to_image` (search by text) or `image_to_image` (search by image) | Results containing images and text |
 
-Both are raw JSON APIs. They use the same bearer authentication as the DeepSeek API.
+The Search API is a raw JSON API and uses the same bearer authentication as the DeepSeek API.
 
-To have the model search and read pages by itself during a conversation, use the [web tools](web_tools.md) instead.
+`POST https://api.deepseek.com/v1/tools/search`
 
-The Search API does not support image search yet; support will be added later. For now, image search is available only through the [web tools](web_tools.md#image-search).
-
-The base URL is `https://api.deepseek.com`:
-
-| API | Endpoint |
-| --- | --- |
-| Search | `POST https://api.deepseek.com/v1/tools/search` |
-| Fetch | `POST https://api.deepseek.com/v1/tools/fetch` |
-
-See the [Search API Reference](../api/search.md) and [Fetch API Reference](../api/fetch.md) for the complete request and response schemas.
+See the [Search API Reference](../api/search.md) for the complete request and response schemas.
 
 ---
 
@@ -9839,9 +10105,24 @@ Send your API key and the JSON content type in the request headers:
 
 ---
 
-## Search API
+## Text Search
 
 ### Request
+
+Request fields:
+
+| Field | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `type` | string | No | `text` | The search type. Defaults to `text` for text search. |
+| `query` | string | Yes | - | The search query. Must contain 1 to 10000 Unicode characters and cannot be all whitespace. Supports the query operators listed below. |
+| `count` | integer | No | `10` | The number of results to return, between 1 and 50. |
+| `ori_question` | string | No | - | The user's original question that triggered the search, between 1 and 10000 characters, to improve query understanding, with `null` treated as not provided. |
+| `localization` | string | No | `""` | An optional IP address used to localize search results. |
+| `need_content` | boolean | No | `false` | Whether to return page content in `content`, which is always an empty string when `false`. |
+
+Unknown fields in the request body are ignored.
+
+**[curl]**
 
 ```bash
 curl https://api.deepseek.com/v1/tools/search \
@@ -9853,6 +10134,8 @@ curl https://api.deepseek.com/v1/tools/search \
     "need_content": true
   }'
 ```
+
+**[python]**
 
 ```python
 import requests
@@ -9875,19 +10158,7 @@ for result in response.json()["results"]:
     print(result["summary"])
 ```
 
-Request fields:
-
-| Field | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `query` | string | Yes | - | The search query must contain 1 to 10000 Unicode characters, cannot be all whitespace, and supports the query operators listed below. |
-| `count` | integer | No | `10` | The number of results to return, between 1 and 50. |
-| `ori_question` | string | No | - | The user's original question that triggered the search, between 1 and 10000 characters, to improve query understanding, with `null` treated as not provided. |
-| `localization` | string | No | `""` | An optional IP address used to localize search results. |
-| `need_content` | boolean | No | `false` | Whether to return page content in `content`, which is always an empty string when `false`. |
-
-Unknown fields in the request body are ignored.
-
-### Query Operators
+#### Query Operators
 
 The query is forwarded with its search syntax intact. The examples below combine operators with a search term; you can combine multiple operators in one query.
 
@@ -9913,26 +10184,7 @@ For example:
 
 ### Response
 
-A successful request returns HTTP 200 with a `results` array. A normal search with no matches returns an empty array.
-
-```json
-{
-  "results": [
-    {
-      "rerank_score": 2.4,
-      "title": "DeepSeek V4 model released",
-      "url": "https://example.com/deepseek-v4",
-      "snippet": "DeepSeek V4 is now available, with tool calling and long-context support.",
-      "summary": "DeepSeek has released the V4 model. The release adds improved tool calling and long-context support for agent workflows.",
-      "content": "DeepSeek V4 is now generally available...",
-      "site_name": "Example News",
-      "site_icon": "https://example.com/favicon.ico",
-      "date": "2026-06-01T00:00:00+00:00",
-      "authority": 3
-    }
-  ]
-}
-```
+A successful request returns HTTP 200 with `type` set to `text` and a `results` array. A normal search with no matches returns an empty array.
 
 Each item in `results` contains:
 
@@ -9946,62 +10198,179 @@ Each item in `results` contains:
 | `content` | string | The page content, which is empty when `need_content` is `false` or when the content is unavailable. |
 | `site_name` | string or null | The name of the site, or `null` when unavailable. |
 | `site_icon` | string or null | The URL of the site icon, or `null` when unavailable. |
-| `date` | string or null | The publication time in UTC, formatted as RFC 3339, or `null` when unknown. |
+| `date` | string or null | The publication time in UTC+8, formatted as RFC 3339 (`+08:00`), or `null` when unknown. |
 | `authority` | integer | The authority tier of the page, 0 to 4 (`-1` means unknown), with values of 3 or above indicating highly authoritative sources. |
-
----
-
-## Fetch API
-
-### Request
-
-```bash
-curl https://api.deepseek.com/v1/tools/fetch \
-  -H "Authorization: Bearer <DeepSeek API Key>" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "url": "https://example.com/article"
-  }'
-```
-
-```python
-import requests
-
-response = requests.post(
-    "https://api.deepseek.com/v1/tools/fetch",
-    headers={
-        "Authorization": "Bearer <DeepSeek API Key>",
-    },
-    json={"url": "https://example.com/article"},
-)
-response.raise_for_status()
-
-page = response.json()
-print(page["title"])
-print(page["content"])
-```
-
-Request fields:
-
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `url` | string | Yes | The page URL to fetch, which must be at most 8192 characters, an HTTP or HTTPS URL with a host, and must not contain a username or password. |
-
-### Response
 
 ```json
 {
-  "title": "Example article",
-  "content": "# Example article\n\nArticle content."
+  "type": "text",
+  "results": [
+    {
+      "rerank_score": 2.4,
+      "title": "DeepSeek V4 model released",
+      "url": "https://example.com/deepseek-v4",
+      "snippet": "DeepSeek V4 is now available, with tool calling and long-context support.",
+      "summary": "DeepSeek has released the V4 model. The release adds improved tool calling and long-context support for agent workflows.",
+      "content": "DeepSeek V4 is now generally available...",
+      "site_name": "Example News",
+      "site_icon": "https://example.com/favicon.ico",
+      "date": "2026-06-01T08:00:00+08:00",
+      "authority": 3
+    }
+  ]
 }
 ```
 
+---
+
+## Image Search
+
+Image search finds images with text or an image: text-to-image search uses `type: text_to_image`, and image-to-image search uses `type: image_to_image`. Both return results that contain images and text.
+
+### Request (text-to-image)
+
+Search with text.
+
+Request fields:
+
+| Field | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `type` | string | Yes | - | Set to `text_to_image`. |
+| `query` | string | Yes | - | The search query. Must contain 1 to 10000 Unicode characters and cannot be all whitespace. |
+| `count` | integer | No | `10` | The number of results to return, between 1 and 50. |
+| `ori_question` | string | No | - | The user's original question that triggered the search, between 1 and 10000 characters, to improve query understanding, with `null` treated as not provided. |
+| `localization` | string | No | `""` | An optional IP address used to localize search results. |
+| `need_content` | boolean | No | `false` | Whether to return page content in `content`. When `false`, `content` is an empty array. |
+
+Unknown fields in the request body are ignored. `image` is not accepted for `text_to_image` and returns a `400` error.
+
+```bash
+curl https://api.deepseek.com/v1/tools/search \
+  -H "Authorization: Bearer <DeepSeek API Key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "type": "text_to_image",
+    "query": "DeepSeek V4 release poster",
+    "count": 5
+  }'
+```
+
+### Request (image-to-image)
+
+Search with an image, optionally with a text query.
+
+Request fields:
+
+| Field | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `type` | string | Yes | - | Set to `image_to_image`. |
+| `query` | string | No | - | An optional auxiliary text query. If provided, must contain 1 to 10000 Unicode characters and cannot be all whitespace. |
+| `image` | object | Yes | - | The query image. Must contain exactly one of `url` and `base64`. |
+| `image.url` | string | No | - | The URL of the query image: at most 8192 characters, an HTTP or HTTPS URL with a host, without a username or password. |
+| `image.base64` | string | No | - | The query image in standard base64, without a `data:` prefix. The decoded image must be at most 32 MiB. |
+| `image.region` | object | No | Whole image | The region of the query image to search, in relative coordinates `[0, 1]`. `x_min` and `y_min` default to `0`, `x_max` and `y_max` default to `1`; `x_max` must be greater than `x_min`, and `y_max` greater than `y_min`. When set, only the cropped region is used for the search. |
+| `count` | integer | No | `10` | The number of results to return, between 1 and 50. |
+| `ori_question` | string | No | - | The user's original question that triggered the search, between 1 and 10000 characters, to improve query understanding, with `null` treated as not provided. |
+| `localization` | string | No | `""` | An optional IP address used to localize search results. |
+| `need_content` | boolean | No | `false` | Whether to return page content in `content`. When `false`, `content` is an empty array. |
+
+Unknown fields in the request body are ignored.
+
+```bash
+curl https://api.deepseek.com/v1/tools/search \
+  -H "Authorization: Bearer <DeepSeek API Key>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "type": "image_to_image",
+    "image": {
+      "url": "https://api-docs.deepseek.com/img/chatbot_response_blocks_en.webp",
+      "region": {"x_min": 0.15, "y_min": 0.10, "x_max": 0.85, "y_max": 0.90}
+    },
+    "query": "same style poster",
+    "count": 5
+  }'
+```
+
+To send the query image inline, use `image.base64` instead of `image.url`:
+
+```json
+{
+  "type": "image_to_image",
+  "image": {"base64": "<BASE64_DATA>"}
+}
+```
+
+#### Image Input Limits
+
+| Limit | Value |
+| --- | --- |
+| Supported formats | JPEG, PNG, GIF (first frame), WebP |
+| Max image size (`image.url` / `image.base64`) | 32 MiB |
+| Image dimensions | 10 px to 8192 px per side |
+| `image.url` length | 8192 characters |
+| Request body size | 48 MiB |
+
+### Response
+
+A successful request returns HTTP 200 with `type` echoing the search type and a `results` array. A normal search with no matches returns an empty array. Note: text search returns `content` as a string, and image search returns `content` as an array of interleaved text and image segments.
+
+Each item in `results` contains:
+
 | Field | Type | Description |
 | --- | --- | --- |
-| `title` | string | The title of the page, empty when the title is unavailable. |
-| `content` | string | The fetched page content as Markdown text. |
+| `image` | object | The best matching image on the page. |
+| `image.originurl` | string | The URL of the original image on the source page. It may be omitted and is not guaranteed to be reachable. |
+| `image.image_alt` | string | Alternative text of the best matching image (the `alt` of the image at `originurl`). Empty string when missing or unmatched. |
+| `image.url` | string or null | A temporary link to the original image, or `null` when unavailable. See [Image Links](#image-links). |
+| `image.thumbnail_url` | string or null | A temporary link to the thumbnail, or `null` when unavailable. See [Image Links](#image-links). |
+| `rerank_score` | number | A relevance score from 0 to 3 that combines signals such as relevance, authority, and freshness, with scores of 1.5 or above considered high-quality results. |
+| `title` | string | The title of the result. |
+| `url` | string | The URL of the page where the image appears. |
+| `snippet` | string | A short summary related to the query, typically 100 to 200 characters, intended for display in a UI. |
+| `summary` | string | A long summary related to the query, typically 600 to 800 characters, intended to be read by a model. |
+| `content` | array | The page content as ordered text and image segments. An empty array when `need_content` is `false`. Each item is `{"type": "text", "text": "..."}` or `{"type": "image", "img_url": "...", "img_alt": "..."}`. |
+| `site_name` | string or null | The name of the site, or `null` when unavailable. |
+| `site_icon` | string or null | The URL of the site icon, or `null` when unavailable. |
+| `date` | string or null | The publication time in UTC+8, formatted as RFC 3339 (`+08:00`), or `null` when unknown. |
+| `authority` | integer | The authority tier of the page, 0 to 4 (`-1` means unknown), with values of 3 or above indicating highly authoritative sources. |
 
-Fetching is subject to the target site's availability and access policies.
+```json
+{
+  "type": "text_to_image",
+  "results": [
+    {
+      "image": {
+        "originurl": "https://img.example.com/deepseek-v4-poster.png",
+        "image_alt": "DeepSeek V4 release poster",
+        "url": "https://example.com/image/<token>",
+        "thumbnail_url": "https://example.com/image/<thumbnail-token>"
+      },
+      "rerank_score": 2.1,
+      "title": "DeepSeek V4 release poster",
+      "url": "https://example.com/posters/deepseek-v4",
+      "snippet": "DeepSeek V4 release poster with the model name and version.",
+      "summary": "A poster for the DeepSeek V4 release, with the model name and version.",
+      "content": [
+        {"type": "text", "text": "DeepSeek V4 is now available."},
+        {"type": "image", "img_url": "https://img.example.com/deepseek-v4-poster.png", "img_alt": "DeepSeek V4 release poster"},
+        {"type": "text", "text": "See the official announcement for details."}
+      ],
+      "site_name": "Example News",
+      "site_icon": "https://example.com/favicon.ico",
+      "date": "2026-06-01T08:00:00+08:00",
+      "authority": 2
+    }
+  ]
+}
+```
+
+#### Image Links
+
+`image.url` and `image.thumbnail_url` are temporary links served by DeepSeek's image service. They can be used directly, for example in an `<img>` tag, without an API key, and are not billed.
+
+- Links expire after 7 days; an expired link returns HTTP `410`, and an invalid or modified link returns HTTP `404`. Run the search again to get new links.
+- The link format is not part of the API contract. Treat a link as an opaque string and do not parse or modify it.
+- Accessing a link returns the image bytes as stored, without transcoding. The `Content-Type` is the detected image type (JPEG, PNG, GIF or WebP), or `application/octet-stream` when the type cannot be detected.
 
 ---
 
@@ -10020,50 +10389,49 @@ Errors follow the OpenAI-compatible error format. The `param` field is always `n
 }
 ```
 
+An input or query image blocked by content review returns `400` with message `Content Exists Risk`.
+
 | HTTP Status | Description |
 | --- | --- |
-| 400 | The request headers or body are invalid, including malformed JSON or an invalid field value. |
+| 400 | The request headers or body are invalid, including malformed JSON or an invalid field value. For image search, the query image may be unavailable, invalid or unsupported. |
 | 401 | The API key is missing or invalid. |
 | 402 | The account has insufficient balance. |
-| 403 | The Fetch request was rejected by the security policy. |
-| 404 | Fetch could not retrieve usable page content, for example due to an unavailable URL, a URL blocked by site policy, an error from the target site, an unsupported content type, or a page with no extractable Markdown content. |
 | 408 | Reading the request body timed out. |
 | 413 | The request body is too large. |
-| 429 | The Search or Fetch QPS limit was exceeded. |
+| 429 | The Search QPS limit was exceeded. |
 | 500 | An internal server error occurred. |
+| 503 | The image preprocessing service is busy. Retry later. |
 | 504 | A downstream request timed out. |
 
-Search and Fetch are read-only. For HTTP 408, 429, or 5xx errors, wait and retry. For HTTP 402, top up your account before retrying. Do not retry other 4xx errors without changing the request.
+The Search API is read-only. For HTTP 408, 429, or 5xx errors, wait and retry. For HTTP 402, top up your account before retrying. Do not retry other 4xx errors without changing the request.
 
 ---
 
 ## Billing
 
-The Search and Fetch APIs are billed per successful request, not by tokens or by the number of returned results:
+The Search API is billed per successful request, not by tokens or by the number of returned results:
 
 | API | Unit | Price |
 | --- | --- | --- |
-| Search API | Per 1,000 successful requests | $0.75 |
-| Fetch API | Per 1,000 successful requests | $0.75 |
+| Search API (text and image search) | Per 1,000 successful requests | $0.75 |
 
-A standalone request is billable only when it returns HTTP 200 and produces a result (Search must return a non-empty `results` array, and Fetch must return page content). Failed requests, empty search results, and timeouts are not billed. `count` only controls how many results are returned and does not affect the per-request price.
+A request is billable only when it returns HTTP 200 and a non-empty `results` array. Failed requests, empty results, timeouts, and image search requests that fail before the search (for example, an unavailable or invalid query image) are not billed. `count` only controls how many results are returned and does not affect the per-request price. Text search and image search share the same price and QPS quota.
 
 Searches performed by the model through server-side tools are not billed (text search, image search and page fetch). Only model token usage is billed. Server-side tools include the [web tools](web_tools.md#billing), the `web_search` tool in the Responses API, Web Search in Claude Code, and search in DeepSeek Harness when **Web search provider** is set to **DeepSeek server-side search** or **Auto** (the default).
 
-Searches that call the Search and Fetch APIs directly from the client are billed at the prices above, such as search in DeepSeek Harness when **Web search provider** is **DeepSeek Search API**, and [Codex Alpha Search](../quick_start/agent_integrations/codex.md).
+Searches that call the Search API directly from the client are billed at the price above, such as search in DeepSeek Harness when **Web search provider** is **DeepSeek Search API**, and [Codex Alpha Search](../quick_start/agent_integrations/codex.md).
 
 ---
 
 ## Rate Limits
 
-For each account, Search and Fetch are limited independently, and traffic to one does not consume the other's quota:
+For each account, the Search QPS limit is:
 
 | API | QPS Limit |
 | --- | --- |
 | Search | 100 |
-| Fetch | 25 |
 
-The QPS (requests per second) limits are calculated at the account level, regardless of which API key is used, and are separate from the model concurrency limits. Requests above the account-level QPS limit receive HTTP 429. In addition to the account-level limit, Fetch is also subject to a per-domain QPS limit, and requests above that limit also receive HTTP 429.
+Text search and image search share the same quota. The QPS (requests per second) limit is calculated at the account level, regardless of which API key is used, and is separate from the model concurrency limits. Requests above the account-level QPS limit receive HTTP 429.
 
 
 <!-- ===== content/en/guides/thinking_mode.md ===== -->
@@ -11324,14 +11692,14 @@ For field semantics, restrictions (images in `assistant` messages are rejected w
 title: "Web Tools"
 description: "DeepSeek provides two server tools that bring the web search, deep thinking search and URL reading of DeepSeek Chat to your conversations. The model decides whether to go online, and searching and fetching run on the service. Your client does not execute any tool."
 source: https://api-docs.deepseek.com/guides/web_tools/
-fetched: 2026-12-08
+fetched: 2026-12-25
 ---
 
 # Web Tools
 
 DeepSeek provides two server tools that bring the web search, deep thinking search and URL reading of DeepSeek Chat to your conversations. The model decides whether to go online, and searching and fetching run on the service. Your client does not execute any tool.
 
-These tools are designed for conversations, to [build a chatbot](build_a_chatbot.md). To search and fetch web pages in an agent or in your own code, use the [Search & Fetch](search.md) APIs instead.
+These tools are designed for conversations, to [build a chatbot](build_a_chatbot.md). To search and fetch web pages in an agent or in your own code, use the [Search](search.md) and [Fetch](fetch.md) APIs instead.
 
 | Capability | How to enable it | What it does |
 | --- | --- | --- |
@@ -11506,6 +11874,8 @@ An image search has the same call and result structure as a web search, with thr
 - Each result has an extra `image_url` field, the address of the image on its original site, for display only. It may be absent, and it is not guaranteed to be reachable.
 
 For billing, see [Usage and Billing](#billing).
+
+To search by image outside a conversation, use the [Search API](search.md#image-search).
 
 ---
 
@@ -14404,7 +14774,7 @@ With this mapping, when using the developer mode of the new Claude Desktop APP, 
 title: "Integrate with Codex"
 description: "Codex is an AI coding assistant from OpenAI. It talks to models via the Responses API, which the DeepSeek API natively supports."
 source: https://api-docs.deepseek.com/quick_start/agent_integrations/codex/
-fetched: 2026-12-19
+fetched: 2026-12-25
 ---
 
 # Integrate with Codex
@@ -14645,7 +15015,7 @@ If you are updating an existing file, remove any top-level `web_search` setting 
 
 ### Web Search
 
-With Alpha Search, Codex uses the standalone Search and Fetch APIs to search the web, open a page and find text on that page. Each query that returns results counts as one Search request. Opening a page or finding text on it counts as one Fetch request when the page is successfully retrieved. These standalone requests are billed per successful request. See [Search and Fetch billing](../../guides/search.md#billing).
+With Alpha Search, Codex uses the standalone Search and Fetch APIs to search the web, open a page and find text on that page. Each query that returns results counts as one Search request. Opening a page or finding text on it counts as one Fetch request when the page is successfully retrieved. These standalone requests are billed per successful request. See [Web Search billing](../../guides/search.md#billing) and [Web Fetch billing](../../guides/fetch.md#billing).
 
 To turn off Alpha Search, add `web_search = "disabled"` at the top level of `~/.codex/config.toml` (before the first `[section]`) and restart Codex. This turns off web search in Codex, so no Search or Fetch requests are made. Note: selecting option 1 or 2 in the setup script again removes this setting and turns Alpha Search back on.
 
@@ -15918,7 +16288,7 @@ When calling DeepSeek API, you may encounter errors. Here list the causes and so
 title: "Models & Pricing"
 description: "Model prices are listed per 1M tokens. A token, the smallest unit of text that the model recognizes, can be a word, a number, or even a punctuation mark. We bill model usage based on the total number of input and output tokens by the model."
 source: https://api-docs.deepseek.com/quick_start/pricing/
-fetched: 2026-12-19
+fetched: 2026-12-25
 ---
 
 # Models & Pricing
@@ -15963,14 +16333,14 @@ Model prices are listed per 1M tokens. A token, the smallest unit of text that t
 
 ## Search & Fetch API Pricing
 
-The [Search and Fetch APIs](../guides/search.md) are billed per use.
+The [Search](../guides/search.md) and [Fetch](../guides/fetch.md) APIs are billed per use.
 
 | Item | Unit | Price |
 | --- | --- | --- |
-| Search API (text) | Per 1,000 successful requests | $0.75 |
+| Search API (text and image search) | Per 1,000 successful requests | $0.75 |
 | Fetch API | Per 1,000 successful requests | $0.75 |
 
-For the billing rules, see [Search & Fetch](../guides/search.md).
+For the billing rules, see [Web Search](../guides/search.md#billing) and [Web Fetch](../guides/fetch.md#billing).
 
 Starting 12:00 on November 18, 2026 (Beijing Time, UTC+8), the server-side search and web fetch tool calls triggered when calling the model are no longer billed; the results they return are appended to the model context and billed as model token usage. Server-side search is triggered when you use the [web tools](../guides/web_tools.md), the [`web_search` tool in the Anthropic API](../guides/anthropic_api.md#server-tool-usage) or the [`web_search` tool in the Responses API](../guides/responses_api.md#tools).
 
@@ -16146,12 +16516,20 @@ Height (px)
 
 ---
 title: "Change Log"
-description: "Date: 2026-12-14"
+description: "Date: 2026-12-25"
 source: https://api-docs.deepseek.com/updates/
-fetched: 2026-12-19
+fetched: 2026-12-25
 ---
 
 # Change Log
+
+---
+
+## Date: 2026-12-25
+
+### Search API now supports image search
+
+The Search API now supports image search, powered by DeepSeek's in-house search engine: search images with text, or find similar images with a query image, optionally with a text description and a region of the image to search. Results contain images and text, and image search is billed at the same rate as text search. See the [Web Search guide](guides/search.md#image-search) for details.
 
 ---
 

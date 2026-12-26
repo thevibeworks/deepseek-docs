@@ -1,7 +1,7 @@
 ---
 title: "Plugin Configuration Forms"
 source: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/settings.md
-fetched: 2026-12-08
+fetched: 2026-12-25
 ---
 # Plugin Configuration Forms
 
@@ -21,7 +21,9 @@ A form namespace is the local id of a uniquely addressed entry in the active pro
 
 ## Model catalog
 
-`ModelCatalog` is the Host-generation model directory returned by `models/catalog`: it carries the deployment default, routable provider ids, successful provider groups, and isolated provider failures. It is not derived from one Session and remains separate from Session projections.
+`models/catalog` returns a `ModelCatalog` for the current Host generation, independent of any Session or Session projection. It lists the deployment default, routable provider IDs, models grouped by provider, and per-provider lookup failures.
+
+When `ctx.auxiliaryModel` is available, `auxiliarySlots` lists active auxiliary tasks and is empty if none are registered. The Host omits this field when the service is absent. The Host previews Automatic from the same listings in `auxiliaryAutomatic`. A fixed pair identifies the preferred route, `primary` follows the current Session’s model, and `null` means a required provider lookup failed. The preview starts no extra discovery.
 
 <!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->
 
@@ -47,7 +49,8 @@ Global model selection API over the LLM registry and the configured Agent defaul
 
 /**
  * Describe every currently routable model for Host-generation selectors.
- * @returns provider-grouped models, the deployment default, and isolated provider failures.
+ * @returns the deployment default, routable provider IDs, models and failures by provider,
+ * and active auxiliary tasks when the auxiliary model service is available.
  */
 @Remote catalog(): Promise<ModelCatalog>
 ```

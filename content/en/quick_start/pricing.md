@@ -2,7 +2,7 @@
 title: "Models & Pricing"
 description: "Model prices are listed per 1M tokens. A token, the smallest unit of text that the model recognizes, can be a word, a number, or even a punctuation mark. We bill model usage based on the total number of input and output tokens by the model."
 source: https://api-docs.deepseek.com/quick_start/pricing/
-fetched: 2026-12-19
+fetched: 2026-12-25
 ---
 
 # Models & Pricing
@@ -47,14 +47,14 @@ Model prices are listed per 1M tokens. A token, the smallest unit of text that t
 
 ## Search & Fetch API Pricing
 
-The [Search and Fetch APIs](../guides/search.md) are billed per use.
+The [Search](../guides/search.md) and [Fetch](../guides/fetch.md) APIs are billed per use.
 
 | Item | Unit | Price |
 | --- | --- | --- |
-| Search API (text) | Per 1,000 successful requests | $0.75 |
+| Search API (text and image search) | Per 1,000 successful requests | $0.75 |
 | Fetch API | Per 1,000 successful requests | $0.75 |
 
-For the billing rules, see [Search & Fetch](../guides/search.md).
+For the billing rules, see [Web Search](../guides/search.md#billing) and [Web Fetch](../guides/fetch.md#billing).
 
 Starting 12:00 on November 18, 2026 (Beijing Time, UTC+8), the server-side search and web fetch tool calls triggered when calling the model are no longer billed; the results they return are appended to the model context and billed as model token usage. Server-side search is triggered when you use the [web tools](../guides/web_tools.md), the [`web_search` tool in the Anthropic API](../guides/anthropic_api.md#server-tool-usage) or the [`web_search` tool in the Responses API](../guides/responses_api.md#tools).
 

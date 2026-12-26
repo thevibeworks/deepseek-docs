@@ -1,11 +1,19 @@
 ---
 title: "Change Log"
-description: "Date: 2026-12-14"
+description: "Date: 2026-12-25"
 source: https://api-docs.deepseek.com/updates/
-fetched: 2026-12-19
+fetched: 2026-12-25
 ---
 
 # Change Log
+
+---
+
+## Date: 2026-12-25
+
+### Search API now supports image search
+
+The Search API now supports image search, powered by DeepSeek's in-house search engine: search images with text, or find similar images with a query image, optionally with a text description and a region of the image to search. Results contain images and text, and image search is billed at the same rate as text search. See the [Web Search guide](guides/search.md#image-search) for details.
 
 ---
 
