@@ -1,7 +1,7 @@
 ---
 title: "npm: @deepseek-ai/dsh"
 source: https://www.npmjs.com/package/@deepseek-ai/dsh
-fetched: 2026-12-25
+fetched: 2026-12-28
 ---
 # npm: @deepseek-ai/dsh
 
@@ -11,9 +11,10 @@ dsh CLI: profile launch, plugin management, and configuration inspection
 npm install -g @deepseek-ai/dsh
 ```
 
-- **latest**: `0.3.0-rc.4`
-- **alpha**: `0.4.0-alpha.1`
-- **next**: `0.3.0-rc.5`
+- **latest**: `0.4.0-rc.1`
+- **alpha**: `0.4.0-alpha.3`
+- **next**: `0.4.0-rc.1`
+- **stage**: `0.0.0-stage.1`
 - **license**: MIT
 - **bin**: `dsh`
 - **homepage**: https://github.com/deepseek-ai/deepseek-harness#readme
@@ -26,84 +27,17 @@ not the release that carries it; a guide listed here was not in that
 release's tree. Read the source at the tag before saying the release ships
 or lacks the change itself.
 
-- **alpha** (`0.4.0-alpha.1`): carries every guide on `master`.
-- **latest** (`0.3.0-rc.4`): 36 of 318 guides on `master` are not in it:
-  - `v0.3.0-rc.2/agent-testing-register`
-  - `v0.3.0-rc.2/chat-session-stats`
-  - `v0.3.0-rc.2/pi-ai-1-10-model-catalog`
-  - `v0.3.0-rc.2/pi-image-dimensions`
-  - `v0.3.0-rc.2/session-fork-origin-removed`
-  - `v0.3.0-rc.2/session-fork-stored-cut`
-  - `v0.3.0-rc.2/session-persistence-fork-continuation`
-  - `v0.3.0-rc.3/exec-host-allowed-hosts`
-  - `v0.3.0-rc.3/exec-host-policy-rename`
-  - `v0.3.0-rc.3/exec-host-workspaces`
-  - `v0.3.0-rc.3/session-history-events`
-  - `v0.3.0-rc.3/workflow-ralph-removal`
-  - `v0.3.0-rc.4/agent-factory-start`
-  - `v0.3.0-rc.4/agent-request-finish-event`
-  - `v0.3.0-rc.4/compaction-basic-retain-keys`
-  - `v0.3.0-rc.4/compaction-summary-output-room`
-  - `v0.3.0-rc.4/credentials-required-at-startup`
-  - `v0.3.0-rc.4/cua-normalized-coordinates`
-  - `v0.3.0-rc.4/cua-system-input-requests`
-  - `v0.3.0-rc.4/forge-worktree-split`
-  - `v0.3.0-rc.4/session-directory-readers`
-  - `v0.3.0-rc.4/session-persistence-deletion-members`
-  - `v0.3.0-rc.4/ssh-connect-timeout`
-  - `v0.3.0-rc.4/subagent-results`
-  - `v0.3.0-rc.4/tool-registry-selector`
-  - `v0.4.0-alpha.1/agent-carrier`
-  - `v0.4.0-alpha.1/auxiliary-models`
-  - `v0.4.0-alpha.1/cordis-associate-colon`
-  - `v0.4.0-alpha.1/cordis-event-options`
-  - `v0.4.0-alpha.1/job-registry-detach`
-  - `v0.4.0-alpha.1/new-file-preview-removal`
-  - `v0.4.0-alpha.1/pi-ai-1-11-model-catalog`
-  - `v0.4.0-alpha.1/subagent-parent-options`
-  - `v0.4.0-alpha.1/workspace-client-environments`
-  - `v0.4.0-alpha.1/workspace-environment`
-  - `v0.4.0-alpha.1/workspace-identity-by-id`
-- **next** (`0.3.0-rc.5`): 36 of 318 guides on `master` are not in it:
-  - `v0.3.0-rc.2/agent-testing-register`
-  - `v0.3.0-rc.2/chat-session-stats`
-  - `v0.3.0-rc.2/pi-ai-1-10-model-catalog`
-  - `v0.3.0-rc.2/pi-image-dimensions`
-  - `v0.3.0-rc.2/session-fork-origin-removed`
-  - `v0.3.0-rc.2/session-fork-stored-cut`
-  - `v0.3.0-rc.2/session-persistence-fork-continuation`
-  - `v0.3.0-rc.3/exec-host-allowed-hosts`
-  - `v0.3.0-rc.3/exec-host-policy-rename`
-  - `v0.3.0-rc.3/exec-host-workspaces`
-  - `v0.3.0-rc.3/session-history-events`
-  - `v0.3.0-rc.3/workflow-ralph-removal`
-  - `v0.3.0-rc.4/agent-factory-start`
-  - `v0.3.0-rc.4/agent-request-finish-event`
-  - `v0.3.0-rc.4/compaction-basic-retain-keys`
-  - `v0.3.0-rc.4/compaction-summary-output-room`
-  - `v0.3.0-rc.4/credentials-required-at-startup`
-  - `v0.3.0-rc.4/cua-normalized-coordinates`
-  - `v0.3.0-rc.4/cua-system-input-requests`
-  - `v0.3.0-rc.4/forge-worktree-split`
-  - `v0.3.0-rc.4/session-directory-readers`
-  - `v0.3.0-rc.4/session-persistence-deletion-members`
-  - `v0.3.0-rc.4/ssh-connect-timeout`
-  - `v0.3.0-rc.4/subagent-results`
-  - `v0.3.0-rc.4/tool-registry-selector`
-  - `v0.4.0-alpha.1/agent-carrier`
-  - `v0.4.0-alpha.1/auxiliary-models`
-  - `v0.4.0-alpha.1/cordis-associate-colon`
-  - `v0.4.0-alpha.1/cordis-event-options`
-  - `v0.4.0-alpha.1/job-registry-detach`
-  - `v0.4.0-alpha.1/new-file-preview-removal`
-  - `v0.4.0-alpha.1/pi-ai-1-11-model-catalog`
-  - `v0.4.0-alpha.1/subagent-parent-options`
-  - `v0.4.0-alpha.1/workspace-client-environments`
-  - `v0.4.0-alpha.1/workspace-environment`
-  - `v0.4.0-alpha.1/workspace-identity-by-id`
+- **alpha** (`0.4.0-alpha.3`): carries every guide on `master`.
+- **latest** (`0.4.0-rc.1`): carries every guide on `master`.
+- **next** (`0.4.0-rc.1`): carries every guide on `master`.
+- **stage** (`0.0.0-stage.1`): no git tag `dsh-v0.0.0-stage.1` yet, so what it carries is unknown.
 
 ## Versions
 
+- `0.0.0-stage.1` -- 2026-12-27
+- `0.4.0-rc.1` -- 2026-12-26
+- `0.4.0-alpha.3` -- 2026-12-26
+- `0.4.0-alpha.2` -- 2026-12-26
 - `0.4.0-alpha.1` -- 2026-12-23
 - `0.3.0-rc.5` -- 2026-12-23
 - `0.3.0-rc.4` -- 2026-12-17
