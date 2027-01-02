@@ -2,7 +2,7 @@
 title: "Messages API"
 description: "以 Anthropic Messages API 格式创建模型响应。"
 source: https://api-docs.deepseek.com/zh-cn/api/create-message/
-fetched: 2026-12-08
+fetched: 2027-01-02
 ---
 
 # Messages API
@@ -1166,13 +1166,13 @@ object
 
 nullable
 
-DeepSeek 扩展字段。`level` 设为 `high` 时开启基础风控，审核模型的输入与输出。详见 [模型内容安全指南](../guides/safety.md)。
+DeepSeek 扩展字段。设置模型输入与输出的内容审核级别。详见 [模型内容安全指南](../guides/safety.md)。
 
 **level** stringrequired
 
 **Possible values:** `low`, `high`
 
-`high`：开启基础风控。`low`：默认检查，与不传 `safety_check` 相同。
+`low`：默认内容审核，与不传 `safety_check` 相同。`high`：更严格的输入与输出内容审核，适用于对外提供产品或服务的场景。详见[模型内容安全指南](../guides/safety.md)。
 
 **title**
 
@@ -1554,7 +1554,7 @@ nullable
 
 **explanation** stringnullable
 
-请求中的图片未通过审核时，指出被拦截的图片；其余情况为 `null`。
+拒答说明，可能为 `null`。
 
 **title** string
 
@@ -1594,7 +1594,7 @@ required
 
 object
 
-`output_tokens` 的明细。开启思考或 `safety_check` 为 `high` 时返回。
+`output_tokens` 的明细。开启思考或返回 `safety_tokens` 时出现。
 
 **thinking\_tokens** integer
 
@@ -1606,7 +1606,7 @@ object
 
 **Possible values:** `>= 0`
 
-DeepSeek 扩展字段。安全审核产生的 token 数，已包含在 `output_tokens` 中。仅在 `safety_check` 为 `high` 时返回。
+DeepSeek 扩展字段。安全审核产生的 token 数，已包含在 `output_tokens` 中。可能不返回，也可能为 `0`。
 
 **service\_tier** stringrequired
 
@@ -2059,7 +2059,7 @@ nullable
 
 **explanation** stringnullable
 
-请求中的图片未通过审核时，指出被拦截的图片；其余情况为 `null`。
+拒答说明，可能为 `null`。
 
 **title** string
 
@@ -2099,7 +2099,7 @@ required
 
 object
 
-`output_tokens` 的明细。开启思考或 `safety_check` 为 `high` 时返回。
+`output_tokens` 的明细。开启思考或返回 `safety_tokens` 时出现。
 
 **thinking\_tokens** integer
 
@@ -2111,7 +2111,7 @@ object
 
 **Possible values:** `>= 0`
 
-DeepSeek 扩展字段。安全审核产生的 token 数，已包含在 `output_tokens` 中。仅在 `safety_check` 为 `high` 时返回。
+DeepSeek 扩展字段。安全审核产生的 token 数，已包含在 `output_tokens` 中。可能不返回，也可能为 `0`。
 
 **service\_tier** stringrequired
 
@@ -2616,7 +2616,7 @@ nullable
 
 **explanation** stringnullable
 
-请求中的图片未通过审核时，指出被拦截的图片；其余情况为 `null`。
+拒答说明，可能为 `null`。
 
 **title** string
 
@@ -2656,7 +2656,7 @@ required
 
 object
 
-`output_tokens` 的明细。开启思考或 `safety_check` 为 `high` 时返回。
+`output_tokens` 的明细。开启思考或返回 `safety_tokens` 时出现。
 
 **thinking\_tokens** integer
 
@@ -2668,7 +2668,7 @@ object
 
 **Possible values:** `>= 0`
 
-DeepSeek 扩展字段。安全审核产生的 token 数，已包含在 `output_tokens` 中。仅在 `safety_check` 为 `high` 时返回。
+DeepSeek 扩展字段。安全审核产生的 token 数，已包含在 `output_tokens` 中。可能不返回，也可能为 `0`。
 
 **service\_tier** stringrequired
 

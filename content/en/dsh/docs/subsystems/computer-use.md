@@ -1,7 +1,7 @@
 ---
 title: "Computer use"
 source: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/computer-use.md
-fetched: 2026-12-28
+fetched: 2027-01-02
 ---
 # Computer use
 
@@ -10,6 +10,8 @@ English | [中文](computer-use.zh.md)
 Computer use lets a model observe and operate the local desktop through a configured provider. The shared DSH capability is called **computer use**; **Cua Driver** names the upstream implementation.
 
 [Computer Use](../../packages/computer-use/cua/README.md) is available on macOS and Windows and on by default. Turn it on or off with the **Computer use** switch under **Plugins → Built-in plugin settings**.
+
+Each preset opts into native Computer use through [`tool-cua`](../../packages/computer-use/tool-cua/README.md). Turning off Computer use on the Host withdraws it from all presets.
 
 Both native providers use the [shared CUA library](../../packages/computer-use/cua/README.md#use-this-package) to check configured and saved application grants. When a decision is needed, the library asks the user through User Questions.
 
@@ -281,6 +283,23 @@ registerExtension(extension: CuaProgramExtension): () => void
 ```
 
 Types: [Agent](core.md) · [ImageAttachmentRef](attachment.md) · [ImageRequestTarget](attachment.md)
+
+Source: [`packages/computer-use/cua/src/tool-registration.ts`](../../packages/computer-use/cua/src/tool-registration.ts)
+
+<a id="ctxcuatools--cuatools"></a>
+
+### `ctx.cuaTools` — `CuaTools`
+
+Native tool contributions for Agent presets.
+
+```ts cordis-catalog
+/**
+ * Install the tool, instructions and optional skill for the lifetime of the preset's provider injection.
+ * @param scope - Preset context that injected this service and owns the registrations.
+ * @param exposedTool - Requested tool name. A provider configured with `agentPreset: false` always supplies `cua`.
+ */
+mount(scope: Context, exposedTool: 'cua' | 'cua_run_code'): void
+```
 
 Source: [`packages/computer-use/cua/src/tool-registration.ts`](../../packages/computer-use/cua/src/tool-registration.ts)
 

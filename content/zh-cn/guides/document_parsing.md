@@ -2,7 +2,7 @@
 title: "文件解析"
 description: "让模型基于你的文件回答问题，与 DeepSeek 网页端上传文件一致。分两步："
 source: https://api-docs.deepseek.com/zh-cn/guides/document_parsing/
-fetched: 2026-12-08
+fetched: 2027-01-02
 ---
 
 # 文件解析
@@ -135,9 +135,9 @@ curl https://api.deepseek.com/chat/completions \
 - 用这两种 `purpose` 上传的文档不能当作图片使用：在图片块中引用会返回 `400`。
 - 需要解析的文档只能通过 `file_id` 引用，不支持在请求中直接传入文件内容或文件的 URL。
 - `rich_layout_recognition` 裁出的图片按原位置随文档一起交给模型，并计入每个请求的图片数量上限。
+- 文档中裁出的图片（`rich_layout_recognition`）会与请求中的其他图片一样经过审核，参考 [模型内容安全](safety.md)。
 - 每个请求最多引用 20 个文档，文档文字合计不超过 8 MiB；同一个 `file_id` 引用多次时按多次计算。超过时返回 `400`。
 - 多轮对话中，历史消息引用的 `file_id` 文档内容会完整保留在上下文中。上下文超长时返回 `400`，不会静默截断文档。
-- 开启 [模型内容安全](safety.md) 后，文档中裁出的图片（`rich_layout_recognition`）会与请求中的其他图片一样经过审核。
 
 ---
 

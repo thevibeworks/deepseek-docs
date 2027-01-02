@@ -1,7 +1,7 @@
 ---
 title: "npm: @deepseek-ai/dsh"
 source: https://www.npmjs.com/package/@deepseek-ai/dsh
-fetched: 2026-12-28
+fetched: 2027-01-02
 ---
 # npm: @deepseek-ai/dsh
 
@@ -11,9 +11,9 @@ dsh CLI: profile launch, plugin management, and configuration inspection
 npm install -g @deepseek-ai/dsh
 ```
 
-- **latest**: `0.4.0-rc.1`
-- **alpha**: `0.4.0-alpha.3`
-- **next**: `0.4.0-rc.1`
+- **latest**: `0.4.0-rc.2`
+- **alpha**: `0.4.1-alpha.2`
+- **next**: `0.4.0-rc.2`
 - **stage**: `0.0.0-stage.1`
 - **license**: MIT
 - **bin**: `dsh`
@@ -27,13 +27,74 @@ not the release that carries it; a guide listed here was not in that
 release's tree. Read the source at the tag before saying the release ships
 or lacks the change itself.
 
-- **alpha** (`0.4.0-alpha.3`): carries every guide on `master`.
-- **latest** (`0.4.0-rc.1`): carries every guide on `master`.
-- **next** (`0.4.0-rc.1`): carries every guide on `master`.
+- **alpha** (`0.4.1-alpha.2`): carries every guide on `master`.
+- **latest** (`0.4.0-rc.2`): 29 of 365 guides on `master` are not in it:
+  - `v0.4.1-alpha.1/agent-preset-select`
+  - `v0.4.1-alpha.1/api-session-removed-event`
+  - `v0.4.1-alpha.1/auto-review-response-review`
+  - `v0.4.1-alpha.1/browser-binary-results`
+  - `v0.4.1-alpha.1/cordis-bail-result`
+  - `v0.4.1-alpha.1/cordis-class-dispatch`
+  - `v0.4.1-alpha.1/cordis-component-type`
+  - `v0.4.1-alpha.1/cordis-fiber-error`
+  - `v0.4.1-alpha.1/cordis-fiber-failure`
+  - `v0.4.1-alpha.1/cordis-fiber-liveness`
+  - `v0.4.1-alpha.1/cordis-fiber-settle`
+  - `v0.4.1-alpha.1/cordis-fiber-signal`
+  - `v0.4.1-alpha.1/cordis-get-visibility`
+  - `v0.4.1-alpha.1/cordis-listener-disposer`
+  - `v0.4.1-alpha.1/cordis-symbol-hosts`
+  - `v0.4.1-alpha.1/cua-preset-tools`
+  - `v0.4.1-alpha.1/deepseek-credential-sources`
+  - `v0.4.1-alpha.1/file-creation-mode`
+  - `v0.4.1-alpha.1/inbox-admitting-projection`
+  - `v0.4.1-alpha.1/local-shell-providers`
+  - `v0.4.1-alpha.1/mcp-oversized-instructions`
+  - `v0.4.1-alpha.1/pi-ai-1-12-model-catalog`
+  - `v0.4.1-alpha.1/schedule-cleanup`
+  - `v0.4.1-alpha.1/session-modes`
+  - `v0.4.1-alpha.1/sidebar-text-preview`
+  - `v0.4.1-alpha.1/web-search-default-search-api`
+  - `v0.4.1-alpha.1/workspace-installation-directory`
+  - `v0.4.1-alpha.1/workspace-session-delete-client`
+  - `v0.4.1-alpha.2/cordis-fiber-inject`
+- **next** (`0.4.0-rc.2`): 29 of 365 guides on `master` are not in it:
+  - `v0.4.1-alpha.1/agent-preset-select`
+  - `v0.4.1-alpha.1/api-session-removed-event`
+  - `v0.4.1-alpha.1/auto-review-response-review`
+  - `v0.4.1-alpha.1/browser-binary-results`
+  - `v0.4.1-alpha.1/cordis-bail-result`
+  - `v0.4.1-alpha.1/cordis-class-dispatch`
+  - `v0.4.1-alpha.1/cordis-component-type`
+  - `v0.4.1-alpha.1/cordis-fiber-error`
+  - `v0.4.1-alpha.1/cordis-fiber-failure`
+  - `v0.4.1-alpha.1/cordis-fiber-liveness`
+  - `v0.4.1-alpha.1/cordis-fiber-settle`
+  - `v0.4.1-alpha.1/cordis-fiber-signal`
+  - `v0.4.1-alpha.1/cordis-get-visibility`
+  - `v0.4.1-alpha.1/cordis-listener-disposer`
+  - `v0.4.1-alpha.1/cordis-symbol-hosts`
+  - `v0.4.1-alpha.1/cua-preset-tools`
+  - `v0.4.1-alpha.1/deepseek-credential-sources`
+  - `v0.4.1-alpha.1/file-creation-mode`
+  - `v0.4.1-alpha.1/inbox-admitting-projection`
+  - `v0.4.1-alpha.1/local-shell-providers`
+  - `v0.4.1-alpha.1/mcp-oversized-instructions`
+  - `v0.4.1-alpha.1/pi-ai-1-12-model-catalog`
+  - `v0.4.1-alpha.1/schedule-cleanup`
+  - `v0.4.1-alpha.1/session-modes`
+  - `v0.4.1-alpha.1/sidebar-text-preview`
+  - `v0.4.1-alpha.1/web-search-default-search-api`
+  - `v0.4.1-alpha.1/workspace-installation-directory`
+  - `v0.4.1-alpha.1/workspace-session-delete-client`
+  - `v0.4.1-alpha.2/cordis-fiber-inject`
 - **stage** (`0.0.0-stage.1`): no git tag `dsh-v0.0.0-stage.1` yet, so what it carries is unknown.
 
 ## Versions
 
+- `0.4.1-alpha.2` -- 2027-01-01
+- `0.4.1-alpha.1` -- 2026-12-29
+- `0.4.0-rc.2` -- 2026-12-29
 - `0.0.0-stage.1` -- 2026-12-27
 - `0.4.0-rc.1` -- 2026-12-26
 - `0.4.0-alpha.3` -- 2026-12-26

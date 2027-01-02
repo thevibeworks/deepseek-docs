@@ -1,13 +1,13 @@
 ---
 title: "Build a Chatbot"
-description: "The DeepSeek API offers the same conversation features as DeepSeek Chat on the web and in the app: web search, deep thinking search, file input and URL reading, plus basic risk control for model content safety. You can use them to build your own chatbot."
+description: "The DeepSeek API offers the same conversation features as DeepSeek Chat on the web and in the app: web search, deep thinking search, file input and URL reading, plus basic content moderation. You can use them to build your own chatbot."
 source: https://api-docs.deepseek.com/guides/build_a_chatbot/
-fetched: 2026-12-08
+fetched: 2027-01-02
 ---
 
 # Build a Chatbot
 
-The DeepSeek API offers the same conversation features as DeepSeek Chat on the web and in the app: web search, deep thinking search, file input and URL reading, plus basic risk control for model content safety. You can use them to build your own chatbot.
+The DeepSeek API offers the same conversation features as DeepSeek Chat on the web and in the app: web search, deep thinking search, file input and URL reading, plus basic content moderation. You can use them to build your own chatbot.
 
 The service runs the searches and URL reading. Your client only shows the returned blocks and passes them back unchanged in the next round.
 
@@ -21,7 +21,7 @@ The service runs the searches and URL reading. Your client only shows the return
 | Deep thinking search | With thinking enabled and the `deepseek_web_search` tool enabled, the model searches the web and reads links on its own over multiple reasoning steps | [Deep Thinking Search](web_tools.md#search-while-thinking) |
 | File input | Upload files such as PDF, Word, PowerPoint and image files; after plain-text extraction or rich-layout parsing, they are added to the conversation context for the model to answer from | [File Parsing](document_parsing.md) |
 | URL reading | With the `deepseek_read_url` tool enabled, the model detects links in the user message, fetches the pages and answers with them in context | [URL Reading](web_tools.md#read-links) |
-| Model content safety | With the safety check parameter enabled, we provide basic risk control: the model input and output are reviewed, and a refusal marker is returned when a risk is found. If you provide a service to the public, enable this parameter and fulfill obligations such as content safety review, large model registration and AI labeling | [Model Content Safety](safety.md) |
+| Model content safety | The API includes built-in content moderation for model input and output. If you provide a service to the public, we recommend setting `safety_check.level` to `high`, and you should fulfill obligations such as content safety review, large model registration and AI labeling | [Model Content Safety](safety.md) |
 | User metadata marker | Tell the model the current date and the user's location and language, so that answers fit the user's situation | [User Metadata Marker](latest_reminder.md) |
 | Conversation title | Generates a short title from the conversation when the answer ends | [Conversation Title](conversation_title.md) |
 | Read aloud | Turns the model's answer into speech | [Text to Speech](tts.md) |
@@ -69,7 +69,7 @@ Use the `deepseek-flash` model.
 
 ## Quick Example
 
-A streaming request with the web tools, safety review and the conversation title enabled:
+A streaming request with the web tools and the conversation title enabled, and the moderation level set to `high`:
 
 **[Messages]**
 
@@ -200,7 +200,7 @@ See [Web Tools](web_tools.md#response-blocks) and [Model Content Safety](safety.
 
 ## Ignored Parameters
 
-When a request declares `deepseek_web_search` or `deepseek_read_url`, sets `safety_check` to `high`, or enables `title`, the service decides the following parameters, and the values in the request are ignored:
+When a request declares `deepseek_web_search` or `deepseek_read_url`, the service decides the following parameters, and the values in the request are ignored:
 
 | Protocol | Ignored parameters |
 | --- | --- |
@@ -214,5 +214,5 @@ When a request declares `deepseek_web_search` or `deepseek_read_url`, sets `safe
 
 ## Compliance Requirements
 
-- With the safety check parameter enabled, we provide basic risk control: the model input and output are reviewed, and a refusal is returned when a risk is detected. If you provide a service to the public, enable this parameter, and fulfill on your own the obligations of a service provider, such as content safety review, large model registration and AI labeling.
+- The API includes built-in content moderation for model input and output, and you can adjust the moderation level with `safety_check`. The basic moderation we provide does not relieve you of your obligations as a service provider, including content safety review, large model registration and AI labeling.
 - Please comply with our Open Platform Terms of Service: [DeepSeek Open Platform Terms of Service](https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html).

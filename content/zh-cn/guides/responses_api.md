@@ -2,7 +2,7 @@
 title: "使用 Responses API"
 description: "为了满足大家对 Codex 的需求，我们的 API 新增了对 Responses API 格式的支持，其 base_url 为 https://api.deepseek.com。"
 source: https://api-docs.deepseek.com/zh-cn/guides/responses_api/
-fetched: 2026-12-08
+fetched: 2027-01-02
 ---
 
 # 使用 Responses API
@@ -146,7 +146,7 @@ input=[
 | `truncation` | 不支持。输入超出上下文窗口时返回 `400` 错误 |
 | `service_tier` | 不支持 |
 | `safety_identifier` | 不支持 |
-| `safety_check` | DeepSeek 扩展字段。`{"level": "high"}` 开启内容安全审核，见 [模型内容安全](safety.md) |
+| `safety_check` | DeepSeek 扩展字段。`{"level": "low"}`（默认，与不传相同）使用默认内容审核；`{"level": "high"}` 使用更严格的内容审核，适用于对外提供产品或服务的场景。见 [模型内容安全](safety.md) |
 | `title` | DeepSeek 扩展字段。`{"enabled": true}` 返回会话标题，见 [会话标题](conversation_title.md) |
 | `prompt_cache_key` / `prompt_cache_retention` | 不支持。上下文缓存自动管理，见[上下文硬盘缓存](kv_cache.md) |
 | `context_management` | 不支持 |

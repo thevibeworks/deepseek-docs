@@ -1,7 +1,7 @@
 ---
 title: "Three-role capability design"
 source: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/develop/practice/index.md
-fetched: 2026-08-26
+fetched: 2027-01-02
 ---
 # Three-role capability design
 
@@ -109,7 +109,7 @@ class MyCapLocal extends MyCapService {
 export const name = 'my-cap-local'
 
 export function apply(ctx: Context) {
-  ctx.plugin(MyCapLocal)
+  ctx.use(MyCapLocal)
 }
 ```
 

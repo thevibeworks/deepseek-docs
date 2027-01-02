@@ -1,7 +1,7 @@
 ---
 title: "Profile management"
 source: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/boot.md
-fetched: 2026-12-19
+fetched: 2027-01-02
 ---
 # Profile management
 
@@ -366,6 +366,7 @@ Hot reload service with Cordis-compatible module configuration and events.
 /** Serialize a caller-owned mutation with all automatic reload paths.
  * @param operation Work that must not overlap module or configuration replacement.
  * @returns The operation result after its asynchronous work completes.
+ * @throws If a transaction is nested or shutdown begins before the operation starts.
  */
 runExclusive<T>(operation: () => Promise<T>): Promise<T>
 
@@ -374,7 +375,7 @@ runExclusive<T>(operation: () => Promise<T>): Promise<T>
  * @param refresh Rebuilds configuration from its current files and awaits Loader completion.
  * @returns Disposer closing this registration and waiting for its pending refresh.
  */
-async watchConfig(filename: string, refresh: () => Promise<void>): Promise<() => Promise<void>>
+watchConfig(filename: string, refresh: () => Promise<void>): Promise<() => Promise<void>>
 
 /** Read direct module dependency URLs from the active Node loader.
  * @param url Module URL.
@@ -744,7 +745,7 @@ Module replacements have finished loading.
  * @mode emit
  * @param reloads Replaced plugins and their module locations.
  */
-'hmr/reload'(reloads: Map<Plugin, Reload>): void
+'hmr/reload'(reloads: Map<Component, Reload>): void
 ```
 
 Source: [`packages/boot/hmr/src/index.ts`](../../packages/boot/hmr/src/index.ts)
