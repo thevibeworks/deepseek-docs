@@ -2,7 +2,7 @@
 title: "联网工具"
 description: "DeepSeek 提供两个服务端工具，在对话中提供与 DeepSeek 网页端相同的联网搜索、深度思考搜索与阅读链接。是否联网由模型判断，搜索和抓取都在服务端完成，客户端不需要执行任何工具。"
 source: https://api-docs.deepseek.com/zh-cn/guides/web_tools/
-fetched: 2026-12-25
+fetched: 2027-01-02
 ---
 
 # 联网工具
@@ -275,7 +275,7 @@ text                    4 blocks, 3 of them with citations
 - 每阅读一个网页，产生一个 `input.action` 为 `read_link`、带 `url` 的 `server_tool_use` 块，以及一个 `kind` 为 `read_link` 的 `web_fetch_tool_result` 块。同时阅读多个链接时，先下发全部调用块，再下发结果块。
 - 结果中带有网页的 URL、标题和发布日期。网页正文不在块中返回，而是加密后放在 `signature` 里。块中的 `url`、`title`、`data`、`published_at` 仅供展示，回传前修改它们不会产生影响。
 - 同一轮阅读多个链接时，单个网页可用的长度会减少，较长的网页会被截断。
-- 开启 [模型内容安全](safety.md) 后，阅读结果通过审核才下发，未通过的网页返回 `url_not_allowed` 错误。
+- 未通过内容审核的网页返回 `url_not_allowed` 错误。
 
 ---
 
@@ -283,7 +283,7 @@ text                    4 blocks, 3 of them with citations
 
 每次调用产生一个 `server_tool_use` 块和一个结果块。流式输出时，这两种块的内容一次性出现在 `content_block_start` 中，不会分段下发。
 
-请按 `tool_use_id` 关联调用与结果。同时阅读多个网页或开启模型内容安全时，结果不一定紧跟在调用之后。每个调用都会有结果：调用未完成时，结果为 `unavailable` 错误。
+请按 `tool_use_id` 关联调用与结果。结果不一定紧跟在调用之后。每个调用都会有结果：调用未完成时，结果为 `unavailable` 错误。
 
 ### server\_tool\_use
 
@@ -421,7 +421,7 @@ message_stop
 | --- | --- |
 | `end_turn` | 回答完成 |
 | `max_tokens` | 输出达到最大长度，回答被截断；或搜索、阅读链接之后上下文已用尽 |
-| `refusal` | 被内容审核拒答，见 [模型内容安全](safety.md#handling-refusals) |
+| `refusal` | 被内容审核拒答。非流式响应的 `content` 只保留已执行的工具块和一个空的 `text` 块，见 [模型内容安全](safety.md#handling-refusals) |
 
 ---
 
@@ -575,7 +575,6 @@ curl https://api.deepseek.com/anthropic/v1/messages \
   -H "x-api-key: ${DEEPSEEK_API_KEY}" \
   -d '{
     "model": "deepseek-flash",
-    "safety_check": {"level": "high"},
     "messages": [
       {"role": "user", "content": "写一首关于秋天的短诗"},
       {"role": "assistant", "content": "秋风起，"}
@@ -591,7 +590,6 @@ curl https://api.deepseek.com/beta/chat/completions \
   -H "Authorization: Bearer ${DEEPSEEK_API_KEY}" \
   -d '{
     "model": "deepseek-flash",
-    "safety_check": {"level": "high"},
     "messages": [
       {"role": "user", "content": "写一首关于秋天的短诗"},
       {"role": "assistant", "content": "秋风起，", "prefix": true}
@@ -631,7 +629,6 @@ curl https://api.deepseek.com/beta/chat/completions \
 | 声明了其他服务端工具 | `` tools: other tools cannot be used together with `deepseek_web_search`, `deepseek_read_url`, `safety_check` or `title` yet `` |
 | 工具带有 `allowed_domains`、`blocked_domains` 或 `user_location` | `` tools: `allowed_domains` is not supported by `deepseek_web_search` `` |
 | `tool_choice` 指定了已声明的联网工具 | `` tool_choice: `deepseek_web_search` cannot be forced `` |
-| `safety_check` 没有合法的 `level` | `` safety_check: `level` must be `low` or `high` `` |
 | 要续写的回复使用过联网工具 | `` messages: the last `assistant` message used `deepseek_web_search` or `deepseek_read_url` and cannot be continued; resend the previous request `` |
 
 ### 生成失败

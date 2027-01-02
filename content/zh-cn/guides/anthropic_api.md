@@ -2,7 +2,7 @@
 title: "使用 Anthropic API"
 description: "为了满足大家对 Anthropic API 生态的使用需求，我们的 API 新增了对 Anthropic API 格式的支持，其 base_url 为 https://api.deepseek.com/anthropic。"
 source: https://api-docs.deepseek.com/zh-cn/guides/anthropic_api/
-fetched: 2026-12-08
+fetched: 2027-01-02
 ---
 
 # 使用 Anthropic API
@@ -110,7 +110,7 @@ claude-opus 映射到的 `deepseek-v4-pro` 按 V4 Pro 价格计费。
 | output\_config | 仅支持 `effort` |
 | top\_k | 忽略 |
 | top\_p | 因模型而异： `deepseek-flash`：思考模式下生效（下限 `0.95`），非思考模式下恒为 `1.0`。 `deepseek-v4-pro`：思考模式下忽略传入值（启用工具调用时固定为 `0.95`，否则为 `1.0`），非思考模式下生效。即使提供了 `tools`，将 `tool_choice` 设为 `{"type": "none"}` 也会关闭工具调用 |
-| safety\_check | DeepSeek 扩展字段。`{"level": "high"}` 开启内容安全审核，`low` 或不传则不开启，见 [模型内容安全](safety.md) |
+| safety\_check | DeepSeek 扩展字段。`{"level": "low"}`（默认，与不传相同）使用默认内容审核；`{"level": "high"}` 使用更严格的内容审核，适用于对外提供产品或服务的场景。见 [模型内容安全](safety.md) |
 | title | DeepSeek 扩展字段。`{"enabled": true}` 返回会话标题，见 [会话标题](conversation_title.md) |
 
 在部分 Claude Code 或 OpenCode 主 Agent 的思考模式请求中，兼容处理可能将实际生效的 `max_tokens` 提高到请求值以上。在这些场景下，不能依靠此参数严格限制输出 token 数。
@@ -193,7 +193,7 @@ claude-opus 映射到的 `deepseek-v4-pro` 按 V4 Pro 价格计费。
 | array, type = "mcp\_tool\_result" |  | 不支持 |
 | array, type = "container\_upload" |  | 不支持 |
 
-使用联网工具或 `safety_check` 的请求，assistant 消息中还支持 `web_fetch_tool_result` 块，以及扩展字段 `kind` 和 `signature`。见 [联网工具 - 多轮对话](web_tools.md#multi-turn)。
+使用联网工具的请求，assistant 消息中还支持 `web_fetch_tool_result` 块，以及扩展字段 `kind` 和 `signature`。见 [联网工具 - 多轮对话](web_tools.md#multi-turn)。
 
 ## 服务端工具用量
 

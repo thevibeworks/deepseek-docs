@@ -1,7 +1,7 @@
 ---
 title: "IM automation"
 source: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/im.md
-fetched: 2026-12-19
+fetched: 2027-01-02
 ---
 # IM automation
 
@@ -241,6 +241,8 @@ get(id: ImBotId): ImBot | undefined
  * Run state of one bot.
  * @param id - the bot id.
  * @returns its state; a running bot reports the current Satori status of its adapter and its own user's avatar.
+ *   A starting bot whose adapter waited for services runs once its adapter has created its Satori bot, and reports
+ *   a later failure of that adapter as `failed` without notifying observers.
  * @throws ImConnectorError `not-found` for an unknown bot.
  */
 state(id: ImBotId): ImBotState

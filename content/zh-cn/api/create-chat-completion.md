@@ -2,7 +2,7 @@
 title: "Chat Completions API"
 description: "根据输入的上下文，来让模型补全对话内容。"
 source: https://api-docs.deepseek.com/zh-cn/api/create-chat-completion/
-fetched: 2026-12-08
+fetched: 2027-01-02
 ---
 
 # Chat Completions API
@@ -544,13 +544,13 @@ object
 
 nullable
 
-DeepSeek 扩展字段。`level` 设为 `high` 时开启基础风控，审核模型的输入与输出。详见 [模型内容安全指南](../guides/safety.md)。
+DeepSeek 扩展字段。设置模型输入与输出的内容审核级别。详见 [模型内容安全指南](../guides/safety.md)。
 
 **level** stringrequired
 
 **Possible values:** `low`, `high`
 
-`high`：开启基础风控。`low`：默认检查，与不传 `safety_check` 相同。
+`low`：默认内容审核，与不传 `safety_check` 相同。`high`：更严格的输入与输出内容审核，适用于对外提供产品或服务的场景。详见[模型内容安全指南](../guides/safety.md)。
 
 **title**
 
@@ -719,7 +719,7 @@ DeepSeek 扩展字段。会话标题，`title.enabled` 为 `true` 时返回。�
 
 **refusal** string
 
-请求中的图片未通过模型内容安全审核时，指出被拦截的图片。见 [模型内容安全指南](../guides/safety.md#handling-refusals)。
+拒答说明，模型内容安全审核拒答时可能返回。见 [模型内容安全指南](../guides/safety.md#handling-refusals)。
 
 **logprobs**
 
@@ -901,7 +901,7 @@ completion tokens 的详细信息。
 
 **Possible values:** `>= 0`
 
-DeepSeek 扩展字段。安全审核产生的 token 数，已包含在 `completion_tokens` 中。仅在 `safety_check` 为 `high` 时返回。
+DeepSeek 扩展字段。安全审核产生的 token 数，已包含在 `completion_tokens` 中。可能不返回，也可能为 `0`。
 
 **server\_tool\_use**
 
@@ -1059,7 +1059,7 @@ DeepSeek 扩展字段。会话标题，`title.enabled` 为 `true` 时返回。�
 
 **refusal** string
 
-请求中的图片未通过模型内容安全审核时，指出被拦截的图片。见 [模型内容安全指南](../guides/safety.md#handling-refusals)。流式输出时只在最后一个 chunk 中出现一次。
+拒答说明，模型内容安全审核拒答时可能返回。见 [模型内容安全指南](../guides/safety.md#handling-refusals)。流式输出时只在最后一个 chunk 中出现一次。
 
 **server\_tool\_event** object
 

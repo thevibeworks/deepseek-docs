@@ -1,7 +1,7 @@
 ---
 title: "Git Worktrees"
 source: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/worktrees.md
-fetched: 2026-12-25
+fetched: 2027-01-02
 ---
 # Git Worktrees
 
@@ -499,7 +499,7 @@ async exit(agent: Agent, signal?: AbortSignal): Promise<CreatedWorktree | Entere
 /**
  * Read the archive cleanup of a Session's created checkout; waiting never
  * starts one. Absent without the Workspace and query providers.
- * @param sessionId - archived Session whose cleanup is read; reading neither loads nor resumes it.
+ * @param sessionId - archived or deleted Session whose cleanup is read; reading neither loads nor resumes it.
  * @param revision - null reads at once; a matching revision waits for that attempt to settle.
  * @returns the attempt state, or null when none exists, the revision was superseded, or the service is stopping.
  */
@@ -770,7 +770,7 @@ A cleanup attempt changed state. Fires once at admission with `scheduled` and on
 /**
  * A cleanup attempt changed state. Fires once at admission with
  * `scheduled` and once at settlement with the final status.
- * @param info - the archived Session, the checkout, and the attempt state.
+ * @param info - the archived or deleted Session, the checkout, and the attempt state.
  * @mode emit
  */
 'worktree/cleanup'(info: { sessionId: SessionId; path: string; cleanup: WorktreeCleanup }): void

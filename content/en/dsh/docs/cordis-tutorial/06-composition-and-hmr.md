@@ -1,7 +1,7 @@
 ---
 title: "6. Composition and HMR"
 source: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/cordis-tutorial/06-composition-and-hmr.md
-fetched: 2026-12-28
+fetched: 2027-01-02
 ---
 # 6. Composition and HMR
 
@@ -70,13 +70,13 @@ The flip side of dependency-driven loading: a plugin whose `inject` names a serv
 You can see the states directly. Every context can enumerate the plugin registry; create `diagnose.ts`:
 
 ```ts
-import { FiberState, type Context } from '@deepseek-ai/cordis'
+import { Context, FiberState } from '@deepseek-ai/cordis'
 
 export const name = 'diagnose'
 
 export function apply(ctx: Context) {
   setTimeout(() => {
-    for (const runtime of ctx.registry.values()) {
+    for (const runtime of ctx[Context.components].values()) {
       for (const fiber of runtime.fibers) {
         if (fiber.state === FiberState.PENDING) {
           console.log(`${fiber.name} is PENDING — a required service is missing`)

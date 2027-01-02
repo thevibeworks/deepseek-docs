@@ -1,7 +1,7 @@
 ---
 title: "DSH Core Guidelines"
 source: https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/core-guidelines/README.md
-fetched: 2026-12-19
+fetched: 2027-01-02
 ---
 # DSH Core Guidelines
 
@@ -25,9 +25,11 @@ Rules for writing DeepSeek Harness code, in the style of the [C++ Core Guideline
   - [G.9: After changing an input, classify each old value by its effect](general.md#g9)
 - [F: Frontend](frontend.md)
   - [F.1: Use CSS and browser mechanisms for layout and animation instead of real-time JS calibration](frontend.md#f1)
+  - [F.2: Limit style recalculation to what the interaction changes](frontend.md#f2)
 - [B: Backend](backend.md)
   - [B.1: Drive plugin work from lifecycle events, not loops that poll Agent state](backend.md#b1)
   - [B.2: Register independent entries through a registry instead of listing them in one plugin's config](backend.md#b2)
+  - [B.3: Read injected Cordis services as properties and check shutdown separately](backend.md#b3)
 - [D: Data exchange](data-exchange.md)
 - [P: Prompt](prompt.md)
   - [P.1: Describe a tool in its schema description, not in a system prompt section](prompt.md#p1)

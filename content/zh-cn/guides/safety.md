@@ -1,29 +1,20 @@
 ---
 title: "模型内容安全"
-description: "在请求中传入 \"safety_check\" \"high\"}，即可开启基础风控，审核模型的输入与输出。"
+description: "API 自带对模型输入与输出的内容审核，并可通过 safetycheck 调整审核级别。safetycheck 是一个对象，级别通过其中的 level 字段传入。不传 safety_check 等同于 low。"
 source: https://api-docs.deepseek.com/zh-cn/guides/safety/
-fetched: 2026-12-08
+fetched: 2027-01-02
 ---
 
 # 模型内容安全
 
-在请求中传入 `"safety_check": {"level": "high"}`，即可开启基础风控，审核模型的输入与输出。
+API 自带对模型输入与输出的内容审核，并可通过 `safety_check` 调整审核级别。`safety_check` 是一个对象，级别通过其中的 `level` 字段传入。不传 `safety_check` 等同于 `low`。
 
-该安全校验参数帮助您满足合规要求，但不能替代您作为服务提供者的内容安全审核等义务。您是内容安全审核的第一责任人。
+| 级别 | 审核 |
+| --- | --- |
+| `low` | API 默认的输入与输出内容审核 |
+| `high` | 更严格的输入与输出内容审核，适用于对外提供产品或服务的场景 |
 
-可在 Messages API、Responses API 与 Chat Completions API 中使用。
-
----
-
-## 开启安全审核
-
-```json
-{
-  "safety_check": {"level": "high"}
-}
-```
-
-各协议下完整的请求：
+请求示例：
 
 **[Messages]**
 
@@ -64,42 +55,53 @@ curl https://api.deepseek.com/chat/completions \
   }'
 ```
 
-| `level` | 审核 |
-| --- | --- |
-| `high` | 开启基础风控，即本页介绍的内容 |
-| `low` | API 默认的内容检查，与不传 `safety_check` 相同 |
-
-- `level` 只能是 `low` 或 `high`，否则返回 `400`。
-- 本页其余部分描述的是 `safety_check` 为 `high` 时的行为。
-- 可以与 [联网工具](web_tools.md) 一起使用，也可以单独使用。单独使用时不会联网，`tool_choice` 只能为 `auto` 或 `none`，否则返回 `400`。
-
----
-
-## 审核范围
-
-审核请求的输入和模型的输出。输入包括用户消息、`tool_result` 内容等。未通过审核时，请求返回 `400 Content Exists Risk`，或响应以拒答结束，见 [处理拒答](#handling-refusals)。
-
 ---
 
 ## 处理拒答
 
-开启 `safety_check` 后，模型输出结束时连接不会立即关闭：服务端还会对完整的输出做一次安全审核，审核期间连接保持打开，之后响应仍可能以拒答结束。请在前端处理拒答，确保内容展示的安全性。
+请求未通过审核时，可能有两种结果：
+
+### 请求被拦截
+
+直接返回 `400 Content Exists Risk`。
+
+### 响应以拒答结束
+
+请求正常返回，但模型输出结束后，DeepSeek 服务端可能还会对完整输出进行审核，审核期间连接保持打开，如果未通过审核，响应会以拒答结束。
+
+已经流式下发的思考、文本或工具调用无法撤回，**因此响应以拒答结束时，请删除已展示的回答，改为展示你的拒答文案。**
 
 被拒答的响应在各协议中的结束方式不同：
 
 **[Messages]**
 
+`stop_reason` 为 `refusal`，`stop_details.type` 为 `refusal`。
+
+流式：这两个字段位于 `message_delta` 事件的 `delta` 中，响应以该事件结束：
+
 ```json
 {
+  "type": "message_delta",
+  "delta": {
+    "stop_reason": "refusal",
+    "stop_details": {"type": "refusal", "category": null, "explanation": null}
+  }
+}
+```
+
+非流式：`content` 中只有一个空的 `text` 块。响应示例：
+
+```json
+{
+  "content": [{"type": "text", "text": ""}],
   "stop_reason": "refusal",
   "stop_details": {"type": "refusal", "category": null, "explanation": null}
 }
 ```
 
-- 流式：如果拒答前还没有下发过 `text` 块，服务端会在 `message_delta` 之前补发一个空的 `text` 块，避免 SDK 读取最终文本的辅助方法报错。
-- 非流式：思考和回答文本会被清空，`content` 中保留已执行的工具块和一个空的 `text` 块。
-
 **[Responses]**
+
+`status` 为 `incomplete`，`incomplete_details.reason` 为 `content_filter`，`output` 为空。
 
 ```json
 {
@@ -109,9 +111,9 @@ curl https://api.deepseek.com/chat/completions \
 }
 ```
 
-`status` 为 `incomplete`，`incomplete_details.reason` 为 `content_filter`。`output` 只保留已执行的 `web_search_call`。见 [Responses API](web_tools.md#responses-api)。
-
 **[Chat Completions]**
+
+`finish_reason` 为 `content_filter`，`message.content` 为空字符串。
 
 ```json
 {
@@ -125,27 +127,18 @@ curl https://api.deepseek.com/chat/completions \
 }
 ```
 
-`finish_reason` 为 `content_filter`。`content` 为空字符串，不返回 `annotations`；`server_tool_calls` 保留，各步的思考被清空。见 [Chat Completions API](web_tools.md#chat-completions-api)。
-
-请求中的图片未通过审核时，响应同样以拒答结束，并指出是哪些图片，例如 `The following images were blocked by content moderation: messages.1.content.0`。这段说明在 Messages API 中位于 `stop_details.explanation`，在 Responses API 中位于 `output` 里一个 `message` 的 `refusal` 内容，在 Chat Completions API 中位于 `message.refusal`（流式时为最后一个 chunk 的 `delta.refusal`）。
-
-三个协议的共同点：
-
-- 已经流式下发的文本无法撤回。响应以拒答结束时，请删除已展示的回答，改为展示你的拒答文案。
-- 响应不会说明拒答的具体原因。
-- 没有开启 `safety_check` 但声明了联网工具的请求，也可能以拒答结束。
-- 拒答前已消耗的 Token 照常计费。
-
 ---
 
 ## 计费
 
-- 安全审核产生的 Token 按输出 Token 计费。它们已包含在 `usage` 的输出 Token 中，并单独列在 `safety_tokens` 里：Messages 与 Responses 为 `usage.output_tokens_details.safety_tokens`，Chat Completions 为 `usage.completion_tokens_details.safety_tokens`。
-- 输入未通过审核、请求返回 `400` 时，输入 Token 仍会计费，按缓存命中的价格计算。
+- 当触发模型安全审核时，安全审核产生的 Token 按输出 Token 计费。它们会包含在 `usage` 的输出 Token 中，并单独列在 `safety_tokens` 里：
+  - Messages 与 Responses：`usage.output_tokens_details.safety_tokens`
+  - Chat Completions：`usage.completion_tokens_details.safety_tokens`
+- 响应以拒答结束时，拒答前已消耗的 Token 照常计费。
 
 ---
 
 ## 合规要求
 
-- 开启安全校验参数后，我们将提供基础风控，审核模型输入输出，命中风险时返回拒答标识。如您对外提供服务，请开启该参数，并自行履行服务提供者应承担的内容安全审核、大模型登记、AI 标识等义务。
-- 请您遵守我们的开放平台服务协议：[DeepSeek 开放平台服务协议](https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-terms-of-service.html)。
+- API 自带对模型输入与输出的内容审核，并可通过 `safety_check` 调整审核级别。我们提供的基础审核能力并不免除你作为服务提供者应承担的内容安全审核、大模型登记、AI 标识等义务。
+- 请遵守我们的开放平台服务协议：[DeepSeek 开放平台服务协议](https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-terms-of-service.html)。

@@ -2,7 +2,7 @@
 title: "Using the Responses API"
 description: "To meet the demand for Codex, our API now supports the Responses API format, with the base_url being https://api.deepseek.com."
 source: https://api-docs.deepseek.com/guides/responses_api/
-fetched: 2026-12-08
+fetched: 2027-01-02
 ---
 
 # Using the Responses API
@@ -146,7 +146,7 @@ This section lists the compatibility details of the DeepSeek API with the Respon
 | `truncation` | Not supported. Requests exceeding the context window return a `400` error |
 | `service_tier` | Not supported |
 | `safety_identifier` | Not supported |
-| `safety_check` | DeepSeek extension. `{"level": "high"}` turns on model content safety; see [Model Content Safety](safety.md) |
+| `safety_check` | DeepSeek extension. `{"level": "low"}` (the default, same as omitting it) uses the default content moderation; `{"level": "high"}` uses stricter content moderation, for scenarios where you offer a product or service to the public. See [Model Content Safety](safety.md) |
 | `title` | DeepSeek extension. `{"enabled": true}` returns a conversation title; see [Conversation Title](conversation_title.md) |
 | `prompt_cache_key` / `prompt_cache_retention` | Not supported. Context caching is managed automatically, see [Context Caching](kv_cache.md) |
 | `context_management` | Not supported |

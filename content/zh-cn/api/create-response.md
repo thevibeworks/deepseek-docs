@@ -2,7 +2,7 @@
 title: "Responses API"
 description: "以 OpenAI Responses API 格式创建模型响应。"
 source: https://api-docs.deepseek.com/zh-cn/api/create-response/
-fetched: 2026-12-08
+fetched: 2027-01-02
 ---
 
 # Responses API
@@ -37,7 +37,7 @@ nullable
 
 `input` 与 `instructions` 至少传一个。
 
-使用联网工具或 `safety_check` 为 `high` 时，部分输入 item 不被接受。详见 [联网工具指南](../guides/web_tools.md#responses-api)。
+使用联网工具时，部分输入 item 不被接受。详见 [联网工具指南](../guides/web_tools.md#responses-api)。
 
 oneOf
 
@@ -482,13 +482,13 @@ object
 
 nullable
 
-DeepSeek 扩展字段。`level` 设为 `high` 时开启基础风控，审核模型的输入与输出。详见 [模型内容安全指南](../guides/safety.md)。
+DeepSeek 扩展字段。设置模型输入与输出的内容审核级别。详见 [模型内容安全指南](../guides/safety.md)。
 
 **level** stringrequired
 
 **Possible values:** `low`, `high`
 
-`high`：开启基础风控。`low`：默认检查，与不传 `safety_check` 相同。
+`low`：默认内容审核，与不传 `safety_check` 相同。`high`：更严格的输入与输出内容审核，适用于对外提供产品或服务的场景。详见[模型内容安全指南](../guides/safety.md)。
 
 **title**
 
@@ -702,7 +702,7 @@ object
 
 **Possible values:** `>= 0`
 
-DeepSeek 扩展字段。安全审核产生的 token 数，已包含在 `output_tokens` 中。仅在 `safety_check` 为 `high` 时返回。
+DeepSeek 扩展字段。安全审核产生的 token 数，已包含在 `output_tokens` 中。可能不返回，也可能为 `0`。
 
 **total\_tokens** integerrequired
 

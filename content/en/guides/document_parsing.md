@@ -2,7 +2,7 @@
 title: "File Parsing"
 description: "Have the model answer questions based on your files, like uploading files in DeepSeek Chat. There are two steps:"
 source: https://api-docs.deepseek.com/guides/document_parsing/
-fetched: 2026-12-08
+fetched: 2027-01-02
 ---
 
 # File Parsing
@@ -135,9 +135,9 @@ curl https://api.deepseek.com/chat/completions \
 - A document uploaded with either of these purposes cannot be used as an image: referencing it in an image block returns `400`.
 - A document that needs parsing can be referenced only by `file_id`. Passing the file content or a file URL in the request is not supported.
 - Images cropped by `rich_layout_recognition` are given to the model at their original positions, and count towards the limit on images per request.
+- Images cropped from documents (`rich_layout_recognition`) are reviewed like other images in the request. See [Model Content Safety](safety.md) for details.
 - A request may reference at most 20 documents, and their text may total at most 8 MiB. Repeated references to the same `file_id` count separately. Beyond these limits the request returns `400`.
 - Across turns in a conversation, the full parsed content of referenced `file_id` documents is kept in context. If the context is too long, the request returns `400`; documents are not truncated silently.
-- With [model content safety](safety.md) enabled, the images cropped from documents (`rich_layout_recognition`) are reviewed like other images in the request.
 
 ---
 

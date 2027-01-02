@@ -2,7 +2,7 @@
 title: "Using the Anthropic API"
 description: "To meet the demand for using the Anthropic API ecosystem, our API has added support for the Anthropic API format, with the base_url being https://api.deepseek.com/anthropic."
 source: https://api-docs.deepseek.com/guides/anthropic_api/
-fetched: 2026-12-08
+fetched: 2027-01-02
 ---
 
 # Using the Anthropic API
@@ -110,7 +110,7 @@ Authenticate with either `x-api-key: <API_KEY>` or `Authorization: Bearer <API_K
 | output\_config | Only `effort` is supported |
 | top\_k | Ignored |
 | top\_p | Depends on the model: `deepseek-flash`: takes effect in thinking mode (lower bound `0.95`); fixed at `1.0` in non-thinking mode. `deepseek-v4-pro`: ignored in thinking mode (fixed at `0.95` when tool calling is enabled, otherwise `1.0`); takes effect in non-thinking mode. Setting `tool_choice` to `{"type": "none"}` disables tool calling even when `tools` is provided |
-| safety\_check | DeepSeek extension. `{"level": "high"}` turns on model content safety; `low` or omitting it leaves it off. See [Model Content Safety](safety.md) |
+| safety\_check | DeepSeek extension. `{"level": "low"}` (the default, same as omitting it) uses the default content moderation; `{"level": "high"}` uses stricter content moderation, for scenarios where you offer a product or service to the public. See [Model Content Safety](safety.md) |
 | title | DeepSeek extension. `{"enabled": true}` returns a conversation title; see [Conversation Title](conversation_title.md) |
 
 For certain main-agent requests from Claude Code or OpenCode in thinking mode, compatibility handling can increase the effective `max_tokens` above the requested value. In these cases, this parameter does not provide a strict output-token limit.
@@ -193,7 +193,7 @@ On models whose `system_prompt_update` is `in-history` (see the [List Models API
 | array, type = "mcp\_tool\_result" |  | Not Supported |
 | array, type = "container\_upload" |  | Not Supported |
 
-Requests that use the web tools or `safety_check` also accept `web_fetch_tool_result` blocks in assistant messages, and the extension fields `kind` and `signature`. See [Web Tools - Multi-turn Conversations](web_tools.md#multi-turn).
+Requests that use the web tools also accept `web_fetch_tool_result` blocks in assistant messages, and the extension fields `kind` and `signature`. See [Web Tools - Multi-turn Conversations](web_tools.md#multi-turn).
 
 ## Server tool usage
 

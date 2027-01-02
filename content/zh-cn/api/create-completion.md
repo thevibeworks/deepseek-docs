@@ -2,7 +2,7 @@
 title: "FIM 补全 API（Beta）"
 description: "FIM (Fill In the Middle) 补全 API。<br/>用户需要设置 `base_url='https://api.deepseek.com/beta'` 来使用此功能。"
 source: https://api-docs.deepseek.com/zh-cn/api/create-completion/
-fetched: 2026-12-08
+fetched: 2027-01-02
 ---
 
 # FIM 补全 API（Beta）
@@ -271,7 +271,7 @@ completion tokens 的详细信息。
 
 **Possible values:** `>= 0`
 
-DeepSeek 扩展字段。安全审核产生的 token 数，已包含在 `completion_tokens` 中。仅在 `safety_check` 为 `high` 时返回。
+DeepSeek 扩展字段。安全审核产生的 token 数，已包含在 `completion_tokens` 中。可能不返回，也可能为 `0`。
 
 **server\_tool\_use**
 
@@ -464,7 +464,7 @@ completion tokens 的详细信息。
 
 **Possible values:** `>= 0`
 
-DeepSeek 扩展字段。安全审核产生的 token 数，已包含在 `completion_tokens` 中。仅在 `safety_check` 为 `high` 时返回。
+DeepSeek 扩展字段。安全审核产生的 token 数，已包含在 `completion_tokens` 中。可能不返回，也可能为 `0`。
 
 **server\_tool\_use**
 

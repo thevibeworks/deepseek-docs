@@ -56,7 +56,7 @@ Each file carries frontmatter with its canonical `source:` URL.
 - [Multi-round Conversation](content/en/guides/multi_round_chat.md): This guide will introduce how to use the DeepSeek /chat/completions API for multi-turn conversations.
 - [OCR](content/en/guides/ocr.md): The OCR API recognizes the text in a PDF, Word or PowerPoint document or in an image, and returns the result page by page. The file is not stored in the Fi...
 - [Using the Responses API](content/en/guides/responses_api.md): To meet the demand for Codex, our API now supports the Responses API format, with the base_url being https://api.deepseek.com.
-- [Model Content Safety](content/en/guides/safety.md): Set safety_check to {"level": "high"} to turn on basic risk control, which reviews the model input and output.
+- [Model Content Safety](content/en/guides/safety.md): The API includes built-in content moderation for model input and output, and you can adjust the moderation level with safetycheck. safetycheck is an object...
 - [Web Search](content/en/guides/search.md): The Search API returns structured search results and supports text search and image search, powered by DeepSeek's in-house search engine.
 - [Thinking Mode](content/en/guides/thinking_mode.md): The DeepSeek model supports the thinking mode: before outputting the final answer, the model will first output a chain-of-thought reasoning to improve the ...
 - [Tool Calls](content/en/guides/tool_calls.md): Tool Calls allows the model to call external tools to enhance its capabilities.
@@ -679,6 +679,36 @@ Each file carries frontmatter with its canonical `source:` URL.
 - [Size transcript content from the message column](content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.2/transcript-width-variables/guide.md)
 - [Session stop requests carry several Sessions](content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.2/workspace-session-stop-session-ids/guide.md)
 - [Declare LLM map entries on `@deepseek-ai/dsh-llm/types`](content/en/dsh/docs/upgrade-guide/v0.4.0-alpha.3/llm-type-map-declarations/guide.md)
+- [New text files default to `0644`](content/en/dsh/docs/upgrade-guide/v0.4.0-rc.2/new-text-file-permissions/guide.md)
+- [Use `agentPresets.select` to change a live Agent's preset](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/agent-preset-select/guide.md)
+- [api-session/removed now announces only Sessions that are gone](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/api-session-removed-event/guide.md)
+- [Auto mode reviews each response](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/auto-review-response-review/guide.md)
+- [Binary Remote results in the browser](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/browser-binary-results/guide.md)
+- [Cordis bail dispatch stops on false](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/cordis-bail-result/guide.md)
+- [Cordis class components and function effects](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/cordis-class-dispatch/guide.md)
+- [Cordis Component type](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/cordis-component-type/guide.md)
+- [Cordis lifecycle errors use FiberError](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/cordis-fiber-error/guide.md)
+- [Cordis fiber failures keep the thrown value](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/cordis-fiber-failure/guide.md)
+- [Cordis fiber identity and liveness](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/cordis-fiber-liveness/guide.md)
+- [Cordis thenable fibers, `fiber.settle()` and `fiber.snapshot`](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/cordis-fiber-settle/guide.md)
+- [Cordis fiber signal timing](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/cordis-fiber-signal/guide.md)
+- [`ctx.get(name)` drops its `strict` argument and follows property access](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/cordis-get-visibility/guide.md)
+- [Cordis listener disposer type](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/cordis-listener-disposer/guide.md)
+- [Cordis service and component hosts move to symbol keys](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/cordis-symbol-hosts/guide.md)
+- [Enable Computer use in an Agent preset](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/cua-preset-tools/guide.md)
+- [The DeepSeek account service stops sending Harness API requests for other plugins](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/deepseek-credential-sources/guide.md)
+- [`writeText` and `writeBytes` require a creation mode](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/file-creation-mode/guide.md)
+- [Split step admission from inbox queue and unify client SessionSnapshot.inbox](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/inbox-admitting-projection/guide.md)
+- [Update local shell provider imports](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/local-shell-providers/guide.md)
+- [MCP server instructions over the limit are cut](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/mcp-oversized-instructions/guide.md)
+- [pi-ai 1.12.0 model catalog changes](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/pi-ai-1-12-model-catalog/guide.md)
+- [Schedule cleanup failures](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/schedule-cleanup/guide.md)
+- [Choose a session mode](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/session-modes/guide.md)
+- [Sidebar text previews require the code viewer](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/sidebar-text-preview/guide.md)
+- [Unconfigured web search runs the DeepSeek Search API on every model route](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/web-search-default-search-api/guide.md)
+- [`IWorkspaces` answers whether a folder is inside the installation directory](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/workspace-installation-directory/guide.md)
+- [Workspace Client implementations add Session deletion](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.1/workspace-session-delete-client/guide.md)
+- [Use `fiber.setInject()` to replace dependencies](content/en/dsh/docs/upgrade-guide/v0.4.1-alpha.2/cordis-fiber-inject/guide.md)
 - [Plugin configuration](content/en/dsh/docs/user/develop/basic/config.md)
 - [Your first plugin](content/en/dsh/docs/user/develop/basic/index.md)
 - [Package and install a plugin](content/en/dsh/docs/user/develop/basic/publish.md)
